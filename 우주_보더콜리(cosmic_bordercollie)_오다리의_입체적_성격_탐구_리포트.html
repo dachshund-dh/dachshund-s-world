@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="nocturne">
+  <title>Hello, World! while(breathing)... COSMIC BORDERCOLLIE 정신세계 분석 보고서</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne style tokens */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-5: #b8c4db;
+      --data-context: #4a5d80;
+
+      --font-headline: 'Noto Serif KR', 'EB Garamond', serif;
+      --font-body: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', 'Noto Sans KR', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --sky-glow: radial-gradient(circle at 12% 90%, rgba(124, 196, 232, 0.06), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 13%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 13%, transparent);
+      --silver-tint: color-mix(in srgb, var(--data-5) 12%, transparent);
+
+      /* 3. Shared tokens */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: var(--primary);
+
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --background: #f6f2e9;
+      --surface-container-low: #f2ece0;
+      --surface-container: #efe9dc;
+      --surface-container-high: #e5decb;
+
+      --on-surface: #101829;
+      --on-surface-variant: #4a5568;
+
+      --outline: #8c826d;
+      --outline-variant: #d5ccb8;
+
+      --primary: #9c6514;
+      --on-primary: #f6f2e9;
+      --primary-container: #e6d7bb;
+      --on-primary-container: #3d2403;
+      --secondary: #5c687d;
+      --tertiary: #1b5e8a;
+      --error: #b83a3a;
+      --on-error: #f6f2e9;
+
+      --data-1: #9c6514;
+      --data-2: #1b5e8a;
+      --data-3: #1b7f5c;
+      --data-4: #b84a39;
+      --data-5: #5c687d;
+      --data-context: #9ba5b8;
+
+      --positive: #1b7f5c;
+      --warning: #9c6514;
+      --panel-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(156, 101, 20, 0.08), transparent 46%);
+      --sky-glow: radial-gradient(circle at 12% 90%, rgba(27, 94, 138, 0.06), transparent 45%);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Nocturne Panels & Header */
+    .hero-header {
+      background-color: var(--surface-container-low);
+      background-image: var(--brass-glow), var(--sky-glow);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .mono-ascii {
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .title-accent {
+      font-family: 'EB Garamond', 'Noto Serif KR', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      margin: var(--space-md) 0 0 0;
+      max-width: 68ch;
+      line-height: 1.65;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .badge {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border-color: color-mix(in srgb, var(--data-3) 35%, transparent);
+    }
+
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background-color: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+      border-color: var(--primary);
+    }
+
+    .btn[aria-pressed="true"] {
+      background-color: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+
+    .section-sub {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Panel */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: background-color var(--dur-short) var(--ease-in-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Top KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2.05rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Brain Ratio Chart Section */
+    .brain-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .chart-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 310px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chart-canvas-box {
+      width: 100%;
+      max-width: 340px;
+      min-height: 280px;
+      height: 280px;
+      position: relative;
+    }
+
+    .slice-legend {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .slice-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .slice-btn:hover,
+    .slice-btn[aria-pressed="true"] {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .swatch-1 { background-color: var(--data-1); }
+    .swatch-2 { background-color: var(--data-2); }
+    .swatch-3 { background-color: var(--data-3); }
+    .swatch-4 { background-color: var(--data-4); }
+    .swatch-5 { background-color: var(--data-5); }
+
+    .slice-pct {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .detail-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .evidence-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+    }
+
+    .evidence-list strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .quote-callout {
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      border-top: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    /* 5 Personality Cards */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .traits-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .trait-wrapper {
+      container-type: inline-size;
+      grid-column: span 6;
+    }
+
+    .trait-wrapper.trait-wide {
+      grid-column: span 12;
+    }
+
+    .trait-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .trait-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .trait-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.35rem);
+      font-weight: 500;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+
+    .trait-body {
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .trait-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tag-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+    }
+
+    .trait-evidence-panel {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-xs);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .trait-evidence-panel[hidden] {
+      display: none;
+    }
+
+    @container (min-width: 680px) {
+      .trait-card-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: var(--space-lg);
+        align-items: start;
+      }
+    }
+
+    /* Interactive Quote Cards */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .quote-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quote-trigger {
+      width: 100%;
+      min-height: 88px;
+      padding: var(--space-lg);
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quote-trigger:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .quote-top-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .quote-text {
+      font-family: var(--font-headline);
+      font-size: clamp(1.08rem, 1rem + 0.3vw, 1.25rem);
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.42;
+      margin: 0;
+    }
+
+    .quote-chevron {
+      color: var(--primary);
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .quote-trigger[aria-expanded="true"] .quote-chevron {
+      transform: rotate(180deg);
+    }
+
+    .quote-drawer {
+      background: var(--background);
+      border-top: var(--hairline);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.925rem;
+    }
+
+    .quote-drawer[hidden] {
+      display: none;
+    }
+
+    /* Lab Grid: Coherent Test + Philosophical Prompt Toggle */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .quiz-item {
+      padding: var(--space-md) 0;
+      border-bottom: var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .quiz-q {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      line-height: 1.38;
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .opt-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .opt-btn[aria-pressed="true"] {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .wave-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .wave-svg {
+      width: 100%;
+      height: 86px;
+      display: block;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Thought Prompt Toggle */
+    .prompt-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .prompt-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .prompt-question {
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.35rem);
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .thought-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .socrates-reply {
+      margin-top: var(--space-md);
+      background: var(--brass-tint);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .socrates-reply[hidden] {
+      display: none;
+    }
+
+    .inline-msg {
+      font-size: 0.875rem;
+      color: var(--error);
+      margin: var(--space-xs) 0 0 0;
+      min-height: 1.2em;
+    }
+
+    .saved-notes-list {
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .saved-note-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--hairline);
+      padding: var(--space-lg) 0 var(--space-xl) 0;
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Entrance reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .brain-layout { grid-template-columns: minmax(0, 1fr); }
+      .lab-grid { grid-template-columns: minmax(0, 1fr); }
+      .trait-wrapper { grid-column: span 12; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .hero-header {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-lg);
+      }
+      .header-actions {
+        align-items: flex-start;
+      }
+      .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+      .quiz-options { grid-template-columns: minmax(0, 1fr); }
+      .prompt-tabs { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- 1. Header -->
+    <header class="hero-header reveal is-visible">
+      <div>
+        <span class="coord-label mono-ascii">
+          <i data-lucide="orbit" aria-hidden="true" style="width:15px;height:15px;"></i>
+          OBSERVATORY LOG // 2026.11.28 // MENTAL ATLAS
+        </span>
+        <h1 class="title">
+          Hello, World! while(breathing)... <span class="title-accent">COSMIC BORDERCOLLIE</span> 정신세계 분석 보고서
+        </h1>
+        <p class="deck-brass">
+          관측 대상: 다현 (닉네임: Dachshund · cosmic_bordercollie · 오다리) · 블로그 「Hello, World! while(breathing) . . .」 종합 아카이브
+        </p>
+        <p class="hero-lede">
+          단클론항체 돌림자 ‘-맙’에 대한 사소한 의문에서 분자신경생물학·양자역학·실존주의 철학까지 꼬리에 꼬리를 무는 지적 탐구, 막히면 Netlify 한도가 터질 때까지 뚫고 나가는 바이브코딩 실행력, 그리고 파스칼의 공허와 사평역의 톱밥 난로를 품은 따뜻한 순수함까지—우주 보더콜리 오다리의 입체적 정신세계를 해부합니다.
+        </p>
+        <div class="meta-strip">
+          <span class="badge badge-brass">Dachshund / 오다리</span>
+          <span class="badge">이웃 60명 · 전체 글 183편</span>
+          <span class="badge badge-mint">지향점: Coherent(가간섭성)</span>
+          <span class="badge badge-coral">태그: #제미나이는내부하</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle-btn" class="btn" onclick="toggleTheme()" aria-pressed="false">
+          <i data-lucide="sun-moon" aria-hidden="true" style="width:16px;height:16px;"></i>
+          <span id="theme-toggle-label">라이트 모드 전환</span>
+        </button>
+        <span class="coord-label" id="header-coherence-status">
+          관측 모드: Midnight Observatory
+        </span>
+      </div>
+    </header>
+
+    <!-- Top-Line Observatory Metrics -->
+    <section aria-label="정신세계 핵심 지표" class="kpi-grid reveal">
+      <article class="kpi-card">
+        <span class="coord-label mono-ascii">ARCHIVE CORPUS</span>
+        <div class="kpi-value">183편</div>
+        <div class="kpi-note">일기(66)·취미(36)·음식(24)·무지의 지(20)·고슴도치(19)·과학(3)·앱(1) 횡단</div>
+      </article>
+      <article class="kpi-card">
+        <span class="coord-label mono-ascii">HUMAN METRIC</span>
+        <div class="kpi-value">Coherent</div>
+        <div class="kpi-note">양자 결잃음(Decoherence)을 거부하고 파동이 흐트러지지 않는 일관성 선호</div>
+      </article>
+      <article class="kpi-card">
+        <span class="coord-label mono-ascii">VIBE EXECUTION</span>
+        <div class="kpi-value">30분+ 몰입</div>
+        <div class="kpi-note">‘그냥 만드는 게 재밌긔!’ 주간 철학자 웹앱 · 정민이 생일 보딩패스 직조</div>
+      </article>
+      <article class="kpi-card">
+        <span class="coord-label mono-ascii">ETHOS &amp; WARMTH</span>
+        <div class="kpi-value">사평역의 톱밥</div>
+        <div class="kpi-note">냉소 대신 대가 없는 순수한 사랑을 택하며, 파인먼처럼 옳음을 말하는 소신</div>
+      </article>
+    </section>
+
+    <!-- 2. Interactive Brain Structure Ratio Chart + Explorer -->
+    <section aria-labelledby="brain-heading" class="reveal">
+      <div class="section-head">
+        <div>
+          <span class="coord-label mono-ascii">SECTION 01 // NEURAL ARCHITECTURE</span>
+          <h2 id="brain-heading" class="section-title">오다리 뇌 구조 비율 인터랙티브 차트</h2>
+          <p class="section-sub">상황별 사고 모드를 전환하거나 그래프의 각 영역을 클릭해 실제 블로그 근거를 관측하세요.</p>
+        </div>
+        <div class="mode-bar" role="group" aria-label="사고 모드 전환">
+          <button type="button" class="btn btn-sm" data-mode="default" onclick="selectBrainMode('default')" aria-pressed="true">평상시 균형</button>
+          <button type="button" class="btn btn-sm" data-mode="rabbit_hole" onclick="selectBrainMode('rabbit_hole')" aria-pressed="false">단어 하나에 꽂힌 날</button>
+          <button type="button" class="btn btn-sm" data-mode="vibe" onclick="selectBrainMode('vibe')" aria-pressed="false">바이브코딩 폭주</button>
+          <button type="button" class="btn btn-sm" data-mode="midnight" onclick="selectBrainMode('midnight')" aria-pressed="false">새벽 4시 사유</button>
+        </div>
+      </div>
+
+      <div class="brain-layout" style="margin-top: var(--space-md);">
+        <div class="panel">
+          <div class="chart-well">
+            <div class="chart-canvas-box">
+              <canvas id="brainChart" aria-label="오다리 뇌 구조 비율 도넛 차트"></canvas>
+            </div>
+          </div>
+          <div class="slice-legend" id="brain-legend"></div>
+        </div>
+
+        <aside class="panel detail-box" aria-live="polite">
+          <div>
+            <span class="coord-label mono-ascii" id="detail-coord">SELECTED REGION // 01</span>
+            <h3 id="detail-title" class="trait-title" style="font-size: var(--headline-size);">꼬리에 꼬리를 무는 지적 잡식공룡</h3>
+            <p id="detail-desc" class="trait-body" style="margin-top: var(--space-sm);"></p>
+          </div>
+          <ul id="detail-evidence" class="evidence-list"></ul>
+          <blockquote id="detail-quote" class="quote-callout"></blockquote>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. 5대 핵심 성격 분석 카드 -->
+    <section aria-labelledby="traits-heading" class="reveal">
+      <div class="section-head">
+        <div>
+          <span class="coord-label mono-ascii">SECTION 02 // FIVE CORE DIMENSIONS</span>
+          <h2 id="traits-heading" class="section-title">5대 핵심 성격 입체 분석</h2>
+          <p class="section-sub">주간 철학자 개발기, 생명과학 노트, 인문 서재와 대화 기록을 교차 검증한 5개의 정신 축입니다.</p>
+        </div>
+        <div class="filter-row" role="group" aria-label="성격 축 필터">
+          <button type="button" class="btn btn-sm" data-filter="all" onclick="filterTraits('all')" aria-pressed="true">전체 (5)</button>
+          <button type="button" class="btn btn-sm" data-filter="intellect" onclick="filterTraits('intellect')" aria-pressed="false">지성·주관</button>
+          <button type="button" class="btn btn-sm" data-filter="execution" onclick="filterTraits('execution')" aria-pressed="false">실행·창작</button>
+          <button type="button" class="btn btn-sm" data-filter="emotion" onclick="filterTraits('emotion')" aria-pressed="false">낭만·철학</button>
+        </div>
+      </div>
+
+      <div class="traits-grid" id="traits-grid" style="margin-top: var(--space-md);">
+        <!-- Card 1 (Wide Featured) -->
+        <div class="trait-wrapper trait-wide" data-category="execution">
+          <article class="panel trait-card">
+            <div class="trait-card-split">
+              <div>
+                <div class="trait-head">
+                  <div>
+                    <span class="coord-label mono-ascii">AXIS 01 // EXECUTION &amp; VIBE CODING</span>
+                    <h3 class="trait-title">초지능 보더콜리 &amp; 바이브코딩 폭풍 실행력</h3>
+                  </div>
+                  <span class="badge badge-brass">추진력 MAX</span>
+                </div>
+                <p class="trait-body" style="margin-top: var(--space-sm);">
+                  ‘있어 보여서’ 시작한 바이브코딩에서 멈추지 않고, <strong>“그냥 만드는 게 재밌긔!”</strong>라며 막히면 뚫고 Netlify 한도가 터질 때까지 끝장을 보는 보더콜리형 에너지의 소유자입니다. 1주 1철학자 락인(Lock-in)과 4가지 테마 컬러, Lv.1 ‘아테네 거지’에서 Lv.5 ‘초인(위버멘쉬)’으로 이어지는 『주간 철학자(Weekly Philosopher)』 웹앱을 직접 띄우고(weeklyphilosophy.netlify.app), 10년 지기 친구 정민이의 생일을 위해서는 세상에 하나뿐인 맞춤형 보딩패스까지 직접 설계해 선물하는 다정한 창작가입니다.
+                </p>
+              </div>
+              <div class="trait-evidence-panel">
+                <span class="coord-label mono-ascii">OBSERVED ARTIFACTS</span>
+                <ul class="evidence-list" style="margin-top: var(--space-sm);">
+                  <li><strong>주간 철학자 웹앱:</strong> ‘털숭숭 철학자와의 연애시뮬레이션’이라 명명, 7/14/30일 계약 락인 및 4종 테마 구현.</li>
+                  <li><strong>집요한 튜닝:</strong> “다듬으려고 제미나이랑 채팅하다 보면 30분 지나김”, 정식 출시를 향한 열망.</li>
+                  <li><strong>정민이 생일 보딩패스:</strong> 아이디어를 머릿속에만 두지 않고 당장 결과물로 뽑아내는 행동파.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="trait-tags">
+              <span class="tag-chip">#그냥만드는게재밌긔</span>
+              <span class="tag-chip">#네티파이한도돌파</span>
+              <span class="tag-chip">#주간철학자</span>
+              <span class="tag-chip">#정민이보딩패스</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="trait-wrapper" data-category="intellect">
+          <article class="panel trait-card">
+            <div>
+              <div class="trait-head">
+                <div>
+                  <span class="coord-label mono-ascii">AXIS 02 // INTELLECTUAL OMNIVORE</span>
+                  <h3 class="trait-title">꼬리에 꼬리를 무는 지적 잡식공룡</h3>
+                </div>
+                <span class="badge">뇌섹미</span>
+              </div>
+              <p class="trait-body" style="margin-top: var(--space-sm);">
+                평가원 국어 지문이나 일상에서 스친 “밥줘 왜 자꾸 맙맙거려?”라는 궁금증을 흘려보내지 않습니다. 단클론항체 인간화 돌림자(-오맙 100% 쥐, -시맙 70%, -주맙 90%, -루맙 100% 인간화)와 베바시주맙·펨브롤리주맙을 파헤치고, 노벨생리의학상 광유전학(청색광 채널로돕신·황색광 할로로돕신)과 iPS 야마나카 4인자(Oct4, Klf4, c-Myc, Sox2)의 차이까지 짚어냅니다. 파킨슨병 L-Dopa가 L-타이로신인 척 <strong>LAT1 수송체</strong>로 혈뇌장벽(BBB)을 돌파하고 카비도파로 말초 합성을 막는 기전까지 찰떡 비유로 정리하는 탐구자입니다.
+              </p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-sm" data-closed-label="연쇄 호기심 경로 보기" onclick="toggleTraitDetail('trait-2-detail', this)" aria-expanded="false">
+                연쇄 호기심 경로 보기
+              </button>
+              <div id="trait-2-detail" class="trait-evidence-panel" hidden>
+                <strong>호기심 체인:</strong> 『삼체』 양자펼침 → 『처음 읽는 양자 컴퓨터 이야기』 &amp; KBS 다큐 ·· 약물명 ‘-맙’ → Fc/Fab 구조와 HAMA 반응 ·· L-Dopa → 뉴로멜라닌 소실과 BBB 밀착연접(tight junction) ·· 위노그라드스키 실험 회상까지!
+              </div>
+              <div class="trait-tags" style="margin-top: var(--space-sm);">
+                <span class="tag-chip">단클론항체 -주맙</span>
+                <span class="tag-chip">광유전학</span>
+                <span class="tag-chip">L-Dopa &amp; BBB</span>
+                <span class="tag-chip">삼체 &amp; 양자컴</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="trait-wrapper" data-category="emotion">
+          <article class="panel trait-card">
+            <div>
+              <div class="trait-head">
+                <div>
+                  <span class="coord-label mono-ascii">AXIS 03 // WARM ROMANTICIST</span>
+                  <h3 class="trait-title">사평역의 톱밥 난로를 품은 낭만주의자</h3>
+                </div>
+                <span class="badge badge-coral">순수한 F 감성</span>
+              </div>
+              <p class="trait-body" style="margin-top: var(--space-sm);">
+                파스칼이 말한 인간의 채워지지 않는 고독과 공허(위락론)를 깊이 통찰하면서도, 결코 냉소에 굴복하지 않습니다. “사치와 허영도 없는 투명한 세계에서 인간은 공허함을 견딜 수 있을까” 되물으며, 대가를 바라지 않고 무조건적으로 좋아할 수 있는 <strong>순수한 사랑</strong>이 인간을 살아 있게 한다고 믿습니다. 곽재구 시인의 『사평역에서』 속 화자가 춥고 외로운 이들을 위해 말없이 던져주는 한 줌의 톱밥과 눈물—그 온기가 오다리 내면의 가장 단단한 바닥을 이룹니다.
+              </p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-sm" data-closed-label="서재 속 문장 근거 보기" onclick="toggleTraitDetail('trait-3-detail', this)" aria-expanded="false">
+                서재 속 문장 근거 보기
+              </button>
+              <div id="trait-3-detail" class="trait-evidence-panel" hidden>
+                <strong>인용 문학 스펙트럼:</strong> 정지혜 『좋아하는 마음이 우릴 구할 거야』, 김애란 『잊기좋은이름』, 니시카와 미와 『고독한 직업』(“그럼에도 불구하고로 쓰여지는 이야기”), 곽재구 『사평역에서』, 칼린 지브란(“자유롭지 못하면서 위대해질 수는 결코 없습니다”).
+              </div>
+              <div class="trait-tags" style="margin-top: var(--space-sm);">
+                <span class="tag-chip">파스칼 위락론</span>
+                <span class="tag-chip">사평역에서</span>
+                <span class="tag-chip">반냉소주의</span>
+                <span class="tag-chip">대합실의 온기</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="trait-wrapper" data-category="intellect">
+          <article class="panel trait-card">
+            <div>
+              <div class="trait-head">
+                <div>
+                  <span class="coord-label mono-ascii">AXIS 04 // FEYNMAN CONVICTION</span>
+                  <h3 class="trait-title">파인먼식 뚝심 &amp; 소신파</h3>
+                </div>
+                <span class="badge badge-brass">단단한 주체성</span>
+              </div>
+              <p class="trait-body" style="margin-top: var(--space-sm);">
+                챌린저호 폭발 사고 조사 위원회에서 관료주의와 압박에 굴하지 않고 얼음물과 O-링 실험으로 진실을 증언한 리처드 파인먼의 태도를 보며, <strong>“남들이 뭐라 하건 옳은 건 옳다고 말하고 살아야지”</strong>라고 다짐하는 흔들림 없는 소신파입니다. 동시에 쇼노 유지의 “나는 이런 사람이라고 단정 지어버리는 순간 세계는 멈춘다”는 문장을 품고, 덮어놓고 싫어하거나 편견으로 세계를 닫아버리지 않으려 경계하는 유연한 지성을 함께 지니고 있습니다.
+              </p>
+            </div>
+            <div>
+              <div class="trait-tags">
+                <span class="tag-chip">챌린저호 &amp; 파인먼</span>
+                <span class="tag-chip">팩트 기반 소신</span>
+                <span class="tag-chip">무지의 지(無知의知)</span>
+                <span class="tag-chip">선입견 거부</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="trait-wrapper" data-category="emotion">
+          <article class="panel trait-card">
+            <div>
+              <div class="trait-head">
+                <div>
+                  <span class="coord-label mono-ascii">AXIS 05 // COHERENT ETHOS</span>
+                  <h3 class="trait-title">Coherent(가간섭성) 추구형 인간관</h3>
+                </div>
+                <span class="badge badge-mint">뚜렷한 주관</span>
+              </div>
+              <p class="trait-body" style="margin-top: var(--space-sm);">
+                다케다 슌타로의 『처음 읽는 양자 컴퓨터 이야기』 p.83에서, 여러 입자가 모여 주위 환경의 간섭을 받으면 파동의 중첩 성질이 파괴되는 <strong>결잃음(Decoherence)</strong> 현상을 읽다가 단호한 TMI를 남깁니다. “나는 coherent한 사람을 좋아한다. 결잃음은 내가 좋아하는 인간 군상과는 거리가 멀지만 양자니까 이해해준다.” 물리학 개념마저 인간관계의 철학으로 번역해, 외부 소음에 휩쓸리지 않고 말과 행동의 결이 일치하는 일관된 사람을 곁에 둡니다.
+              </p>
+            </div>
+            <div>
+              <div class="trait-tags">
+                <span class="tag-chip">Coherent 인간관</span>
+                <span class="tag-chip">결잃음 사절</span>
+                <span class="tag-chip">양자만 이해해줌</span>
+                <span class="tag-chip">일관성과 진정성</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 블로그 속 킬링 포인트 어록집 -->
+    <section aria-labelledby="quotes-heading" class="reveal">
+      <div class="section-head">
+        <div>
+          <span class="coord-label mono-ascii">SECTION 03 // KILLING QUOTES ARCHIVE</span>
+          <h2 id="quotes-heading" class="section-title">블로그 속 킬링 포인트 어록집</h2>
+          <p class="section-sub">진지한 과학·경제·철학 탐구 사이사이에 툭 튀어나오는 오다리 특유의 유머와 통찰. 카드를 클릭하면 원문 맥락이 펼쳐집니다.</p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-sm" onclick="toggleAllQuotes(true)">모두 펼치기</button>
+          <button type="button" class="btn btn-sm" onclick="toggleAllQuotes(false)">모두 접기</button>
+        </div>
+      </div>
+
+      <div class="quotes-grid" id="quotes-grid" style="margin-top: var(--space-md);"></div>
+    </section>
+
+    <!-- 5. Interactive Lab: Coherent 지수 테스트 & 사유 화두 토글 -->
+    <section aria-labelledby="lab-heading" class="reveal">
+      <div class="section-head">
+        <div>
+          <span class="coord-label mono-ascii">SECTION 04 // QUANTUM &amp; PHILOSOPHY LAB</span>
+          <h2 id="lab-heading" class="section-title">Coherent 지수 테스트 &amp; 오늘의 사유 화두</h2>
+          <p class="section-sub">양자 결잃음에 맞서는 나의 가간섭성(Coherence) 지수를 측정하고, 『하루하나 철학 × 주간 철학자』 화두에 답해보세요.</p>
+        </div>
+      </div>
+
+      <div class="lab-grid" style="margin-top: var(--space-md);">
+        <!-- Coherent Index Test -->
+        <article class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+            <div>
+              <span class="coord-label mono-ascii">EXPERIMENT A // COHERENCE TEST</span>
+              <h3 class="trait-title">나의 Coherent(가간섭성) 지수 측정기</h3>
+            </div>
+            <span class="badge" id="quiz-progress-badge">응답 완료: 0 / 5</span>
+          </div>
+
+          <div id="quiz-container" style="margin-top: var(--space-sm);"></div>
+
+          <div class="action-row">
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" onclick="calculateCoherence()">Coherent 지수 판정하기</button>
+              <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">테스트 초기화</button>
+            </div>
+            <span class="coord-label" id="quiz-score-readout">INDEX: --%</span>
+          </div>
+          <p id="quiz-inline-msg" class="inline-msg" aria-live="polite"></p>
+
+          <div class="wave-well" aria-live="polite">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+              <span class="coord-label mono-ascii" id="wave-status-label">WAVEFORM // STANDBY</span>
+              <span class="badge badge-brass" id="tier-badge">대기 중 (문항 선택 필요)</span>
+            </div>
+            <svg class="wave-svg" id="wave-svg" viewBox="0 0 420 86" aria-hidden="true">
+              <line x1="0" y1="43" x2="420" y2="43" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>
+              <path id="wave-path-1" d="" fill="none" stroke="var(--primary)" stroke-width="2"></path>
+              <path id="wave-path-2" d="" fill="none" stroke="var(--tertiary)" stroke-width="1.5" opacity="0.7"></path>
+            </svg>
+            <p id="quiz-diagnosis" style="margin:0;color:var(--on-surface-variant);font-size:0.92rem;">
+              5개의 상황 문항을 선택하고 판정 버튼을 누르면, 당신의 파동이 얼마나 결잃음(Decoherence) 없이 일관적인지 오다리式 철학 티어와 함께 분석합니다.
+            </p>
+          </div>
+        </article>
+
+        <!-- Philosophical Prompt Toggle & Reflection -->
+        <article class="panel">
+          <div>
+            <span class="coord-label mono-ascii">EXPERIMENT B // ONE DAY, ONE THOUGHT</span>
+            <h3 class="trait-title">사유 화두 토글 &amp; 소크라테스 산파술 노트</h3>
+            <p class="section-sub" style="font-size:0.9rem;">『하루하나 철학』과 『주간 철학자』, 블로그 인문 기록에서 길어 올린 4가지 질문입니다.</p>
+          </div>
+
+          <div class="prompt-tabs" role="tablist" aria-label="사유 화두 선택" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-sm" role="tab" data-prompt="0" onclick="selectPrompt(0)" aria-selected="true" aria-pressed="true">01. 대 AI 시대의 인간다움</button>
+            <button type="button" class="btn btn-sm" role="tab" data-prompt="1" onclick="selectPrompt(1)" aria-selected="false" aria-pressed="false">02. 공허와 사평역의 톱밥</button>
+            <button type="button" class="btn btn-sm" role="tab" data-prompt="2" onclick="selectPrompt(2)" aria-selected="false" aria-pressed="false">03. 단정 짓기와 멈춘 세계</button>
+            <button type="button" class="btn btn-sm" role="tab" data-prompt="3" onclick="selectPrompt(3)" aria-selected="false" aria-pressed="false">04. 소음 속의 Coherent</button>
+          </div>
+
+          <div class="prompt-box" id="prompt-display">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+              <span class="coord-label mono-ascii" id="prompt-topic">THEME // AI &amp; HUMANITY</span>
+              <span class="badge badge-brass" id="prompt-teacher">스승: 데카르트 · 소크라테스</span>
+            </div>
+            <p class="prompt-question" id="prompt-question"></p>
+            <p id="prompt-hint" style="margin:0;color:var(--on-surface-variant);font-size:0.9rem;"></p>
+          </div>
+
+          <div class="input-group">
+            <label for="thought-input" class="input-label">오늘의 사유 한 줄 기록 (작성 시 세션에 자동 저장)</label>
+            <textarea id="thought-input" class="thought-textarea" placeholder="예: AI가 답을 0.1초 만에 내놓더라도, 왜 그 질문을 던져야 하는지 아파하고 고민하는 건 인간의 몫이라고 생각해요."></textarea>
+          </div>
+
+          <div class="action-row" style="margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="submitThought()">사유 남기고 소크라테스 되질문 받기</button>
+            <span class="coord-label" id="thought-count-label">기록된 사유: 0편</span>
+          </div>
+          <p id="thought-inline-msg" class="inline-msg" aria-live="polite"></p>
+
+          <div id="socrates-reply" class="socrates-reply" hidden aria-live="polite">
+            <span class="coord-label mono-ascii" style="color:var(--primary);">SOCRATIC MAIEUTICS // 산파술 되질문</span>
+            <p id="socrates-reply-text" style="margin:0;color:var(--on-surface);font-size:0.94rem;"></p>
+          </div>
+
+          <div class="saved-notes-list" id="saved-notes-list" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer / Sources -->
+    <footer class="source-footer">
+      <div>
+        <strong>자료 출처:</strong> 네이버 블로그 「Hello, World! while(breathing) . . .」(작성자: Dachshund / cosmic_bordercollie / 다현) 수록 글(『무지의 지』·『과학』·『앱』·『취미』 카테고리), 『주간 철학자(Weekly Philosopher)』(weeklyphilosophy.netlify.app) 및 『하루하나 철학』 기획 노트, 『Research report: Weekly Philosopher System』.
+      </div>
+      <div class="coord-label mono-ascii">
+        BUILT FOR COSMIC BORDERCOLLIE · 2026
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const BRAIN_LABELS = [
+      `지적 잡식 & 꼬리물기 호기심`,
+      `사평역의 톱밥 (낭만 & 온기)`,
+      `바이브코딩 폭풍 실행력`,
+      `파인먼식 소신 & Coherent 주관`,
+      `4차원 생활 위트 & B급 유머`
+    ];
+
+    const BRAIN_MODES = {
+      default: {
+        name: `평상시 균형 모드`,
+        values: [30, 25, 22, 13, 10]
+      },
+      rabbit_hole: {
+        name: `단어 하나에 꽂힌 날 모드`,
+        values: [52, 9, 14, 7, 18]
+      },
+      vibe: {
+        name: `바이브코딩 폭주 모드`,
+        values: [24, 5, 48, 14, 9]
+      },
+      midnight: {
+        name: `새벽 4시 사유 모드`,
+        values: [28, 36, 6, 20, 10]
+      }
+    };
+
+    const BRAIN_DETAILS = [
+      {
+        coord: `REGION 01 // CURIOSITY ENGINE`,
+        title: `꼬리에 꼬리를 무는 지적 잡식공룡`,
+        desc: `일상에서 스친 사소한 낯선 단어 하나도 그냥 지나치지 못합니다. 약 이름 끝의 ‘-맙’에서 단클론항체 인간화율을 추적하고, 소설 『삼체』를 읽다가 양자컴퓨터 원리서까지 파고드는 연쇄 탐구 본능이 자리한 영역입니다.`,
+        evidences: [
+          `<strong>단클론항체 -맙 시리즈:</strong> -오맙(100% 쥐) → -시맙(70%) → -주맙(90%) → -루맙(100% 인간화) 체계 완벽 해부.`,
+          `<strong>신경과학 &amp; 생화학:</strong> 파킨슨병 L-Dopa의 LAT1 수송체 혈뇌장벽(BBB) 돌파와 카비도파의 말초 경쟁 억제, 광유전학 채널로돕신(청색광)·할로로돕신(황색광) 비교.`,
+          `<strong>경제·사회 호기심:</strong> 톰소여 경제학, 메기론 생태 고증, 10년물/2년물 미 국채 금리 역전과 파랑새 증후군 정리.`
+        ],
+        quote: `“밥줘 왜 자꾸 맙맙거려? 에서 시작해 단클론항체 인간화율까지… 참 신기하다, 이런 거 다 어떻게 알아냈을까?”`
+      },
+      {
+        coord: `REGION 02 // EMPATHY &amp; ROMANTICISM`,
+        title: `사평역의 톱밥 난로를 품은 낭만주의자`,
+        desc: `차가운 이과적 호기심 아래에는 인간 존재의 고독과 공허를 묵묵히 끌어안는 깊은 F 감성이 흐릅니다. 세상을 피도 눈물도 없는 곳으로 단정 짓는 냉소를 경계하며, 아무 대가 없이 순수하게 좋아할 수 있는 마음의 힘을 믿습니다.`,
+        evidences: [
+          `<strong>파스칼과 사랑의 철학:</strong> 인간이 고독과 공허를 견디기 위해 사랑(위락)이 필요하며, 대상보다 사랑을 줄 수 있는 자세가 중요함을 통찰.`,
+          `<strong>곽재구 『사평역에서』:</strong> 추운 대합실 불빛 속에 한 줌의 톱밥과 눈물을 조용히 던지는 태도를 사랑의 원형으로 지목.`,
+          `<strong>문학적 공명:</strong> 정지혜·김애란·니시카와 미와·쇼노 유지의 문장을 수집하며 ‘그럼에도 불구하고’ 쓰여지는 이야기를 애정.`
+        ],
+        quote: `“나는 우리 삶에 생존만 있는 게 아니라 사치와 허영과 아름다움이 깃드는 게 좋았다… 냉소에서 벗어나 조금 따뜻하게 세상을 바라보면 안 될까?”`
+      },
+      {
+        coord: `REGION 03 // BUILDER DRIVE`,
+        title: `초지능 보더콜리 &amp; 바이브코딩 폭풍 실행력`,
+        desc: `머리에 꽂힌 아이디어가 생기면 일단 화면으로 만들어보고야 마는 폭발적인 실행력 영역입니다. AI(‘내 부하 제미나이’)와 30분 넘게 씨름하며 디테일을 깎고, 친구를 위한 서프라이즈 제작물까지 단숨에 현실화합니다.`,
+        evidences: [
+          `<strong>주간 철학자(Weekly Philosopher):</strong> Lv.1 아테네 거지부터 시작하는 1주 1철학자 락인 웹앱을 Netlify에 직접 배포.`,
+          `<strong>고질적 창작 열정:</strong> “그냥 만드는 게 재밌긔!”, Netlify 한도가 터질 때까지 다듬고 또 다듬는 집요함.`,
+          `<strong>일상 속 메이커:</strong> 10년 지기 정민이 생일을 위한 맞춤형 보딩패스 제작, ‘하루하나 철학’ 앱 구상.`
+        ],
+        quote: `“오늘 바이브코딩이라는 걸 알게 돼서 만들어 봄! 다듬으려고 제미나이랑 채팅하다 보면 30분 지나김 #제미나이는내부하”`
+      },
+      {
+        coord: `REGION 04 // PRINCIPLE &amp; COHERENCE`,
+        title: `파인먼식 뚝심 &amp; Coherent(가간섭성) 인간관`,
+        desc: `주변의 분위기나 권위에 휩쓸리지 않고 팩트에 기반해 옳고 그름을 말하는 단단한 중심축입니다. 양자역학에서 주위의 영향으로 파동 성질이 파괴되는 ‘결잃음(Decoherence)’을 보며, 인간관계에서도 흔들리지 않는 일관성을 선언합니다.`,
+        evidences: [
+          `<strong>리처드 파인먼 오마주:</strong> 챌린저호 사건을 보며 “남들이 뭐라 하건 옳은 건 옳다고 말하고 살아야지”라는 다짐을 아로새김.`,
+          `<strong>Coherent 지향성:</strong> 파동이 주위 간섭으로 흩어지는 결잃음을 거부하고, 안팎이 일치하는 사람에 대한 확고한 호감 표명.`,
+          `<strong>열린 인식론:</strong> 선입견으로 좋은 책과 세계를 놓치지 않으려 “덮어놓고 싫어하는 일만은 하지 말자”고 결심.`
+        ],
+        quote: `“나는 coherent한 사람을 좋아한다. 결잃음은 내가 좋아하는 인간 군상과는 거리가 멀지만 양자니까 이해해준다.”`
+      },
+      {
+        coord: `REGION 05 // COSMIC WIT`,
+        title: `4차원 생활 밀착형 위트 &amp; 유머 감각`,
+        desc: `아무리 무겁고 전문적인 논문 지식을 파고들다가도 한순간에 현실 가족사나 혈액형 개그, 솔직한 식욕으로 착지시키는 탁월한 완급 조절 능력입니다. 지적 탐구를 전혀 폼 잡지 않고 유쾌한 놀이터로 만드는 비결입니다.`,
+        evidences: [
+          `<strong>야마나카 4인자 드립:</strong> iPS 유도인자 4종을 적다가 “나는 우리집 4인자로 도입되었다”고 자연스럽게 연결.`,
+          `<strong>이성질체 개그:</strong> L형 아미노산, D형 포도당을 설명하다 “아하하 나는 B형인 O씨이다” 선언.`,
+          `<strong>합사 불가 반박:</strong> 경제학 메기론에 “메기는 민물이고 청어는 바다인데 둘이 합사가 됨?”이라는 생물학적 태클.`
+        ],
+        quote: `“그저께 돼지 실려가는 거 봤는데 걔들은 죽으러 가는 걸 알까 싶어 좀 착잡했다. 근데 돼지고기는 맛있다.. ㅠㅠ”`
+      }
+    ];
+
+    const KILLING_QUOTES = [
+      {
+        tag: `과학 / 가족 서열`,
+        badgeClass: `badge-brass`,
+        quote: `“나는 우리집 4인자(야마나카 4인자)로 도입되었다”`,
+        source: `블로그 [과학] 「노벨생리의학상 광유전학 Optogenetics」`,
+        context: `광유전학과 줄기세포(iPS) 재생치료를 비교 정리하면서, 피부세포에 도입하는 야마나카 4인자(Oct4, Klf4, c-Myc, Sox2)를 적던 중 괄호 안에 슬쩍 본인 집안 서열을 끼워 넣은 명문장입니다.`,
+        decode: `어려운 세포분화·테라토마 개념을 자기 삶의 유머로 0.1초 만에 번역해버리는 오다리식 뇌 전환 속도를 보여줍니다.`
+      },
+      {
+        tag: `생화학 / 말장난`,
+        badgeClass: `badge`,
+        quote: `“나는 B형인 O씨이다”`,
+        source: `블로그 [과학] 「파킨슨 병 환자에게 왜 도파민 대신 L-Dopa를 주는 걸까?」`,
+        context: `우리 몸의 아미노산은 모두 L형이고 포도당은 D형이라는 입체이성질체(카이랄성) 사실에 감탄하다가, 갑자기 자신의 혈액형(B형)과 성씨(O씨)를 알파벳 계열에 합류시켰습니다.`,
+        decode: `고도의 생화학적 지식과 아재 개그 사이의 경계를 허무는 천진난만한 지적 유희가 돋보입니다.`
+      },
+      {
+        tag: `경제학 / 생물 고증`,
+        badgeClass: `badge-mint`,
+        quote: `“메기는 민물이고 청어는 바다인데 둘이 합사가 됨?”`,
+        source: `경제·인문 탐구 노트 (메기론 / 톰소여 경제학)`,
+        context: `비유로 자주 쓰이는 ‘메기 효과(청어 수조에 메기를 넣어 청어들을 활발하게 만든다는 경영 이론)’를 접하고, 은유의 교훈보다 두 어종의 염분 적응력부터 따져 물었습니다.`,
+        decode: `남들이 그럴듯한 스토리로 소비하는 이론 앞에서도 팩트의 물리적·생물학적 정합성을 먼저 검증하는 이과형 리얼리스트의 면모입니다.`
+      },
+      {
+        tag: `생명윤리 / 인간미`,
+        badgeClass: `badge-coral`,
+        quote: `“돼지들은 죽으러 가는 걸 알까.. 착잡.. 근데 돼지고기는 맛있다 ㅠㅠ”`,
+        source: `블로그 [과학] 「단클론항체 (feat. 암치료제)」`,
+        context: `쥐 항체 인간화(-오맙/-시맙/-주맙/-루맙)를 공부하다 이종장기이식용 인간화 돼지와 MHC/HLA까지 생각이 뻗었고, 며칠 전 본 돼지 수송 차량을 떠올리며 깊은 연민에 잠겼습니다.`,
+        decode: `생명을 향한 섬세한 공감 능력과 인간적인 식욕의 모순을 꾸밈없이 고백하는 솔직함이 오다리의 가장 사랑스러운 매력입니다.`
+      },
+      {
+        tag: `바이브코딩 / AI 부하`,
+        badgeClass: `badge-brass`,
+        quote: `“다듬으려고 제미나이랑 채팅하다 보면 30분 지나김 #제미나이는내부하”`,
+        source: `블로그 [앱] 「Weekly philosopher 주간 철학자 - 철학을 쉽게 접하세요」`,
+        context: `제미나이를 ‘내 부하’라 부르며 광유전학 질문도 던지고 『주간 철학자』 웹앱까지 뽑아낸 뒤, 완성도를 올리느라 시간 가는 줄 모르고 몰입한 개발 후기입니다.`,
+        decode: `AI 시대에 기술에 압도당하지 않고, 오히려 호기심 많은 지휘관이 되어 도구를 능숙하게 부리는 주체적 창작자 기질이 드러납니다.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. 주변 사람들이 다 “요즘 이게 대세야”라며 한쪽으로 우르르 쏠릴 때 나는?`,
+        options: [
+          { label: `내 파동과 맞는지 먼저 따져보고, 아니면 홀로 멈춰 선다`, score: 3 },
+          { label: `일단 흐름을 관찰하되, 내 기준과 겹치는 부분만 취한다`, score: 2 },
+          { label: `혼자 붕 뜨기 싫어서 적당히 분위기를 따라간다`, score: 1 }
+        ]
+      },
+      {
+        q: `2. 뉴스나 책에서 ‘펨브롤리주맙’, ‘결잃음’ 같은 낯선 단어가 보였을 때?`,
+        options: [
+          { label: `어원(-맙 돌림자)과 메커니즘(Fc/Fab)이 풀릴 때까지 파고든다`, score: 3 },
+          { label: `대충 어떤 뜻인지 검색해서 한 줄 요약 정도만 확인한다`, score: 2 },
+          { label: `전문 용어는 내 영역이 아니니 조용히 건너뛴다`, score: 1 }
+        ]
+      },
+      {
+        q: `3. 아무리 노력해도 삶에 공허와 모순이 밀려올 때, 내가 택하는 자세는?`,
+        options: [
+          { label: `냉소를 거부하고, 그럼에도 누군가에게 톱밥 한 줌을 건넨다`, score: 3 },
+          { label: `조용히 일기나 독서로 마음을 가라앉히며 지나가길 기다린다`, score: 2 },
+          { label: `“세상 다 부질없다”며 냉소적인 농담으로 방어막을 친다`, score: 1 }
+        ]
+      },
+      {
+        q: `4. 다들 불편해하는 팩트나 옳은 이야기를 꺼내야 하는 순간이 오면?`,
+        options: [
+          { label: `파인먼처럼 얼음물 실험이라도 들어서 옳은 건 옳다고 말한다`, score: 3 },
+          { label: `상대가 상처받지 않도록 완곡하게 핵심 팩트만 짚는다`, score: 2 },
+          { label: `괜히 분란 만들기 싫어 속으로만 삼키고 넘어간다`, score: 1 }
+        ]
+      },
+      {
+        q: `5. 문득 “이거 만들면 재밌겠는데?” 하는 웹앱·선물 아이디어가 떠오르면?`,
+        options: [
+          { label: `바로 AI 부하 소환해서 30분씩 다듬고 배포 한도까지 밀어붙인다`, score: 3 },
+          { label: `메모장에 적어두고 주말에 틈이 나면 조금씩 시도해본다`, score: 2 },
+          { label: `“누가 이미 만들었겠지” 생각하며 금방 잊어버린다`, score: 1 }
+        ]
+      }
+    ];
+
+    const THOUGHT_PROMPTS = [
+      {
+        topic: `THEME 01 // 대 AI 시대의 인간다움`,
+        teacher: `스승: 데카르트 · 소크라테스`,
+        question: `“AI가 코딩도 그림도 대신 해주는 시대, 내 부하 제미나이를 부리며 인간에게 끝내 남는 ‘진짜 질문’은 무엇일까요?”`,
+        hint: `오다리의 메모: 대 AI 시대일수록 질문하고 사유하는 인간 본연의 힘이 경쟁력이자 삶의 중심이 된다. (『하루하나 철학』 & 『주간 철학자』)`
+      },
+      {
+        topic: `THEME 02 // 공허와 사평역의 톱밥`,
+        teacher: `스승: 파스칼 · 곽재구 시인`,
+        question: `“인생이 모순으로 가득하고 끝내 공허가 고인다는 걸 알면서도, 오늘 내가 톱밥 한 줌의 온기를 던지고 싶은 대상은 누구인가요?”`,
+        hint: `오다리의 메모: 사랑을 준다는 것은 대가를 바라지 않는 순수함이다. 그 순수함이 우리를 살아 있게 한다. (『좋아하는 마음이 우릴 구할 거야』 리뷰)`
+      },
+      {
+        topic: `THEME 03 // 단정 짓기와 멈춘 세계`,
+        teacher: `스승: 쇼노 유지 · 장자`,
+        question: `“‘나는 원래 이런 사람이야’라고 단정 짓는 순간 세계가 멈춘다면, 오늘 내가 덮어놓고 밀어낸 낯선 호기심은 무엇일까요?”`,
+        hint: `오다리의 메모: 편견과 선입견으로 놓치는 좋은 책과 세계가 얼마나 많을까. ‘덮어놓고’ 싫어하는 일만은 하지 말자고 결심했다.`
+      },
+      {
+        topic: `THEME 04 // 소음 속의 Coherent`,
+        teacher: `스승: 파인먼 · 마르쿠스 아우렐리우스`,
+        question: `“주위 환경의 간섭으로 파동이 흩어지는 결잃음(Decoherence)의 일상 속에서, 나만의 위상을 지켜주는 단 하나의 기준은 무엇인가요?”`,
+        hint: `오다리의 메모: 남들이 뭐라 하건 옳은 건 옳다고 말하고 살아야지. 나는 결이 흩어지지 않는 coherent한 사람이 좋다.`
+      }
+    ];
+
+    const SOCRATES_REPLIES = [
+      `흥미로운 통찰이군요! 그렇다면 만약 AI가 인간처럼 슬픔과 공허까지 완벽하게 흉내 내는 날이 온다면, 당신이 지켜낸 그 ‘진짜 질문’은 어떤 형태로 더 빛나게 될까요?`,
+      `따뜻한 시선입니다. 그런데 아무 대가도 바라지 않고 던진 그 톱밥 한 줌이 상대에게 닿지 못한 채 타버린다면, 그럼에도 당신은 내일 또 불빛 속에 톱밥을 던질 수 있겠나요?`,
+      `좋습니다! 하지만 우리가 모든 선입견을 내려놓고 세계를 열어둘 때, 동시에 ‘나는 이것만큼은 절대 타협하지 않는다’는 소신의 닻은 어디에 내려야 할까요?`,
+      `단단한 기준이 느껴집니다. 그렇다면 외부의 소음을 차단해 Coherent를 지키는 것과, 타인의 다른 파동을 받아들여 공명하는 것 사이의 균형은 어떻게 맞출 수 있을까요?`
+    ];
+
+    let appState = {
+      theme: `dark`,
+      brainMode: `default`,
+      selectedSlice: 0,
+      traitFilter: `all`,
+      expandedQuotes: [0],
+      quizAnswers: [null, null, null, null, null],
+      quizEvaluated: false,
+      activePrompt: 0,
+      savedNotes: []
+    };
+
+    let brainChartInstance = null;
+
+    function readCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore persistence errors in standalone preview
+        }
+      }
+    }
+
+    function toggleTheme() {
+      const nextTheme = appState.theme === `dark` ? `light` : `dark`;
+      applyTheme(nextTheme);
+      persistState();
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme === `light` ? `light` : `dark`;
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const btn = document.getElementById(`theme-toggle-btn`);
+      const label = document.getElementById(`theme-toggle-label`);
+      const status = document.getElementById(`header-coherence-status`);
+      if (btn) btn.setAttribute(`aria-pressed`, appState.theme === `light` ? `true` : `false`);
+      if (label) label.textContent = appState.theme === `light` ? `다크 모드 전환` : `라이트 모드 전환`;
+      if (status) {
+        status.textContent = appState.theme === `light`
+          ? `관측 모드: Warm Parchment Atlas`
+          : `관측 모드: Midnight Observatory`;
+      }
+      renderBrainChart();
+      renderWaveSvg();
+    }
+
+    function renderBrainChart() {
+      const canvas = document.getElementById(`brainChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const colors = [
+        readCssVar(`--data-1`),
+        readCssVar(`--data-2`),
+        readCssVar(`--data-3`),
+        readCssVar(`--data-4`),
+        readCssVar(`--data-5`)
+      ];
+      const borderCol = readCssVar(`--surface-container`);
+      const textCol = readCssVar(`--on-surface`);
+      const modeData = BRAIN_MODES[appState.brainMode] || BRAIN_MODES.default;
+
+      if (brainChartInstance) {
+        brainChartInstance.data.datasets[0].data = modeData.values;
+        brainChartInstance.data.datasets[0].backgroundColor = colors;
+        brainChartInstance.data.datasets[0].borderColor = borderCol;
+        brainChartInstance.options.plugins.tooltip.titleColor = textCol;
+        brainChartInstance.options.plugins.tooltip.bodyColor = textCol;
+        brainChartInstance.options.plugins.tooltip.backgroundColor = readCssVar(`--surface-container-high`);
+        brainChartInstance.options.plugins.tooltip.borderColor = readCssVar(`--outline`);
+        brainChartInstance.update();
+      } else {
+        const ctx = canvas.getContext(`2d`);
+        brainChartInstance = new Chart(ctx, {
+          type: `doughnut`,
+          data: {
+            labels: BRAIN_LABELS,
+            datasets: [{
+              data: modeData.values,
+              backgroundColor: colors,
+              borderColor: borderCol,
+              borderWidth: 2,
+              hoverOffset: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: `58%`,
+            onClick: function(evt, elements) {
+              if (elements && elements.length > 0) {
+                focusBrainSlice(elements[0].index);
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: readCssVar(`--surface-container-high`),
+                titleColor: textCol,
+                bodyColor: textCol,
+                borderColor: readCssVar(`--outline`),
+                borderWidth: 1,
+                padding: 10,
+                callbacks: {
+                  label: function(ctx) {
+                    return ` ${ctx.label}: ${ctx.parsed}%`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      renderBrainLegend();
+      renderBrainDetail();
+    }
+
+    function renderBrainLegend() {
+      const container = document.getElementById(`brain-legend`);
+      if (!container) return;
+      const modeData = BRAIN_MODES[appState.brainMode] || BRAIN_MODES.default;
+      const swatchClasses = [`swatch-1`, `swatch-2`, `swatch-3`, `swatch-4`, `swatch-5`];
+      container.innerHTML = BRAIN_LABELS.map(function(label, idx) {
+        const pressed = appState.selectedSlice === idx ? `true` : `false`;
+        return `
+          <button type="button" class="slice-btn" onclick="focusBrainSlice(${idx})" aria-pressed="${pressed}">
+            <span class="swatch ${swatchClasses[idx]}" aria-hidden="true"></span>
+            <span style="font-size:0.9rem;color:var(--on-surface);">${label}</span>
+            <span class="slice-pct">${modeData.values[idx]}%</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderBrainDetail() {
+      const item = BRAIN_DETAILS[appState.selectedSlice] || BRAIN_DETAILS[0];
+      const modeData = BRAIN_MODES[appState.brainMode] || BRAIN_MODES.default;
+      const coordEl = document.getElementById(`detail-coord`);
+      const titleEl = document.getElementById(`detail-title`);
+      const descEl = document.getElementById(`detail-desc`);
+      const evEl = document.getElementById(`detail-evidence`);
+      const quoteEl = document.getElementById(`detail-quote`);
+
+      if (coordEl) coordEl.textContent = `${item.coord} · ${modeData.name} (${modeData.values[appState.selectedSlice]}%)`;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (evEl) evEl.innerHTML = item.evidences.map(function(ev) { return `<li>${ev}</li>`; }).join(``);
+      if (quoteEl) quoteEl.textContent = item.quote;
+    }
+
+    function selectBrainMode(modeKey) {
+      if (!BRAIN_MODES[modeKey]) return;
+      appState.brainMode = modeKey;
+      const btns = document.querySelectorAll(`[data-mode]`);
+      btns.forEach(function(b) {
+        b.setAttribute(`aria-pressed`, b.getAttribute(`data-mode`) === modeKey ? `true` : `false`);
+      });
+      renderBrainChart();
+      persistState();
+    }
+
+    function focusBrainSlice(idx) {
+      appState.selectedSlice = idx;
+      renderBrainLegend();
+      renderBrainDetail();
+      persistState();
+    }
+
+    function filterTraits(category) {
+      appState.traitFilter = category;
+      const filterBtns = document.querySelectorAll(`[data-filter]`);
+      filterBtns.forEach(function(b) {
+        b.setAttribute(`aria-pressed`, b.getAttribute(`data-filter`) === category ? `true` : `false`);
+      });
+      const cards = document.querySelectorAll(`.trait-wrapper`);
+      cards.forEach(function(card) {
+        const cat = card.getAttribute(`data-category`);
+        if (category === `all` || cat === category) {
+          card.style.display = ``;
+        } else {
+          card.style.display = `none`;
+        }
+      });
+      persistState();
+    }
+
+    function toggleTraitDetail(panelId, btn) {
+      const panel = document.getElementById(panelId);
+      if (!panel || !btn) return;
+      const isHidden = panel.hasAttribute(`hidden`);
+      if (isHidden) {
+        panel.removeAttribute(`hidden`);
+        btn.setAttribute(`aria-expanded`, `true`);
+        btn.textContent = `근거 접기`;
+      } else {
+        panel.setAttribute(`hidden`, ``);
+        btn.setAttribute(`aria-expanded`, `false`);
+        btn.textContent = btn.getAttribute(`data-closed-label`) || `상세 근거 보기`;
+      }
+    }
+
+    function renderQuotes() {
+      const grid = document.getElementById(`quotes-grid`);
+      if (!grid) return;
+      grid.innerHTML = KILLING_QUOTES.map(function(q, idx) {
+        const isExpanded = appState.expandedQuotes.indexOf(idx) !== -1;
+        return `
+          <article class="panel quote-card">
+            <button type="button" class="quote-trigger" onclick="toggleQuote(${idx})" aria-expanded="${isExpanded ? `true` : `false`}">
+              <div class="quote-top-row">
+                <span class="badge ${q.badgeClass}">${q.tag}</span>
+                <span class="quote-chevron" aria-hidden="true">▼</span>
+              </div>
+              <p class="quote-text">${q.quote}</p>
+            </button>
+            <div class="quote-drawer" ${isExpanded ? `` : `hidden`}>
+              <div><strong style="color:var(--primary);">출처:</strong> ${q.source}</div>
+              <div><strong style="color:var(--on-surface);">맥락:</strong> ${q.context}</div>
+              <div><strong style="color:var(--tertiary);">정신세계 해독:</strong> ${q.decode}</div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleQuote(idx) {
+      const pos = appState.expandedQuotes.indexOf(idx);
+      if (pos === -1) {
+        appState.expandedQuotes.push(idx);
+      } else {
+        appState.expandedQuotes.splice(pos, 1);
+      }
+      renderQuotes();
+      persistState();
+    }
+
+    function toggleAllQuotes(expand) {
+      if (expand) {
+        appState.expandedQuotes = KILLING_QUOTES.map(function(_, i) { return i; });
+      } else {
+        appState.expandedQuotes = [];
+      }
+      renderQuotes();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+      container.innerHTML = QUIZ_QUESTIONS.map(function(item, qIdx) {
+        const selected = appState.quizAnswers[qIdx];
+        const optionsHtml = item.options.map(function(opt, oIdx) {
+          const isPressed = selected === oIdx ? `true` : `false`;
+          return `
+            <button type="button" class="opt-btn" onclick="selectQuizOption(${qIdx}, ${oIdx})" aria-pressed="${isPressed}">
+              ${opt.label}
+            </button>
+          `;
+        }).join(``);
+        return `
+          <div class="quiz-item">
+            <p class="quiz-q">${item.q}</p>
+            <div class="quiz-options" role="group" aria-label="문항 ${qIdx + 1} 선택지">
+              ${optionsHtml}
+            </div>
+          </div>
+        `;
+      }).join(``);
+      updateQuizProgress();
+    }
+
+    function updateQuizProgress() {
+      const answered = appState.quizAnswers.filter(function(v) { return v !== null; }).length;
+      const badge = document.getElementById(`quiz-progress-badge`);
+      if (badge) badge.textContent = `응답 완료: ${answered} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    function selectQuizOption(qIdx, oIdx) {
+      appState.quizAnswers[qIdx] = oIdx;
+      const msg = document.getElementById(`quiz-inline-msg`);
+      if (msg) msg.textContent = ``;
+      renderQuiz();
+      if (appState.quizEvaluated) {
+        evaluateAndRenderQuiz();
+      }
+      persistState();
+    }
+
+    function calculateCoherence() {
+      const unanswered = appState.quizAnswers.filter(function(v) { return v === null; }).length;
+      const msg = document.getElementById(`quiz-inline-msg`);
+      if (unanswered > 0) {
+        if (msg) msg.textContent = `아직 ${unanswered}개 문항이 남아 있습니다. 5개 문항을 모두 선택해 주세요.`;
+        return;
+      }
+      if (msg) msg.textContent = ``;
+      appState.quizEvaluated = true;
+      evaluateAndRenderQuiz();
+      persistState();
+    }
+
+    function evaluateAndRenderQuiz() {
+      let total = 0;
+      appState.quizAnswers.forEach(function(oIdx, qIdx) {
+        if (oIdx !== null && QUIZ_QUESTIONS[qIdx] && QUIZ_QUESTIONS[qIdx].options[oIdx]) {
+          total += QUIZ_QUESTIONS[qIdx].options[oIdx].score;
+        }
+      });
+      const pct = Math.round(((total - 5) / 10) * 100);
+      const readout = document.getElementById(`quiz-score-readout`);
+      const statusLabel = document.getElementById(`wave-status-label`);
+      const tierBadge = document.getElementById(`tier-badge`);
+      const diag = document.getElementById(`quiz-diagnosis`);
+
+      if (readout) readout.textContent = `INDEX: ${pct}%`;
+
+      let tierText = ``;
+      let diagText = ``;
+      let waveLabel = ``;
+      if (pct >= 80) {
+        tierText = `Lv.5 초인 (위버멘쉬) · 순수 Coherent`;
+        waveLabel = `WAVEFORM // COHERENT RESONANCE`;
+        diagText = `당신은 주변 환경의 간섭(Decoherence)에도 파동이 전혀 꺾이지 않는 완벽한 Coherent형 인간입니다! 오다리(‘Dachshund’)가 가장 아끼는 인간 군상 그 자체로, 파인먼식 소신과 사평역의 톱밥 같은 온기를 동시에 품고 있군요.`;
+      } else if (pct >= 50) {
+        tierText = `Lv.3 중세 수도사 · 조율 중인 파동`;
+        waveLabel = `WAVEFORM // PARTIAL INTERFERENCE`;
+        diagText = `상황에 따라 유연하게 공명하면서도 자기만의 중심축을 잃지 않으려 노력하는 균형파입니다. 낯선 단어가 보이면 한 걸음 더 검색해보고, 가끔은 30분씩 몰입해 나만의 결과물을 만들어보는 건 어떨까요?`;
+      } else {
+        tierText = `Lv.1 아테네 거지 · 양자 결잃음 주의보`;
+        waveLabel = `WAVEFORM // DECOHERENCE DETECTED`;
+        diagText = `주변의 시선과 소음에 파동이 살짝 흩어졌지만 괜찮습니다! “양자니까 이해해준다”던 오다리처럼, 오늘 『주간 철학자』 소크라테스와 첫 대화를 시작하며 나만의 파동을 천천히 되찾아 보세요.`;
+      }
+
+      if (statusLabel) statusLabel.textContent = waveLabel;
+      if (tierBadge) tierBadge.textContent = tierText;
+      if (diag) diag.textContent = diagText;
+      renderWaveSvg(pct);
+    }
+
+    function renderWaveSvg(pctOverride) {
+      const p1 = document.getElementById(`wave-path-1`);
+      const p2 = document.getElementById(`wave-path-2`);
+      if (!p1 || !p2) return;
+
+      let pct = 75;
+      if (typeof pctOverride === `number`) {
+        pct = pctOverride;
+      } else if (appState.quizEvaluated) {
+        let total = 0;
+        appState.quizAnswers.forEach(function(oIdx, qIdx) {
+          if (oIdx !== null && QUIZ_QUESTIONS[qIdx]) total += QUIZ_QUESTIONS[qIdx].options[oIdx].score;
+        });
+        pct = Math.round(((total - 5) / 10) * 100);
+      }
+
+      const noise = appState.quizEvaluated ? (100 - pct) / 100 : 0.35;
+      let d1 = ``;
+      let d2 = ``;
+      for (let x = 0; x <= 420; x += 6) {
+        const y1 = 43 + Math.sin(x * 0.055) * 24 + Math.sin(x * 0.23) * (noise * 14);
+        const y2 = 43 + Math.sin(x * 0.055 + (noise * 1.8)) * 20 - Math.cos(x * 0.19) * (noise * 12);
+        d1 += (x === 0 ? `M ` : ` L `) + x + ` ` + y1.toFixed(1);
+        d2 += (x === 0 ? `M ` : ` L `) + x + ` ` + y2.toFixed(1);
+      }
+      p1.setAttribute(`d`, d1);
+      p2.setAttribute(`d`, d2);
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `한 번 더 클릭 시 초기화`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `테스트 초기화`;
+      appState.quizAnswers = [null, null, null, null, null];
+      appState.quizEvaluated = false;
+
+      const readout = document.getElementById(`quiz-score-readout`);
+      const statusLabel = document.getElementById(`wave-status-label`);
+      const tierBadge = document.getElementById(`tier-badge`);
+      const diag = document.getElementById(`quiz-diagnosis`);
+      const msg = document.getElementById(`quiz-inline-msg`);
+      if (readout) readout.textContent = `INDEX: --%`;
+      if (statusLabel) statusLabel.textContent = `WAVEFORM // STANDBY`;
+      if (tierBadge) tierBadge.textContent = `대기 중 (문항 선택 필요)`;
+      if (diag) diag.textContent = `5개의 상황 문항을 선택하고 판정 버튼을 누르면, 당신의 파동이 얼마나 결잃음(Decoherence) 없이 일관적인지 오다리式 철학 티어와 함께 분석합니다.`;
+      if (msg) msg.textContent = ``;
+
+      renderQuiz();
+      renderWaveSvg();
+      persistState();
+    }
+
+    function selectPrompt(idx) {
+      if (!THOUGHT_PROMPTS[idx]) return;
+      appState.activePrompt = idx;
+      const tabs = document.querySelectorAll(`[data-prompt]`);
+      tabs.forEach(function(t) {
+        const active = Number(t.getAttribute(`data-prompt`)) === idx;
+        t.setAttribute(`aria-selected`, active ? `true` : `false`);
+        t.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+
+      const p = THOUGHT_PROMPTS[idx];
+      const topicEl = document.getElementById(`prompt-topic`);
+      const teacherEl = document.getElementById(`prompt-teacher`);
+      const qEl = document.getElementById(`prompt-question`);
+      const hEl = document.getElementById(`prompt-hint`);
+      const replyBox = document.getElementById(`socrates-reply`);
+
+      if (topicEl) topicEl.textContent = p.topic;
+      if (teacherEl) teacherEl.textContent = p.teacher;
+      if (qEl) qEl.textContent = p.question;
+      if (hEl) hEl.textContent = p.hint;
+      if (replyBox) replyBox.setAttribute(`hidden`, ``);
+      persistState();
+    }
+
+    function submitThought() {
+      const input = document.getElementById(`thought-input`);
+      const msg = document.getElementById(`thought-inline-msg`);
+      const replyBox = document.getElementById(`socrates-reply`);
+      const replyText = document.getElementById(`socrates-reply-text`);
+      if (!input) return;
+
+      const text = input.value.trim();
+      if (text.length < 4) {
+        if (msg) msg.textContent = `짧은 생각이라도 최소 4자 이상 남겨야 소크라테스가 되질문을 건넬 수 있습니다.`;
+        return;
+      }
+      if (msg) msg.textContent = ``;
+
+      const idx = appState.activePrompt || 0;
+      const promptTitle = THOUGHT_PROMPTS[idx].topic;
+      appState.savedNotes.unshift({
+        topic: promptTitle,
+        text: text
+      });
+      if (appState.savedNotes.length > 4) {
+        appState.savedNotes = appState.savedNotes.slice(0, 4);
+      }
+
+      if (replyText) replyText.textContent = SOCRATES_REPLIES[idx];
+      if (replyBox) replyBox.removeAttribute(`hidden`);
+      input.value = ``;
+      renderSavedNotes();
+      persistState();
+    }
+
+    function renderSavedNotes() {
+      const list = document.getElementById(`saved-notes-list`);
+      const countLabel = document.getElementById(`thought-count-label`);
+      if (countLabel) countLabel.textContent = `기록된 사유: ${appState.savedNotes.length}편`;
+      if (!list) return;
+
+      if (appState.savedNotes.length === 0) {
+        list.innerHTML = ``;
+        return;
+      }
+
+      list.innerHTML = appState.savedNotes.map(function(note) {
+        const safeText = note.text.replace(/</g, `&lt;`).replace(/>/g, `&gt;`);
+        return `
+          <div class="saved-note-item">
+            <span class="coord-label mono-ascii" style="display:block;margin-bottom:var(--space-xs);">${note.topic}</span>
+            <span>${safeText}</span>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function initScrollReveal() {
+      const targets = document.querySelectorAll(`.reveal:not(.is-visible)`);
+      if (!(`IntersectionObserver` in window)) {
+        targets.forEach(function(el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const io = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      targets.forEach(function(el) { io.observe(el); });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(appState, saved);
+          }
+        } catch (e) {
+          // Use default state
+        }
+      }
+
+      applyTheme(appState.theme);
+      selectBrainMode(appState.brainMode);
+      filterTraits(appState.traitFilter);
+      renderQuotes();
+      renderQuiz();
+      if (appState.quizEvaluated) {
+        evaluateAndRenderQuiz();
+      } else {
+        renderWaveSvg();
+      }
+      selectPrompt(appState.activePrompt);
+      renderSavedNotes();
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

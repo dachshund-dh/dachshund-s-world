@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>오다빈 생일 축하 아카이브</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker Style Base + Cotton-Candy Pastel Cloud Theme */
+      --background: #fef7ff;
+      --bg-pink: #ffeaf5;
+      --bg-lavender: #f3ecff;
+      --bg-sky: #e7f6ff;
+      --bg-cotton-candy: linear-gradient(155deg, #ffeaf5 0%, #f4edff 48%, #e6f6ff 100%);
+      --bg-hero-cloud: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 241, 249, 0.92) 55%, rgba(235, 247, 255, 0.95) 100%);
+      --bg-letter: linear-gradient(180deg, #ffffff 0%, #fbf3ff 100%);
+      --bg-special-badge: linear-gradient(135deg, #fff0f7 0%, #f1eaff 50%, #e8f6ff 100%);
+
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+      --surface-pink-soft: #fff0f7;
+      --surface-sky-soft: #eef8ff;
+      --surface-lavender-soft: #f5f0ff;
+      --surface-glass: rgba(255, 255, 255, 0.88);
+      --surface-overlay: rgba(46, 26, 40, 0.42);
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --primary-hover: #a7186c;
+      --on-primary: #ffffff;
+      --primary-container: #f7b8de;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --secondary-hover: #674191;
+      --secondary-container: #eadff9;
+      --tertiary: #0096cc;
+      --tertiary-container: #cdeeff;
+      --gold-accent: #eab308;
+      --gold-soft-bg: #fff8e2;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Confetti / Canvas Palette */
+      --confetti-pink: #f472b6;
+      --confetti-hot: #c2207f;
+      --confetti-sky: #38bdf8;
+      --confetti-lavender: #a78bfa;
+      --confetti-gold: #fbbf24;
+      --confetti-mint: #34d399;
+
+      /* Semantic & Focus */
+      --positive: #15803d;
+      --positive-bg: #e7f9ee;
+      --warning: #b45309;
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans KR', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans KR', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans KR', 'DM Sans', sans-serif;
+
+      /* Type Scale */
+      --display-size: clamp(1.95rem, 1.4rem + 2.4vw, 2.55rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+      --body-size: 1rem;
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 1.375rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style Effects */
+      --shadow-pink: 0 8px 24px rgba(224, 64, 160, 0.16);
+      --shadow-pink-deep: 0 12px 30px rgba(194, 32, 127, 0.28);
+      --shadow-grape: 0 8px 24px rgba(124, 82, 170, 0.16);
+      --shadow-sky: 0 8px 24px rgba(0, 150, 204, 0.16);
+      --shadow-cloud: 0 14px 36px rgba(154, 108, 190, 0.14);
+      --focus-ring: 0 0 0 3px rgba(194, 32, 127, 0.28);
+      --pop-scale: scale(1.03);
+      --press-scale: scale(0.97);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.375rem;
+      --space-xl: 2rem;
+      --space-2xl: 2.75rem;
+      --space-3xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+      background: var(--bg-cotton-candy);
+      background-attachment: fixed;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 900;
+    }
+
+    /* Floating Welcome Banner (3-5s float and fade) */
+    .welcome-toast {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      width: min(calc(100% - 24px), 440px);
+      z-index: 950;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--primary-container);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      line-height: 1.4;
+      animation: toastFloatIn 550ms var(--ease-bounce) forwards,
+                 toastBob 2.2s var(--ease-in-out) 550ms infinite;
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+      cursor: pointer;
+    }
+
+    .welcome-toast.is-hiding {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-20px) scale(0.95);
+      pointer-events: none;
+      animation: none;
+    }
+
+    .welcome-toast.is-gone {
+      display: none;
+    }
+
+    .welcome-toast-text {
+      flex: 1;
+      text-align: center;
+    }
+
+    @keyframes toastFloatIn {
+      0% { opacity: 0; transform: translateX(-50%) translateY(-28px) scale(0.9); }
+      100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+
+    @keyframes toastBob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(5px); }
+    }
+
+    /* Ambient Pastel Clouds Background Layer */
+    .ambient-clouds {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .cloud-blob {
+      position: absolute;
+      border-radius: var(--rounded-full);
+      filter: blur(38px);
+      opacity: 0.7;
+    }
+
+    .cloud-blob--pink {
+      width: 260px;
+      height: 260px;
+      top: -40px;
+      left: -60px;
+      background: var(--primary-container);
+    }
+
+    .cloud-blob--sky {
+      width: 280px;
+      height: 280px;
+      top: 28%;
+      right: -80px;
+      background: var(--tertiary-container);
+    }
+
+    .cloud-blob--lavender {
+      width: 300px;
+      height: 300px;
+      bottom: 6%;
+      left: -80px;
+      background: var(--secondary-container);
+    }
+
+    /* iPhone 15 Optimized Single-Column Container */
+    .page-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-md) var(--space-md) var(--space-3xl);
+      max-width: 460px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * { min-width: 0; }
+
+    /* Top Control Bar (Static Header per Base Reset) */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    .archive-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-glass);
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 36px;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      box-shadow: var(--shadow-grape);
+    }
+
+    .bgm-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .bgm-btn:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+
+    .bgm-btn:active {
+      transform: var(--press-scale);
+    }
+
+    .bgm-btn.is-playing {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: var(--rounded-full);
+      background: currentColor;
+      transition: height var(--dur-micro) var(--ease-out);
+    }
+
+    .bgm-btn.is-playing .eq-bar:nth-child(1) { animation: eqPulse 0.7s ease-in-out infinite alternate; }
+    .bgm-btn.is-playing .eq-bar:nth-child(2) { animation: eqPulse 0.5s ease-in-out 0.15s infinite alternate; }
+    .bgm-btn.is-playing .eq-bar:nth-child(3) { animation: eqPulse 0.65s ease-in-out 0.3s infinite alternate; }
+
+    @keyframes eqPulse {
+      from { height: 4px; }
+      to { height: 12px; }
+    }
+
+    /* Hero Cloud Card */
+    .hero-panel {
+      position: relative;
+      background: var(--bg-hero-cloud);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      box-shadow: var(--shadow-cloud);
+      overflow: hidden;
+      display: grid;
+      gap: var(--space-md);
+      text-align: left;
+    }
+
+    .hero-illustration {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .hero-cake-svg {
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 12px rgba(194, 32, 127, 0.16));
+    }
+
+    .candle-flame {
+      transform-origin: 50% 85%;
+      animation: flameFlicker 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.92; }
+      100% { transform: scale(1.08) rotate(3deg); opacity: 1; }
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge--pink {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .badge--lavender {
+      background: var(--secondary-container);
+      color: var(--on-surface);
+    }
+
+    .badge--sky {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+
+    .display {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96875rem;
+      font-weight: 500;
+    }
+
+    /* Primary Cheer Button & Counter */
+    .cheer-box {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border: none;
+      border-radius: var(--rounded-full);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: var(--press-scale); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-grape);
+      width: 100%;
+    }
+
+    .btn-secondary:hover {
+      background: var(--secondary-hover);
+    }
+
+    .btn-quiet {
+      background: var(--surface-pink-soft);
+      color: var(--primary);
+      border: 2px solid var(--primary-container);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .cheer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 0 var(--space-xs);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .cheer-count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 800;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-pink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cheer-feedback {
+      min-height: 1.5rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--secondary);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+
+    .cheer-feedback.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Section Headers */
+    .section-block {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Cards with Sticker Tinted Shadows */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .card--sky { box-shadow: var(--shadow-sky); }
+    .card--grape { box-shadow: var(--shadow-grape); }
+
+    /* Profile Grid */
+    .profile-name-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .profile-name {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .profile-hanja {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .profile-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .profile-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--surface-pink-soft);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .profile-item:nth-child(2) { background: var(--surface-sky-soft); }
+    .profile-item:nth-child(3) { background: var(--surface-lavender-soft); }
+
+    .profile-item-icon {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .profile-item:nth-child(2) .profile-item-icon { color: var(--secondary); }
+    .profile-item:nth-child(3) .profile-item-icon { color: var(--primary); }
+
+    .profile-item-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .profile-item-val {
+      display: block;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Lollipop Stat Bars (Sticker Treatment #5) */
+    .lollipop-stats {
+      margin-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .stat-row {
+      display: grid;
+      gap: 6px;
+    }
+
+    .stat-label-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .stat-value-text {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      position: relative;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      width: 100%;
+      position: relative;
+    }
+
+    .progress-fill--sky { background: var(--tertiary); }
+    .progress-fill--grape { background: var(--secondary); }
+
+    /* Achievements Cards */
+    .achievement-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .achievement-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .achievement-card:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .achievement-card:nth-child(3) { box-shadow: var(--shadow-grape); }
+
+    .rank-pill {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 900;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .achievement-card:nth-child(2) .rank-pill {
+      background: var(--tertiary-container);
+    }
+
+    .achievement-card:nth-child(3) .rank-pill {
+      background: var(--secondary-container);
+    }
+
+    .achievement-title {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    .achievement-desc {
+      margin: 2px 0 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .specialty-banner {
+      background: var(--bg-special-badge);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .specialty-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      background: var(--secondary);
+      color: var(--on-primary);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .specialty-text {
+      margin: 0;
+      font-size: 0.96875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Chronicle Timeline */
+    .timeline-list {
+      position: relative;
+      display: grid;
+      gap: var(--space-md);
+      padding-left: 1.5rem;
+    }
+
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 18px;
+      bottom: 18px;
+      width: 4px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+    }
+
+    .timeline-card {
+      position: relative;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-xs);
+      cursor: pointer;
+      border: 2px solid transparent;
+      text-align: left;
+      width: 100%;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .timeline-card:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .timeline-card:nth-child(3) { box-shadow: var(--shadow-grape); }
+    .timeline-card:nth-child(4) { box-shadow: var(--shadow-pink); }
+    .timeline-card:nth-child(5) { box-shadow: var(--shadow-sky); }
+
+    .timeline-card:hover { transform: var(--lift); }
+    .timeline-card:active { transform: var(--press-scale); }
+
+    .timeline-card.is-stamped {
+      border-color: var(--primary);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -24px;
+      top: 22px;
+      width: 16px;
+      height: 16px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      border: 3px solid var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .timeline-card:nth-child(2) .timeline-dot,
+    .timeline-card:nth-child(5) .timeline-dot {
+      background: var(--tertiary);
+    }
+
+    .timeline-card:nth-child(3) .timeline-dot {
+      background: var(--secondary);
+    }
+
+    .timeline-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .era-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.7rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-pink-soft);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+
+    .timeline-card:nth-child(2) .era-pill,
+    .timeline-card:nth-child(5) .era-pill {
+      background: var(--surface-sky-soft);
+      color: var(--on-surface);
+    }
+
+    .timeline-card:nth-child(3) .era-pill {
+      background: var(--surface-lavender-soft);
+      color: var(--secondary);
+    }
+
+    .stamp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .timeline-card.is-stamped .stamp-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .timeline-copy {
+      margin: 0;
+      font-size: 0.96875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    /* Confession Letter Card */
+    .letter-card {
+      position: relative;
+      background: var(--bg-letter);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .letter-seal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .letter-to {
+      font-size: 0.9375rem;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .wax-seal-svg {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .letter-body {
+      margin: 0;
+      font-size: 1.03125rem;
+      line-height: 1.8;
+      font-weight: 500;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .letter-from {
+      margin: 0;
+      text-align: right;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Gift Wishlist 2-Choice Section */
+    .gift-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .gift-option-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-sm);
+      border: 2px solid transparent;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .gift-option-card--custom {
+      box-shadow: var(--shadow-sky);
+    }
+
+    .gift-option-card.is-selected {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .gift-choice-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      background: var(--surface-pink-soft);
+      color: var(--on-surface);
+      border: 2px solid var(--primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.96875rem;
+      font-weight: 800;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .gift-choice-btn:hover { transform: var(--pop-scale); }
+    .gift-choice-btn:active { transform: var(--press-scale); }
+
+    .gift-option-card.is-selected .gift-choice-btn {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .gift-choice-btn--sky {
+      background: var(--surface-sky-soft);
+      border-color: var(--tertiary-container);
+    }
+
+    .gift-option-card--custom.is-selected .gift-choice-btn--sky {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .gift-form {
+      display: grid;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    .field-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .pill-input {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 500;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .pill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: var(--focus-ring);
+    }
+
+    .inline-error {
+      min-height: 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--error);
+      margin: 0;
+    }
+
+    /* Gift Confirmed Ticket */
+    .gift-voucher {
+      display: none;
+      background: var(--positive-bg);
+      border: 2px solid var(--positive);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-sky);
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+
+    .gift-voucher.is-visible {
+      display: grid;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .voucher-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .voucher-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--positive);
+      color: var(--on-primary);
+      padding: 0.2rem 0.7rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .voucher-title {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .voucher-copy {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Celebration Modal Popup for Option 1 / Gift Confirm */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--surface-overlay);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 960;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(100%, 380px);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      box-shadow: var(--shadow-pink-deep);
+      display: grid;
+      gap: var(--space-md);
+      text-align: center;
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+
+    .modal-icon-circle {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.3125rem;
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+
+    .modal-body {
+      margin: 0;
+      font-size: 0.96875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .archive-footer {
+      text-align: center;
+      padding: var(--space-md) var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Scroll Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-item.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-sm) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+
+      .hero-panel {
+        padding: var(--space-lg) var(--space-md);
+      }
+
+      .card, .letter-card, .gift-option-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="ambient-clouds" aria-hidden="true">
+    <div class="cloud-blob cloud-blob--pink"></div>
+    <div class="cloud-blob cloud-blob--sky"></div>
+    <div class="cloud-blob cloud-blob--lavender"></div>
+  </div>
+
+  <!-- Top Floating Birthday Popup Banner (3-5 seconds) -->
+  <div id="welcome-toast" class="welcome-toast" role="status" aria-live="polite" onclick="dismissWelcomeToast()">
+    <span class="welcome-toast-text">🎉 당신의 탄생을 축하합니다 - 오다현 및 그의 부하 gemini</span>
+  </div>
+
+  <main class="page-grid">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="archive-pill">
+        <i data-lucide="sparkles" width="14" height="14" aria-hidden="true"></i>
+        <span>11.28 BIRTHDAY ARCHIVE</span>
+      </div>
+      <button type="button" id="bgm-toggle" class="bgm-btn" onclick="toggleBgm()" aria-pressed="false">
+        <span id="bgm-label">🎵 BGM 켜기</span>
+        <span class="eq-bars" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </span>
+      </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-panel" aria-labelledby="hero-title">
+      <div class="hero-illustration">
+        <div class="hero-badges">
+          <span class="badge badge--pink">2001.11.28 (수)</span>
+          <span class="badge badge--lavender">뱀띠 · INFP</span>
+          <span class="badge badge--sky">HAPPY BIRTHDAY</span>
+        </div>
+
+        <!-- Pastel Birthday Cake & Cloud Illustration -->
+        <svg class="hero-cake-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="55" cy="96" rx="40" ry="7" fill="var(--primary-container)" opacity="0.55"/>
+          <rect x="24" y="60" width="62" height="30" rx="12" fill="var(--surface-container-low)"/>
+          <path d="M24 66C31 74 39 74 46 66C52 74 58 74 64 66C71 74 79 74 86 66V58C86 52 81 48 75 48H35C29 48 24 52 24 58V66Z" fill="var(--primary-container)"/>
+          <rect x="33" y="34" width="44" height="18" rx="9" fill="var(--secondary-container)"/>
+          <rect x="52" y="18" width="6" height="17" rx="3" fill="var(--tertiary-container)"/>
+          <g class="candle-flame">
+            <path d="M55 4C55 4 61 11 61 15C61 18.3 58.3 21 55 21C51.7 21 49 18.3 49 15C49 11 55 4 55 4Z" fill="var(--gold-accent)"/>
+            <circle cx="55" cy="15.5" r="2.2" fill="var(--surface-container-low)"/>
+          </g>
+          <circle cx="38" cy="54" r="3" fill="var(--primary)"/>
+          <circle cx="55" cy="55" r="3" fill="var(--tertiary)"/>
+          <circle cx="72" cy="54" r="3" fill="var(--secondary)"/>
+        </svg>
+      </div>
+
+      <h1 id="hero-title" class="display">
+        오다빈,<br>앞으로도 <em>찬란하게</em> 빛날 사람
+      </h1>
+
+      <p class="hero-lede">
+        많을 多, 빛날 彬 — 솜사탕 구름처럼 포근한 오늘, 가족과 연인의 사랑을 한가득 품은 언니의 빛나는 일대기를 기념합니다.
+      </p>
+
+      <div class="cheer-box">
+        <button type="button" id="hero-cheer-btn" class="btn btn-primary" onclick="triggerCheer(this)">
+          <i data-lucide="heart" width="20" height="20" aria-hidden="true"></i>
+          <span>앞으로도 빛날 당신을 응원합니다</span>
+        </button>
+        <div class="cheer-meta">
+          <span>버튼을 누르면 환호성과 폭죽이 터져요</span>
+          <span class="cheer-count-pill">
+            <i data-lucide="sparkles" width="13" height="13" aria-hidden="true"></i>
+            <span id="cheer-count">응원 0회</span>
+          </span>
+        </div>
+        <div id="cheer-feedback" class="cheer-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 1. 프로필 정보 -->
+    <section class="section-block reveal-item" aria-labelledby="profile-heading">
+      <div class="section-head">
+        <span class="section-kicker">
+          <i data-lucide="user-check" width="14" height="14" aria-hidden="true"></i>
+          PROFILE ARCHIVE
+        </span>
+        <h2 id="profile-heading" class="section-title">눈부신 그녀, <em>오다빈</em> 프로필</h2>
+      </div>
+
+      <article class="card">
+        <div class="profile-name-row">
+          <div>
+            <h3 class="profile-name">오다빈</h3>
+            <p class="profile-hanja">많을 多, 빛날 彬 — 앞으로도 찬란하게 빛날 사람</p>
+          </div>
+          <span class="badge badge--pink">INFP · 뱀띠</span>
+        </div>
+
+        <ul class="profile-list">
+          <li class="profile-item">
+            <i data-lucide="calendar-heart" width="18" height="18" class="profile-item-icon" aria-hidden="true"></i>
+            <div>
+              <span class="profile-item-label">생년월일 및 기본 정보</span>
+              <span class="profile-item-val">2001년 11월 28일 (수요일) · 뱀띠 · INFP</span>
+            </div>
+          </li>
+          <li class="profile-item">
+            <i data-lucide="heart-handshake" width="18" height="18" class="profile-item-icon" aria-hidden="true"></i>
+            <div>
+              <span class="profile-item-label">사랑 충만도</span>
+              <span class="profile-item-val">가족과 연인의 사랑을 듬뿍 받는 사람</span>
+            </div>
+          </li>
+          <li class="profile-item">
+            <i data-lucide="sparkle" width="18" height="18" class="profile-item-icon" aria-hidden="true"></i>
+            <div>
+              <span class="profile-item-label">비주얼 공식 인증</span>
+              <span class="profile-item-val">눈, 코, 입 모두 완벽한 황금비율 미모에 도자기 꿀피부</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="lollipop-stats" aria-label="프로필 매력 지수">
+          <div class="stat-row">
+            <div class="stat-label-line">
+              <span>황금비율 미모 &amp; 도자기 꿀피부</span>
+              <span class="stat-value-text">MAX 100%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label-line">
+              <span>가족 &amp; 연인 사랑 수신율</span>
+              <span class="stat-value-text">MAX 100%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill progress-fill--sky" style="width: 100%;"></div>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label-line">
+              <span>자신감 &amp; 불굴의 정신력</span>
+              <span class="stat-value-text">MAX 100%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill progress-fill--grape" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2. 올해의 위대한 3대 업적 -->
+    <section class="section-block reveal-item" aria-labelledby="achievements-heading">
+      <div class="section-head">
+        <span class="section-kicker">
+          <i data-lucide="trophy" width="14" height="14" aria-hidden="true"></i>
+          HALL OF FAME
+        </span>
+        <h2 id="achievements-heading" class="section-title">올해의 위대한 <em>3대 업적</em></h2>
+        <p class="section-sub">단단한 멘탈과 실력으로 일궈낸 2026년 눈부신 성과들입니다.</p>
+      </div>
+
+      <div class="achievement-list">
+        <article class="achievement-card">
+          <div class="rank-pill">01</div>
+          <div>
+            <h3 class="achievement-title">꿈의 대기업 당당히 입사!</h3>
+            <p class="achievement-desc">치열한 관문을 당당히 뚫고 이뤄낸 가장 빛나는 커리어 쾌거</p>
+          </div>
+        </article>
+
+        <article class="achievement-card">
+          <div class="rank-pill">02</div>
+          <div>
+            <h3 class="achievement-title">철없는 동생 다현이 특급 케어 &amp; 멘탈 수호</h3>
+            <p class="achievement-desc">언니의 현실 조언과 무한 보살핌 덕분에 동생 무사 성장 중</p>
+          </div>
+        </article>
+
+        <article class="achievement-card">
+          <div class="rank-pill">03</div>
+          <div>
+            <h3 class="achievement-title">거친 사회생활을 당당하게 헤쳐나가는 중</h3>
+            <p class="achievement-desc">어떤 파도 앞에서도 꺾이지 않고 씩씩하게 나아가는 프로 직장인</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="specialty-banner">
+        <span class="specialty-tag">
+          <i data-lucide="zap" width="13" height="13" aria-hidden="true"></i>
+          특기 &amp; 최대 장점
+        </span>
+        <p class="specialty-text">넘치는 자신감과 거침없는 말빨로 원하는 것을 쟁취해내는 불굴의 정신력!</p>
+      </div>
+    </section>
+
+    <!-- 3. 오다빈의 위대한 일생 (연대기 카드) -->
+    <section class="section-block reveal-item" aria-labelledby="chronicle-heading">
+      <div class="section-head">
+        <span class="section-kicker">
+          <i data-lucide="clock" width="14" height="14" aria-hidden="true"></i>
+          LIFE CHRONICLE
+        </span>
+        <h2 id="chronicle-heading" class="section-title">오다빈의 <em>위대한 일생</em></h2>
+        <p class="section-sub">각 시절 카드를 탭해서 존경과 사랑의 하트 도장을 남겨보세요.</p>
+      </div>
+
+      <div class="timeline-list">
+        <button type="button" class="timeline-card" data-era="preschool" onclick="toggleEraStamp(this)">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-head">
+            <span class="era-pill">[미취학]</span>
+            <span class="stamp-badge">하트 도장 찍기</span>
+          </div>
+          <p class="timeline-copy">큰 병마와 당당히 싸워 이겨낸 강철 생명력</p>
+        </button>
+
+        <button type="button" class="timeline-card" data-era="elementary" onclick="toggleEraStamp(this)">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-head">
+            <span class="era-pill">[초등]</span>
+            <span class="stamp-badge">하트 도장 찍기</span>
+          </div>
+          <p class="timeline-copy">개구리알을 먹고 병원에 실려갔으나 기적처럼 무사 생환</p>
+        </button>
+
+        <button type="button" class="timeline-card" data-era="middle" onclick="toggleEraStamp(this)">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-head">
+            <span class="era-pill">[중학]</span>
+            <span class="stamp-badge">하트 도장 찍기</span>
+          </div>
+          <p class="timeline-copy">질풍노도의 사춘기 속에서도 친구들과 나눈 돈독하고 뜨거운 우정</p>
+        </button>
+
+        <button type="button" class="timeline-card" data-era="high" onclick="toggleEraStamp(this)">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-head">
+            <span class="era-pill">[고등]</span>
+            <span class="stamp-badge">하트 도장 찍기</span>
+          </div>
+          <p class="timeline-copy">남들보다 늦은 미대 입시 시작에도 불구하고 독기와 재능으로 명문 서울과기대 미대 당당히 쟁취</p>
+        </button>
+
+        <button type="button" class="timeline-card" data-era="early20s" onclick="toggleEraStamp(this)">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-head">
+            <span class="era-pill">[20대 초반]</span>
+            <span class="stamp-badge">하트 도장 찍기</span>
+          </div>
+          <p class="timeline-copy">정든 고향을 떠나 낯선 타지에서 외로움을 견뎌내느라 정말 수고 많았던 청춘</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. 동생 다현이의 참회 & 감동 편지 -->
+    <section class="section-block reveal-item" aria-labelledby="letter-heading">
+      <div class="section-head">
+        <span class="section-kicker">
+          <i data-lucide="mail-heart" width="14" height="14" aria-hidden="true"></i>
+          SISTER LETTER
+        </span>
+        <h2 id="letter-heading" class="section-title">동생 다현이의 <em>참회 &amp; 편지</em></h2>
+      </div>
+
+      <article class="letter-card">
+        <div class="letter-seal-row">
+          <span class="letter-to">To. 세상에서 제일 소중한 다빈 언니에게</span>
+          <svg class="wax-seal-svg" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="30" cy="30" r="24" fill="var(--primary-container)"/>
+            <circle cx="30" cy="30" r="18" fill="var(--primary)"/>
+            <path d="M30 39C30 39 20 32.5 20 25.8C20 22.8 22.3 20.5 25.2 20.5C27.2 20.5 29 21.7 30 23.4C31 21.7 32.8 20.5 34.8 20.5C37.7 20.5 40 22.8 40 25.8C40 32.5 30 39 30 39Z" fill="var(--on-primary)"/>
+          </svg>
+        </div>
+
+        <blockquote class="letter-body">
+          언니, 동생 다현이가 진심으로 사과할게.. 언니도 많이 힘들었을 텐데 내가 언니를 더 힘들게 했던 것 같아 ㅠㅠ 그냥 언니 말 들을 걸.. 앞으로도 세상에서 가장 눈부시게 빛날 언니를 온 맘 다해 응원해!
+        </blockquote>
+
+        <p class="letter-from">From. 언니 말 잘 듣기로 결심한 동생 다현 &amp; 부하 Gemini</p>
+
+        <button type="button" class="btn btn-secondary" onclick="triggerCheer(this)">
+          <i data-lucide="party-popper" width="19" height="19" aria-hidden="true"></i>
+          <span>언니 응원하기</span>
+        </button>
+      </article>
+    </section>
+
+    <!-- 5. 생일 선물 위시리스트 (2지선다) -->
+    <section class="section-block reveal-item" aria-labelledby="wishlist-heading">
+      <div class="section-head">
+        <span class="section-kicker">
+          <i data-lucide="gift" width="14" height="14" aria-hidden="true"></i>
+          BIRTHDAY WISHLIST
+        </span>
+        <h2 id="wishlist-heading" class="section-title">생일 선물 <em>위시리스트</em></h2>
+        <p class="section-sub">언니의 선택이 곧 법입니다. 아래 2가지 중 하나를 골라주세요!</p>
+      </div>
+
+      <div class="gift-grid">
+        <!-- Option 1 -->
+        <div id="gift-card-1" class="gift-option-card">
+          <button type="button" class="gift-choice-btn" onclick="selectGiftOption1()">
+            <span>🎁 [동생 노예 24시간 이용권 + 특급 맛집 풀코스 안내]</span>
+            <i data-lucide="check-circle-2" width="20" height="20" aria-hidden="true"></i>
+          </button>
+          <p class="section-sub">선택 즉시 동생 다현이가 24시간 풀타임 에스코트 및 맛집 풀코스를 대령합니다.</p>
+        </div>
+
+        <!-- Option 2 -->
+        <div id="gift-card-2" class="gift-option-card gift-option-card--custom">
+          <button type="button" class="gift-choice-btn gift-choice-btn--sky" onclick="focusCustomGift()">
+            <span>✏️ [기타 - 언니가 직접 원하는 선물 입력하기]</span>
+            <i data-lucide="pencil-line" width="20" height="20" aria-hidden="true"></i>
+          </button>
+
+          <form class="gift-form" onsubmit="return handleCustomGiftSubmit(event);">
+            <div class="field-group">
+              <label for="custom-gift-input" class="field-label">언니가 원하는 선물을 적어주세요</label>
+              <input
+                type="text"
+                id="custom-gift-input"
+                class="pill-input"
+                maxlength="80"
+                placeholder="예: 갖고 싶었던 가방, 맛있는 오마카세, 용돈 등"
+              >
+            </div>
+            <p id="gift-error-msg" class="inline-error" role="alert"></p>
+            <button type="submit" class="btn btn-secondary">
+              <i data-lucide="send" width="18" height="18" aria-hidden="true"></i>
+              <span>동생에게 전송하기</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Selected Gift Confirmed Voucher -->
+      <div id="gift-voucher" class="gift-voucher" role="status" aria-live="polite">
+        <div class="voucher-head">
+          <span class="voucher-tag">공식 접수 완료</span>
+          <button type="button" id="reset-gift-btn" class="btn btn-quiet" onclick="resetGiftSelection(this)">다시 고르기</button>
+        </div>
+        <h3 id="voucher-title" class="voucher-title"></h3>
+        <p id="voucher-copy" class="voucher-copy"></p>
+      </div>
+    </section>
+
+    <footer class="archive-footer">
+      <span>2001.11.28 — 2026.11.28 · 오다빈 생일 축하 아카이브</span>
+      <span>제작: 오다현 및 그의 부하 gemini</span>
+    </footer>
+  </main>
+
+  <!-- Celebration Modal Popup -->
+  <div id="celebration-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-icon-circle">
+        <i data-lucide="party-popper" width="28" height="28" aria-hidden="true"></i>
+      </div>
+      <h3 id="modal-title" class="modal-title">선물 요청 수락 완료!</h3>
+      <p id="modal-body" class="modal-body"></p>
+      <button type="button" class="btn btn-primary" onclick="closeCelebrationModal()">확인했어요!</button>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. State Management (Gemini Notebook Shim + In-Memory Fallback)
+    // =========================================================================
+    const appState = {
+      cheerCount: 0,
+      stampedEras: [],
+      giftChoice: null,
+      customGiftText: ``
+    };
+
+    const cheerMessages = [
+      `오다빈 언니 만세! 오늘 세상에서 제일 반짝여요!`,
+      `대기업 커리어우먼 오다빈, 꽃길만 걷자!`,
+      `황금비율 미모에 불굴의 정신력까지 완전체 인정!`,
+      `동생 다현이가 평생 든든한 팬 1호 할게요!`,
+      `앞으로 다가올 모든 날들이 오늘처럼 포근하길!`
+    ];
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.cheerCount === `number`) appState.cheerCount = saved.cheerCount;
+            if (Array.isArray(saved.stampedEras)) appState.stampedEras = saved.stampedEras;
+            if (saved.giftChoice === `option1` || saved.giftChoice === `option2`) {
+              appState.giftChoice = saved.giftChoice;
+            }
+            if (typeof saved.customGiftText === `string`) appState.customGiftText = saved.customGiftText;
+          }
+        }
+      } catch (err) {
+        // Safe fallback if host API unavailable
+      }
+      applyStateToUI();
+    }
+
+    async function savePersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            cheerCount: appState.cheerCount,
+            stampedEras: appState.stampedEras,
+            giftChoice: appState.giftChoice,
+            customGiftText: appState.customGiftText
+          });
+        }
+      } catch (err) {
+        // Safe fallback on standalone hosts like Netlify
+      }
+    }
+
+    function applyStateToUI() {
+      const countEl = document.getElementById(`cheer-count`);
+      if (countEl) {
+        countEl.textContent = `응원 ` + appState.cheerCount + `회`;
+      }
+
+      const eraCards = document.querySelectorAll(`.timeline-card`);
+      eraCards.forEach(function (card) {
+        const era = card.getAttribute(`data-era`);
+        const badge = card.querySelector(`.stamp-badge`);
+        if (era && appState.stampedEras.indexOf(era) !== -1) {
+          card.classList.add(`is-stamped`);
+          if (badge) badge.textContent = `♥ 존경 완료`;
+        } else {
+          card.classList.remove(`is-stamped`);
+          if (badge) badge.textContent = `하트 도장 찍기`;
+        }
+      });
+
+      const inputEl = document.getElementById(`custom-gift-input`);
+      if (inputEl && appState.customGiftText) {
+        inputEl.value = appState.customGiftText;
+      }
+
+      renderGiftVoucher();
+    }
+
+    // =========================================================================
+    // 2. Web Audio API Synthesizer (Gentle Piano BGM + Exciting Cheer/Applause)
+    // =========================================================================
+    let audioCtx = null;
+    let masterGain = null;
+    let reverbNode = null;
+    let bgmPlaying = false;
+    let bgmTimerId = null;
+    let bgmStepIndex = 0;
+    let bgmNextNoteTime = 0;
+
+    // "Happy Birthday to You" in G Major (gentle music-box / felt-piano feel)
+    // Each step: [melodyFreq, chordFreqs[], durationBeats]
+    const BPM = 96;
+    const BEAT_SEC = 60 / BPM;
+    const birthdayScore = [
+      [293.66, [196.00, 246.94], 0.75], // D4 (G chord)
+      [293.66, [], 0.25],               // D4
+      [329.63, [196.00], 1.0],          // E4
+      [293.66, [246.94], 1.0],          // D4
+      [392.00, [196.00, 293.66], 1.0],  // G4
+      [369.99, [146.83, 220.00], 2.0],  // F#4 (D chord)
+
+      [293.66, [146.83, 220.00], 0.75], // D4
+      [293.66, [], 0.25],               // D4
+      [329.63, [196.00], 1.0],          // E4
+      [293.66, [220.00], 1.0],          // D4
+      [440.00, [146.83, 261.63], 1.0],  // A4
+      [392.00, [196.00, 246.94], 2.0],  // G4 (G chord)
+
+      [293.66, [196.00, 246.94], 0.75], // D4
+      [293.66, [], 0.25],               // D4
+      [587.33, [196.00, 293.66], 1.0],  // D5
+      [493.88, [246.94], 1.0],          // B4
+      [392.00, [130.81, 196.00], 1.0],  // G4 (C chord)
+      [369.99, [164.81, 246.94], 1.0],  // F#4
+      [329.63, [130.81, 196.00], 1.5],  // E4
+
+      [523.25, [130.81, 261.63], 0.75], // C5
+      [523.25, [], 0.25],               // C5
+      [493.88, [196.00, 293.66], 1.0],  // B4
+      [392.00, [246.94], 1.0],          // G4
+      [440.00, [146.83, 220.00], 1.0],  // A4
+      [392.00, [196.00, 246.94, 293.66], 2.5] // G4
+    ];
+
+    function ensureAudioContext() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+
+        const compressor = audioCtx.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-16, audioCtx.currentTime);
+        compressor.knee.setValueAtTime(24, audioCtx.currentTime);
+        compressor.ratio.setValueAtTime(6, audioCtx.currentTime);
+        compressor.attack.setValueAtTime(0.003, audioCtx.currentTime);
+        compressor.release.setValueAtTime(0.25, audioCtx.currentTime);
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
+
+        // Warm cotton-candy delay/reverb tail
+        const delay = audioCtx.createDelay(1.0);
+        delay.delayTime.setValueAtTime(0.24, audioCtx.currentTime);
+        const feedback = audioCtx.createGain();
+        feedback.gain.setValueAtTime(0.22, audioCtx.currentTime);
+        const damp = audioCtx.createBiquadFilter();
+        damp.type = `lowpass`;
+        damp.frequency.setValueAtTime(1900, audioCtx.currentTime);
+
+        delay.connect(damp);
+        damp.connect(feedback);
+        feedback.connect(delay);
+        damp.connect(compressor);
+
+        reverbNode = audioCtx.createGain();
+        reverbNode.gain.setValueAtTime(0.28, audioCtx.currentTime);
+        reverbNode.connect(delay);
+
+        compressor.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        masterGain.compressorInput = compressor;
+      }
+
+      if (audioCtx.state === `suspended`) {
+        audioCtx.resume().catch(function () {});
+      }
+      return audioCtx;
+    }
+
+    function playPianoTone(freq, startTime, durationSec, volume) {
+      if (!audioCtx || !masterGain || !masterGain.compressorInput) return;
+
+      const noteGain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = `lowpass`;
+      filter.frequency.setValueAtTime(2400, startTime);
+      filter.frequency.exponentialRampToValueAtTime(900, startTime + durationSec);
+
+      // Warm fundamental + gentle overtones (piano/orgel hybrid)
+      const osc1 = audioCtx.createOscillator();
+      osc1.type = `sine`;
+      osc1.frequency.setValueAtTime(freq, startTime);
+
+      const osc2 = audioCtx.createOscillator();
+      osc2.type = `triangle`;
+      osc2.frequency.setValueAtTime(freq * 2, startTime);
+      const osc2Gain = audioCtx.createGain();
+      osc2Gain.gain.setValueAtTime(0.16, startTime);
+
+      const osc3 = audioCtx.createOscillator();
+      osc3.type = `sine`;
+      osc3.frequency.setValueAtTime(freq * 3, startTime);
+      const osc3Gain = audioCtx.createGain();
+      osc3Gain.gain.setValueAtTime(0.05, startTime);
+
+      const attack = 0.015;
+      const release = Math.max(0.25, durationSec * 0.92);
+
+      noteGain.gain.setValueAtTime(0.0001, startTime);
+      noteGain.gain.linearRampToValueAtTime(volume, startTime + attack);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + release);
+
+      osc1.connect(filter);
+      osc2.connect(osc2Gain);
+      osc2Gain.connect(filter);
+      osc3.connect(osc3Gain);
+      osc3Gain.connect(filter);
+
+      filter.connect(noteGain);
+      noteGain.connect(masterGain.compressorInput);
+      if (reverbNode) noteGain.connect(reverbNode);
+
+      const stopTime = startTime + release + 0.05;
+      osc1.start(startTime);
+      osc2.start(startTime);
+      osc3.start(startTime);
+      osc1.stop(stopTime);
+      osc2.stop(stopTime);
+      osc3.stop(stopTime);
+    }
+
+    function scheduleBgmNotes() {
+      if (!bgmPlaying || !audioCtx) return;
+
+      const scheduleAheadSec = 0.35;
+      while (bgmNextNoteTime < audioCtx.currentTime + scheduleAheadSec) {
+        const step = birthdayScore[bgmStepIndex];
+        const melodyFreq = step[0];
+        const chordFreqs = step[1];
+        const durSec = step[2] * BEAT_SEC;
+
+        playPianoTone(melodyFreq, bgmNextNoteTime, durSec * 1.15, 0.22);
+
+        for (let i = 0; i < chordFreqs.length; i += 1) {
+          playPianoTone(chordFreqs[i], bgmNextNoteTime + i * 0.03, durSec * 1.3, 0.085);
+        }
+
+        bgmNextNoteTime += durSec;
+        bgmStepIndex = (bgmStepIndex + 1) % birthdayScore.length;
+      }
+    }
+
+    function updateBgmButtonUI() {
+      const btn = document.getElementById(`bgm-toggle`);
+      const label = document.getElementById(`bgm-label`);
+      if (!btn || !label) return;
+
+      if (bgmPlaying) {
+        btn.classList.add(`is-playing`);
+        btn.setAttribute(`aria-pressed`, `true`);
+        label.textContent = `🎵 BGM 끄기`;
+      } else {
+        btn.classList.remove(`is-playing`);
+        btn.setAttribute(`aria-pressed`, `false`);
+        label.textContent = `🎵 BGM 켜기`;
+      }
+    }
+
+    function toggleBgm() {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+
+      bgmPlaying = !bgmPlaying;
+      if (bgmPlaying) {
+        bgmStepIndex = 0;
+        bgmNextNoteTime = ctx.currentTime + 0.08;
+        scheduleBgmNotes();
+        if (bgmTimerId) clearInterval(bgmTimerId);
+        bgmTimerId = setInterval(scheduleBgmNotes, 100);
+      } else {
+        if (bgmTimerId) {
+          clearInterval(bgmTimerId);
+          bgmTimerId = null;
+        }
+      }
+      updateBgmButtonUI();
+    }
+
+    // Exciting Cheer + Applause + Celebration Chime (plays on EVERY click!)
+    function playCheerAndApplause() {
+      const ctx = ensureAudioContext();
+      if (!ctx || !masterGain || !masterGain.compressorInput) return;
+
+      const now = ctx.currentTime;
+      const dest = masterGain.compressorInput;
+
+      // A. Layered Applause (filtered noise bursts simulating lively clapping crowd)
+      const noiseDuration = 1.9;
+      const bufferSize = Math.floor(ctx.sampleRate * noiseDuration);
+      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i += 1) {
+        output[i] = Math.random() * 2 - 1;
+      }
+
+      // Sustained applause bed
+      const bedSrc = ctx.createBufferSource();
+      bedSrc.buffer = noiseBuffer;
+      const bedFilter = ctx.createBiquadFilter();
+      bedFilter.type = `bandpass`;
+      bedFilter.frequency.setValueAtTime(1650, now);
+      bedFilter.Q.setValueAtTime(0.8, now);
+      const bedGain = ctx.createGain();
+      bedGain.gain.setValueAtTime(0.001, now);
+      bedGain.gain.linearRampToValueAtTime(0.24, now + 0.14);
+      bedGain.gain.setValueAtTime(0.22, now + 0.9);
+      bedGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
+
+      bedSrc.connect(bedFilter);
+      bedFilter.connect(bedGain);
+      bedGain.connect(dest);
+      if (reverbNode) bedGain.connect(reverbNode);
+      bedSrc.start(now);
+      bedSrc.stop(now + 1.9);
+
+      // Individual crisp clap transients
+      for (let c = 0; c < 18; c += 1) {
+        const clapStart = now + Math.random() * 1.35;
+        const clapSrc = ctx.createBufferSource();
+        clapSrc.buffer = noiseBuffer;
+        const clapFilter = ctx.createBiquadFilter();
+        clapFilter.type = `bandpass`;
+        clapFilter.frequency.setValueAtTime(1100 + Math.random() * 1400, clapStart);
+        clapFilter.Q.setValueAtTime(2.0, clapStart);
+
+        const clapGain = ctx.createGain();
+        clapGain.gain.setValueAtTime(0.001, clapStart);
+        clapGain.gain.linearRampToValueAtTime(0.2 + Math.random() * 0.12, clapStart + 0.008);
+        clapGain.gain.exponentialRampToValueAtTime(0.0001, clapStart + 0.075);
+
+        clapSrc.connect(clapFilter);
+        clapFilter.connect(clapGain);
+        clapGain.connect(dest);
+        clapSrc.start(clapStart, Math.random() * 0.4, 0.09);
+      }
+
+      // B. Crowd "Woo-hoo!" Cheer Pitch Swell
+      const cheerVoices = [
+        { startFreq: 310, peakFreq: 610, delay: 0.02 },
+        { startFreq: 420, peakFreq: 760, delay: 0.07 },
+        { startFreq: 520, peakFreq: 920, delay: 0.12 }
+      ];
+      cheerVoices.forEach(function (v) {
+        const t = now + v.delay;
+        const osc = ctx.createOscillator();
+        osc.type = `sawtooth`;
+        osc.frequency.setValueAtTime(v.startFreq, t);
+        osc.frequency.exponentialRampToValueAtTime(v.peakFreq, t + 0.28);
+        osc.frequency.exponentialRampToValueAtTime(v.peakFreq * 0.86, t + 0.72);
+
+        const formant = ctx.createBiquadFilter();
+        formant.type = `bandpass`;
+        formant.frequency.setValueAtTime(v.peakFreq * 1.4, t);
+        formant.Q.setValueAtTime(3.2, t);
+
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.07, t + 0.12);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.82);
+
+        osc.connect(formant);
+        formant.connect(g);
+        g.connect(dest);
+        if (reverbNode) g.connect(reverbNode);
+        osc.start(t);
+        osc.stop(t + 0.85);
+      });
+
+      // C. Joyful Sparkle Fanfare Arpeggio
+      const fanfare = [587.33, 783.99, 987.77, 1174.66, 1567.98];
+      fanfare.forEach(function (freq, idx) {
+        playPianoTone(freq, now + idx * 0.065, 0.52, 0.24);
+      });
+    }
+
+    // =========================================================================
+    // 3. Confetti & Heart Burst Particle Engine
+    // =========================================================================
+    const particles = [];
+    let confettiAnimId = null;
+
+    function getPaletteColors() {
+      const styles = getComputedStyle(document.documentElement);
+      return [
+        styles.getPropertyValue(`--confetti-pink`).trim() || `#f472b6`,
+        styles.getPropertyValue(`--confetti-hot`).trim() || `#c2207f`,
+        styles.getPropertyValue(`--confetti-sky`).trim() || `#38bdf8`,
+        styles.getPropertyValue(`--confetti-lavender`).trim() || `#a78bfa`,
+        styles.getPropertyValue(`--confetti-gold`).trim() || `#fbbf24`,
+        styles.getPropertyValue(`--confetti-mint`).trim() || `#34d399`
+      ];
+    }
+
+    function spawnConfettiBurst(originX, originY, count, includeHearts) {
+      if (window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) return;
+
+      const canvas = document.getElementById(`confetti-canvas`);
+      if (!canvas) return;
+      const palette = getPaletteColors();
+
+      for (let i = 0; i < count; i += 1) {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.1;
+        const speed = 5 + Math.random() * 11;
+        const isHeart = includeHearts && Math.random() < 0.42;
+        particles.push({
+          x: originX + (Math.random() - 0.5) * 40,
+          y: originY + (Math.random() - 0.5) * 20,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.5,
+          gravity: 0.24 + Math.random() * 0.08,
+          drag: 0.985,
+          size: isHeart ? 9 + Math.random() * 7 : 6 + Math.random() * 6,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.22,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          isHeart: isHeart,
+          alpha: 1,
+          decay: 0.008 + Math.random() * 0.006
+        });
+      }
+
+      if (!confettiAnimId) {
+        runConfettiLoop();
+      }
+    }
+
+    function drawHeart(ctx, size) {
+      const s = size * 0.55;
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.7);
+      ctx.bezierCurveTo(-s * 1.4, -s * 0.2, -s * 0.8, -s * 1.4, 0, -s * 0.4);
+      ctx.bezierCurveTo(s * 0.8, -s * 1.4, s * 1.4, -s * 0.2, 0, s * 0.7);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function runConfettiLoop() {
+      const canvas = document.getElementById(`confetti-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      for (let i = particles.length - 1; i >= 0; i -= 1) {
+        const p = particles[i];
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.rotSpeed;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0 || p.y > h + 40) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.fillStyle = p.color;
+
+        if (p.isHeart) {
+          drawHeart(ctx, p.size);
+        } else {
+          ctx.fillRect(-p.size * 0.5, -p.size * 0.28, p.size, p.size * 0.56);
+        }
+        ctx.restore();
+      }
+
+      ctx.restore();
+
+      if (particles.length > 0) {
+        confettiAnimId = requestAnimationFrame(runConfettiLoop);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    // =========================================================================
+    // 4. Interactive Features (Cheer, Toast, Timeline Stamps, Gift Wishlist)
+    // =========================================================================
+    let welcomeTimerId = null;
+
+    function dismissWelcomeToast() {
+      const toast = document.getElementById(`welcome-toast`);
+      if (!toast) return;
+      if (welcomeTimerId) {
+        clearTimeout(welcomeTimerId);
+        welcomeTimerId = null;
+      }
+      toast.classList.add(`is-hiding`);
+      setTimeout(function () {
+        toast.classList.add(`is-gone`);
+      }, 450);
+    }
+
+    function scheduleWelcomeToast() {
+      const toast = document.getElementById(`welcome-toast`);
+      if (!toast) return;
+      welcomeTimerId = setTimeout(dismissWelcomeToast, 4200);
+    }
+
+    function triggerCheer(btnEl) {
+      playCheerAndApplause();
+
+      let x = window.innerWidth * 0.5;
+      let y = window.innerHeight * 0.48;
+      if (btnEl && typeof btnEl.getBoundingClientRect === `function`) {
+        const rect = btnEl.getBoundingClientRect();
+        x = rect.left + rect.width * 0.5;
+        y = rect.top + rect.height * 0.4;
+      }
+      spawnConfettiBurst(x, y, 52, true);
+
+      appState.cheerCount += 1;
+      const countEl = document.getElementById(`cheer-count`);
+      if (countEl) {
+        countEl.textContent = `응원 ` + appState.cheerCount + `회`;
+      }
+
+      const feedbackEl = document.getElementById(`cheer-feedback`);
+      if (feedbackEl) {
+        const msg = cheerMessages[(appState.cheerCount - 1) % cheerMessages.length];
+        feedbackEl.textContent = msg;
+        feedbackEl.classList.add(`is-visible`);
+      }
+
+      savePersistedState();
+    }
+
+    function toggleEraStamp(cardEl) {
+      if (!cardEl) return;
+      const era = cardEl.getAttribute(`data-era`);
+      if (!era) return;
+
+      const idx = appState.stampedEras.indexOf(era);
+      if (idx === -1) {
+        appState.stampedEras.push(era);
+        const rect = cardEl.getBoundingClientRect();
+        spawnConfettiBurst(rect.left + rect.width * 0.8, rect.top + 20, 18, true);
+      } else {
+        appState.stampedEras.splice(idx, 1);
+      }
+      applyStateToUI();
+      savePersistedState();
+    }
+
+    function selectGiftOption1() {
+      appState.giftChoice = `option1`;
+      appState.customGiftText = ``;
+
+      const errEl = document.getElementById(`gift-error-msg`);
+      if (errEl) errEl.textContent = ``;
+
+      renderGiftVoucher();
+      savePersistedState();
+
+      playCheerAndApplause();
+      spawnConfettiBurst(window.innerWidth * 0.5, window.innerHeight * 0.55, 65, true);
+
+      openCelebrationModal(
+        `동생 노예 24시간 이용권 접수 완료!`,
+        `언니의 선택을 기쁘게 수락합니다! 동생 다현이가 24시간 풀가동 대기하며 특급 맛집 풀코스로 모실게요!`
+      );
+    }
+
+    function focusCustomGift() {
+      const inputEl = document.getElementById(`custom-gift-input`);
+      if (inputEl) {
+        inputEl.focus();
+      }
+    }
+
+    function handleCustomGiftSubmit(event) {
+      if (event) event.preventDefault();
+
+      const inputEl = document.getElementById(`custom-gift-input`);
+      const errEl = document.getElementById(`gift-error-msg`);
+      if (!inputEl) return false;
+
+      const value = inputEl.value.trim();
+      if (!value) {
+        if (errEl) {
+          errEl.textContent = `언니가 원하는 선물을 한 글자 이상 적어주세요!`;
+        }
+        inputEl.focus();
+        return false;
+      }
+
+      if (errEl) errEl.textContent = ``;
+
+      appState.giftChoice = `option2`;
+      appState.customGiftText = value;
+      renderGiftVoucher();
+      savePersistedState();
+
+      playCheerAndApplause();
+      spawnConfettiBurst(window.innerWidth * 0.5, window.innerHeight * 0.55, 65, true);
+
+      openCelebrationModal(
+        `언니의 위시리스트 전송 완료!`,
+        `"` + value + `" — 동생 다현이에게 공식 청구되었습니다! 정성껏 준비해서 바로 대령할게요!`
+      );
+      return false;
+    }
+
+    function renderGiftVoucher() {
+      const card1 = document.getElementById(`gift-card-1`);
+      const card2 = document.getElementById(`gift-card-2`);
+      const voucher = document.getElementById(`gift-voucher`);
+      const titleEl = document.getElementById(`voucher-title`);
+      const copyEl = document.getElementById(`voucher-copy`);
+      const resetBtn = document.getElementById(`reset-gift-btn`);
+
+      if (card1) card1.classList.toggle(`is-selected`, appState.giftChoice === `option1`);
+      if (card2) card2.classList.toggle(`is-selected`, appState.giftChoice === `option2`);
+
+      if (!voucher || !titleEl || !copyEl) return;
+
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `다시 고르기`;
+      }
+
+      if (appState.giftChoice === `option1`) {
+        voucher.classList.add(`is-visible`);
+        titleEl.textContent = `🎁 [동생 노예 24시간 이용권 + 특급 맛집 풀코스 안내] 확정!`;
+        copyEl.textContent = `수락 완료! 언니가 부르는 순간 동생 다현이가 즉시 출동합니다.`;
+      } else if (appState.giftChoice === `option2` && appState.customGiftText) {
+        voucher.classList.add(`is-visible`);
+        titleEl.textContent = `✏️ 언니의 맞춤 선물: ` + appState.customGiftText;
+        copyEl.textContent = `동생에게 전송 완료! 세상에서 제일 소중한 언니의 위시리스트로 공식 등록되었습니다.`;
+      } else {
+        voucher.classList.remove(`is-visible`);
+      }
+    }
+
+    function resetGiftSelection(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `한 번 더 눌러 초기화`;
+        return;
+      }
+      appState.giftChoice = null;
+      appState.customGiftText = ``;
+      const inputEl = document.getElementById(`custom-gift-input`);
+      if (inputEl) inputEl.value = ``;
+      renderGiftVoucher();
+      savePersistedState();
+    }
+
+    function openCelebrationModal(title, bodyText) {
+      const modal = document.getElementById(`celebration-modal`);
+      const titleEl = document.getElementById(`modal-title`);
+      const bodyEl = document.getElementById(`modal-body`);
+      if (!modal || !titleEl || !bodyEl) return;
+
+      titleEl.textContent = title;
+      bodyEl.textContent = bodyText;
+      modal.classList.add(`is-open`);
+    }
+
+    function closeCelebrationModal() {
+      const modal = document.getElementById(`celebration-modal`);
+      if (modal) modal.classList.remove(`is-open`);
+    }
+
+    function closeModalOnBackdrop(event) {
+      const modal = document.getElementById(`celebration-modal`);
+      if (event && event.target === modal) {
+        closeCelebrationModal();
+      }
+    }
+
+    // =========================================================================
+    // 5. Scroll Reveal & Initialization
+    // =========================================================================
+    function initScrollReveals() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function (el) { el.classList.add(`is-revealed`); });
+        return;
+      }
+
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-revealed`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      initScrollReveals();
+      await loadPersistedState();
+
+      // Opening Confetti Show & Welcome Banner
+      scheduleWelcomeToast();
+      setTimeout(function () {
+        spawnConfettiBurst(window.innerWidth * 0.25, window.innerHeight * 0.28, 38, false);
+        spawnConfettiBurst(window.innerWidth * 0.75, window.innerHeight * 0.28, 38, false);
+      }, 180);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,2941 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="canopy">
+<title>환생의 숲: 네이처 룰 — 감성 로우폴리 생태계 시뮬레이션</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Canopy Style Core Tokens (Earth Strata) */
+  --background: #faf6ef;
+  --surface-container-low: #f0eae0;
+  --surface-container: #e8e0d2;
+  --surface-container-high: #ddd3c2;
+
+  --on-surface: #2a302b;
+  --on-surface-variant: #4a524b;
+
+  --outline: #737872;
+  --outline-variant: #cbc5b8;
+
+  --primary: #366948;
+  --on-primary: #ffffff;
+  --primary-container: #d8efe0;
+  --on-primary-container: #1f4d30;
+  --secondary: #5c635c;
+  --tertiary: #8f5822;
+  --tertiary-container: #f2d4a7;
+  --on-tertiary-container: #6e3f0c;
+  --error: #b83230;
+  --on-error: #ffffff;
+
+  --data-1: #366948;
+  --data-2: #8f5822;
+  --data-3: #a85438;
+  --data-4: #4b6b78;
+  --data-context: #b5b0a3;
+
+  --font-headline: 'Noto Serif KR', 'Literata', serif;
+  --font-body: 'Noto Sans KR', 'Nunito Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans KR', monospace;
+
+  --rounded: 0.625rem;
+  --rounded-lg: 1rem;
+  --rounded-full: 9999px;
+
+  --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+  --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+  --border-soft: 1px solid rgb(203 197 184 / 0.65);
+  --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+  /* 2. Shared Semantic & Scale Tokens */
+  --positive: #366948;
+  --warning: #b86f24;
+  --focus: #366948;
+
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  --space-2xs: 0.125rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* 3. Low-Poly Biome Landscape Palettes */
+  --time-day-overlay: rgb(255 248 232 / 0);
+  --time-sunset-overlay: rgb(224 134 78 / 0.22);
+  --time-night-overlay: rgb(32 45 64 / 0.34);
+
+  /* Forest */
+  --bio-forest-sky-1: #eef4e6;
+  --bio-forest-sky-2: #d6e4cf;
+  --bio-forest-mtn-1: #b9ccb6;
+  --bio-forest-mtn-2: #9eb99c;
+  --bio-forest-hill-1: #84aa80;
+  --bio-forest-hill-2: #689066;
+  --bio-forest-tree-1: #4f7e58;
+  --bio-forest-tree-2: #3b6845;
+  --bio-forest-tree-3: #6c9a71;
+  --bio-forest-trunk: #7e634c;
+  --bio-forest-floor: #cdd9be;
+  --bio-forest-sun: #fbf3d5;
+
+  /* Ocean */
+  --bio-ocean-sky-1: #dceff4;
+  --bio-ocean-sky-2: #9fd0de;
+  --bio-ocean-deep-1: #6fb0c4;
+  --bio-ocean-deep-2: #4c8ea5;
+  --bio-ocean-sand-1: #e8dec5;
+  --bio-ocean-sand-2: #d5c7a7;
+  --bio-ocean-coral-1: #e49582;
+  --bio-ocean-coral-2: #c96f5b;
+  --bio-ocean-coral-3: #ebbf7a;
+  --bio-ocean-kelp: #5f9d87;
+  --bio-ocean-ray: #f2fafc;
+
+  /* Savanna */
+  --bio-savanna-sky-1: #f9e4c5;
+  --bio-savanna-sky-2: #f1be8d;
+  --bio-savanna-mtn-1: #dca67d;
+  --bio-savanna-mtn-2: #c68a62;
+  --bio-savanna-plain-1: #e6c68a;
+  --bio-savanna-plain-2: #cfa662;
+  --bio-savanna-tree-1: #7d8e52;
+  --bio-savanna-tree-2: #5d6e3a;
+  --bio-savanna-trunk: #78543d;
+  --bio-savanna-sun: #fdf2cf;
+
+  /* Amazon */
+  --bio-amazon-sky-1: #dcead8;
+  --bio-amazon-sky-2: #b4d2b4;
+  --bio-amazon-canopy-1: #508560;
+  --bio-amazon-canopy-2: #376847;
+  --bio-amazon-canopy-3: #78a87e;
+  --bio-amazon-river-1: #6aaab0;
+  --bio-amazon-river-2: #4b8a91;
+  --bio-amazon-vine: #648f5a;
+  --bio-amazon-mist: #f3f7e8;
+
+  /* Antarctica */
+  --bio-ice-sky-1: #e7eff8;
+  --bio-ice-sky-2: #c4d8ed;
+  --bio-ice-berg-1: #ffffff;
+  --bio-ice-berg-2: #d8e7f4;
+  --bio-ice-berg-3: #aac3dc;
+  --bio-ice-water-1: #7ba3c2;
+  --bio-ice-water-2: #5b85a8;
+  --bio-ice-snow-1: #f5f9fc;
+  --bio-ice-snow-2: #dde9f4;
+
+  /* 4. Animal Low-Poly 4-Color Pastel Palettes */
+  --shadow-ground: rgb(42 48 43 / 0.16);
+  --eye-dark: #353a36;
+  --silhouette-1: #d4cdc0;
+  --silhouette-2: #c3bba9;
+  --silhouette-3: #b0a795;
+
+  /* Fox */
+  --pal-fox-1: #e68a4c;
+  --pal-fox-2: #f4b17a;
+  --pal-fox-3: #b85d2b;
+  --pal-fox-4: #faf0e4;
+
+  /* Deer */
+  --pal-deer-1: #c88f5e;
+  --pal-deer-2: #e4b68a;
+  --pal-deer-3: #8f5e38;
+  --pal-deer-4: #f7efe4;
+
+  /* Squirrel */
+  --pal-squirrel-1: #b97449;
+  --pal-squirrel-2: #d99b6c;
+  --pal-squirrel-3: #824c2b;
+  --pal-squirrel-4: #f3dec8;
+
+  /* Owl */
+  --pal-owl-1: #8b7b6b;
+  --pal-owl-2: #b5a594;
+  --pal-owl-3: #5d5044;
+  --pal-owl-4: #e8b85a;
+
+  /* Sea Turtle */
+  --pal-turtle-1: #5e9e89;
+  --pal-turtle-2: #88c4af;
+  --pal-turtle-3: #3b6e5e;
+  --pal-turtle-4: #d9cfa8;
+
+  /* Jellyfish */
+  --pal-jelly-1: #b8d6e8;
+  --pal-jelly-2: #e4f2fa;
+  --pal-jelly-3: #7fa9c7;
+  --pal-jelly-4: #e8b7d4;
+
+  /* Clownfish */
+  --pal-clown-1: #eb7e4b;
+  --pal-clown-2: #f8ae7d;
+  --pal-clown-3: #bd5226;
+  --pal-clown-4: #fbf7f0;
+
+  /* Dolphin */
+  --pal-dolphin-1: #6b94ae;
+  --pal-dolphin-2: #9bc0d6;
+  --pal-dolphin-3: #466b82;
+  --pal-dolphin-4: #e6eff4;
+
+  /* Cheetah */
+  --pal-cheetah-1: #e4b15c;
+  --pal-cheetah-2: #f4d08b;
+  --pal-cheetah-3: #b47e2e;
+  --pal-cheetah-4: #524236;
+
+  /* Zebra */
+  --pal-zebra-1: #efece6;
+  --pal-zebra-2: #ffffff;
+  --pal-zebra-3: #cbc5b8;
+  --pal-zebra-4: #464549;
+
+  /* Meerkat */
+  --pal-meerkat-1: #d5a776;
+  --pal-meerkat-2: #ecc89e;
+  --pal-meerkat-3: #9e7044;
+  --pal-meerkat-4: #5a4638;
+
+  /* Giraffe */
+  --pal-giraffe-1: #e6b96e;
+  --pal-giraffe-2: #f5d69b;
+  --pal-giraffe-3: #a96d3b;
+  --pal-giraffe-4: #6d482e;
+
+  /* Sloth */
+  --pal-sloth-1: #9b8e7a;
+  --pal-sloth-2: #c2b6a3;
+  --pal-sloth-3: #6c6151;
+  --pal-sloth-4: #7e9a68;
+
+  /* Capybara */
+  --pal-capy-1: #a87b56;
+  --pal-capy-2: #c99d78;
+  --pal-capy-3: #765134;
+  --pal-capy-4: #4d382b;
+
+  /* Toucan */
+  --pal-toucan-1: #3d4047;
+  --pal-toucan-2: #5e626b;
+  --pal-toucan-3: #ee933c;
+  --pal-toucan-4: #f6df9a;
+
+  /* Jaguar */
+  --pal-jaguar-1: #d99b4e;
+  --pal-jaguar-2: #f0bc75;
+  --pal-jaguar-3: #9a6324;
+  --pal-jaguar-4: #473629;
+
+  /* Penguin */
+  --pal-penguin-1: #3c485e;
+  --pal-penguin-2: #5e6d87;
+  --pal-penguin-3: #f5f4f0;
+  --pal-penguin-4: #e88d4f;
+
+  /* Seal */
+  --pal-seal-1: #8d99a6;
+  --pal-seal-2: #b7c3cf;
+  --pal-seal-3: #5e6975;
+  --pal-seal-4: #e8ebf0;
+
+  /* Orca */
+  --pal-orca-1: #353e4a;
+  --pal-orca-2: #566375;
+  --pal-orca-3: #f4f5f7;
+  --pal-orca-4: #8ea2b5;
+
+  /* Arctic Fox */
+  --pal-afox-1: #eff2f5;
+  --pal-afox-2: #ffffff;
+  --pal-afox-3: #b8c7d6;
+  --pal-afox-4: #677382;
+}
+
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; padding: 0; }
+header { position: static !important; }
+
+body {
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.62;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: var(--focus-glow);
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Typography */
+.kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--tertiary);
+  margin: 0 0 var(--space-xs) 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+h1 {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 600;
+  line-height: 1.18;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+h2 {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+h3 {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.subtitle {
+  margin: var(--space-xs) 0 0 0;
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+}
+
+/* Header */
+.almanac-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--border-soft);
+}
+
+.header-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.stat-pill {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-full);
+  padding: var(--space-xs) var(--space-md);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.stat-pill strong {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-pill.is-karma strong {
+  color: var(--tertiary);
+}
+
+.icon-btn {
+  background: var(--surface-container);
+  border: 0;
+  border-radius: var(--rounded);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.icon-btn:hover {
+  background: var(--surface-container-high);
+  transform: translateY(-1px);
+}
+
+.icon-btn:active {
+  transform: translateY(0);
+}
+
+.icon-btn.is-armed {
+  background: var(--error);
+  color: var(--on-error);
+}
+
+/* Biome Tabs */
+.biome-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.biome-btn {
+  background: var(--surface-container-low);
+  border: 0;
+  border-radius: var(--rounded);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--body-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+
+.biome-btn:hover {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  transform: translateY(-1px);
+}
+
+.biome-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+.biome-btn .biome-badge {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  opacity: 0.85;
+}
+
+/* Inline Biome Mismatch Banner */
+.biome-notice {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.biome-notice[hidden] {
+  display: none;
+}
+
+/* Workspace Asymmetric Layout */
+.sim-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.sim-primary-col {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.sim-secondary-col {
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* Canopy Cards */
+.card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  border: 0;
+}
+
+.card.is-leaf-highlight {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.card.is-interactive {
+  box-shadow: var(--shadow-soft);
+}
+
+/* Stage Canvas Card */
+.stage-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.stage-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.stage-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.stage-species-tag {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--rounded-full);
+}
+
+.stage-time-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+}
+
+.day-counter {
+  background: var(--surface-container);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+/* Canopy Phenology / Life-Cycle Almanac Strip */
+.season-strip {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.season-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+
+.season-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.season-cell {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  min-width: 44px;
+  padding: var(--space-2xs) var(--space-xs);
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--space-xs);
+  background: var(--surface-container-high);
+  color: var(--secondary);
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+
+.season-cell.is-prep {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  font-weight: 700;
+}
+
+.season-cell.is-peak {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+}
+
+/* Low-Poly Stage Viewport */
+.poly-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 720 / 380;
+  min-height: 230px;
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+  background: var(--surface-container);
+}
+
+.poly-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.time-tint-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background-color var(--dur-long) var(--ease-in-out);
+}
+
+.time-tint-layer.is-day { background-color: var(--time-day-overlay); }
+.time-tint-layer.is-sunset { background-color: var(--time-sunset-overlay); }
+.time-tint-layer.is-night { background-color: var(--time-night-overlay); }
+
+.particle-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.poly-particle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  animation: floatPoly 900ms var(--ease-out) forwards;
+}
+
+@keyframes floatPoly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5) rotate(0deg);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0px), var(--dy, -70px)) scale(1.1) rotate(var(--rot, 140deg));
+  }
+}
+
+.animal-rig {
+  transform-origin: 120px 145px;
+  animation: gentleBreathe 3.4s var(--ease-in-out) infinite;
+}
+
+.animal-rig.is-acting {
+  animation: actionHop 480ms var(--ease-out) 1;
+}
+
+@keyframes gentleBreathe {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-2.5px) scaleY(1.015); }
+}
+
+@keyframes actionHop {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-14px) scale(1.05, 0.96); }
+  70% { transform: translateY(2px) scale(0.97, 1.03); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.stage-toast {
+  position: absolute;
+  left: var(--space-md);
+  bottom: var(--space-md);
+  max-width: calc(100% - 2rem);
+  background: var(--background);
+  color: var(--on-surface);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-soft);
+  font-size: var(--label-size);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+  pointer-events: none;
+}
+
+.stage-toast.is-visible {
+  opacity: 0.96;
+  transform: translateY(0);
+}
+
+/* Gauges Panel */
+.gauges-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.gauge-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.gauge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.gauge-name {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.gauge-val {
+  font-family: var(--font-label);
+  font-size: var(--body-size);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+
+.gauge-track {
+  height: 10px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-high);
+  overflow: hidden;
+}
+
+.gauge-fill {
+  height: 100%;
+  border-radius: var(--rounded-full);
+  background: var(--primary);
+  transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.gauge-fill.is-satiety { background: var(--data-2); }
+.gauge-fill.is-energy { background: var(--data-1); }
+.gauge-fill.is-safety { background: var(--data-4); }
+.gauge-fill.is-low { background: var(--error); }
+.gauge-fill.is-warn { background: var(--warning); }
+
+.gauge-state {
+  font-size: var(--label-size);
+  color: var(--secondary);
+}
+
+/* Action Controls */
+.actions-panel {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.action-btn {
+  background: var(--surface-container-low);
+  border: 0;
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  min-height: 76px;
+  text-align: left;
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+
+.action-btn:hover:not(:disabled) {
+  background: var(--surface-container);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft-hover);
+}
+
+.action-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.action-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.action-btn-title {
+  font-weight: 700;
+  font-size: var(--body-size);
+  color: var(--on-surface);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.action-btn-hint {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.lifecycle-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 0;
+  border-radius: var(--rounded);
+  min-height: 46px;
+  padding: var(--space-sm) var(--space-lg);
+  font-weight: 700;
+  font-size: var(--body-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  flex: 1 1 220px;
+  transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border: 0;
+  border-radius: var(--rounded);
+  min-height: 46px;
+  padding: var(--space-sm) var(--space-lg);
+  font-weight: 700;
+  font-size: var(--body-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  flex: 1 1 220px;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-container-high);
+  transform: translateY(-1px);
+}
+
+.btn-breed {
+  background: var(--tertiary);
+  color: var(--on-primary);
+}
+
+.btn-breed[hidden] {
+  display: none;
+}
+
+/* Nature Rule Highlight Card */
+.rule-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.rule-role-badge {
+  background: var(--on-primary-container);
+  color: var(--primary-container);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--rounded-full);
+  white-space: nowrap;
+}
+
+.rule-quote {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  line-height: 1.5;
+  margin: var(--space-sm) 0;
+}
+
+.rule-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: var(--border-soft);
+}
+
+.rule-meta-item {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.rule-meta-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  opacity: 0.78;
+}
+
+.rule-meta-val {
+  font-weight: 700;
+  font-size: var(--body-size);
+}
+
+/* Nature End / Reincarnation Alert inside panel */
+.cycle-ended-box {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.cycle-ended-box[hidden] {
+  display: none;
+}
+
+/* Ecological Log Feed */
+.log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+
+.log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-sm);
+  max-height: 310px;
+  overflow-y: auto;
+}
+
+.log-item {
+  background: var(--background);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  display: grid;
+  gap: var(--space-2xs);
+  font-size: var(--body-size);
+}
+
+.log-item.is-karma {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+
+.log-item.is-alert {
+  background: var(--surface-container-high);
+}
+
+.log-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+}
+
+.log-item.is-karma .log-meta {
+  color: var(--on-tertiary-container);
+}
+
+/* Codex / Reincarnation Collection Section */
+.codex-section {
+  display: grid;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: var(--border-soft);
+}
+
+.codex-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+}
+
+.codex-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.filter-chip {
+  background: var(--surface-container-low);
+  border: 0;
+  border-radius: var(--rounded-full);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.filter-chip:hover {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+
+.filter-chip.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.codex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.codex-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+
+.codex-card.is-discovered {
+  box-shadow: var(--shadow-soft);
+}
+
+.codex-card.is-current {
+  box-shadow: 0 0 0 2px var(--primary), var(--shadow-soft);
+}
+
+.codex-thumb {
+  background: var(--background);
+  border-radius: var(--rounded);
+  aspect-ratio: 240 / 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.codex-thumb svg {
+  width: 82%;
+  height: 82%;
+}
+
+.codex-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-xs);
+}
+
+.codex-biome-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+}
+
+.codex-stats {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+}
+
+.codex-summon-btn {
+  background: var(--surface-container);
+  border: 0;
+  border-radius: var(--rounded);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.codex-summon-btn:hover:not(:disabled) {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.codex-summon-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.codex-feedback {
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  font-weight: 600;
+  min-height: 1.25em;
+}
+
+/* Container query for gauges & actions inside primary column */
+.sim-primary-col {
+  container-type: inline-size;
+}
+
+@container (max-width: 540px) {
+  .gauges-panel {
+    grid-template-columns: 1fr;
+  }
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile Breakpoint */
+@media (max-width: 900px) {
+  .sim-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-md);
+  }
+  .almanac-header {
+    align-items: flex-start;
+  }
+  .season-cell {
+    min-width: 36px;
+    font-size: 0.6875rem;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="page-grid">
+  <header class="almanac-header">
+    <div>
+      <p class="kicker">NATURE RULE · 감성 로우폴리 생태계 시뮬레이션</p>
+      <h1>환생의 숲: 네이처 룰</h1>
+      <p class="subtitle">다섯 곳의 생태계에서 스무 종의 생명으로 태어나 각 동물의 신체적 한계와 생태 규칙대로 하루를 살아갑니다.</p>
+    </div>
+
+    <div class="header-metrics">
+      <div class="stat-pill is-karma" title="번식과 순환으로 쌓이는 환생 카르마">
+        <i data-lucide="sparkles" aria-hidden="true"></i>
+        <span>카르마</span>
+        <strong id="hud-karma">0</strong>
+      </div>
+      <div class="stat-pill" title="지금까지 거쳐온 환생 횟수">
+        <i data-lucide="compass" aria-hidden="true"></i>
+        <span>환생</span>
+        <strong id="hud-reincarnations">1회</strong>
+      </div>
+      <div class="stat-pill" title="만나본 동물 도감 현황">
+        <i data-lucide="book-open" aria-hidden="true"></i>
+        <span>생태 도감</span>
+        <strong id="hud-codex">1 / 20</strong>
+      </div>
+      <button type="button" class="icon-btn" id="btn-sound" onclick="toggleSound()" aria-pressed="true">
+        <i data-lucide="volume-2" id="icon-sound" aria-hidden="true"></i>
+        <span id="label-sound">소리 켜짐</span>
+      </button>
+      <button type="button" class="icon-btn" onclick="exportProgressCsv()">
+        <i data-lucide="download" aria-hidden="true"></i>
+        <span>기록 저장</span>
+      </button>
+      <button type="button" class="icon-btn" id="btn-reset" onclick="handleResetClick(this)">
+        <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+        <span>초기화</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="biome-nav" aria-label="5대 생태계 서식지 선택" id="biome-nav">
+    <button type="button" class="biome-btn is-active" data-biome="forest" onclick="selectBiome('forest')">
+      <i data-lucide="trees" aria-hidden="true"></i>
+      <span>깊은 숲</span>
+      <span class="biome-badge">4종</span>
+    </button>
+    <button type="button" class="biome-btn" data-biome="ocean" onclick="selectBiome('ocean')">
+      <i data-lucide="waves" aria-hidden="true"></i>
+      <span>산호 바다</span>
+      <span class="biome-badge">4종</span>
+    </button>
+    <button type="button" class="biome-btn" data-biome="savanna" onclick="selectBiome('savanna')">
+      <i data-lucide="sun" aria-hidden="true"></i>
+      <span>사바나</span>
+      <span class="biome-badge">4종</span>
+    </button>
+    <button type="button" class="biome-btn" data-biome="amazon" onclick="selectBiome('amazon')">
+      <i data-lucide="leaf" aria-hidden="true"></i>
+      <span>아마존</span>
+      <span class="biome-badge">4종</span>
+    </button>
+    <button type="button" class="biome-btn" data-biome="antarctica" onclick="selectBiome('antarctica')">
+      <i data-lucide="snowflake" aria-hidden="true"></i>
+      <span>남극 설원</span>
+      <span class="biome-badge">4종</span>
+    </button>
+  </nav>
+
+  <div class="biome-notice" id="biome-notice" hidden>
+    <span id="biome-notice-text"></span>
+    <button type="button" class="btn-primary" style="flex: 0 0 auto;" onclick="reincarnateInSelectedBiome()">
+      <i data-lucide="sparkles" aria-hidden="true"></i>
+      <span id="biome-notice-cta">이 서식지로 환생하기</span>
+    </button>
+  </div>
+
+  <main class="sim-workspace">
+    <div class="sim-primary-col">
+      <section class="stage-card" aria-label="생태계 시뮬레이션 캔버스">
+        <div class="stage-topbar">
+          <div class="stage-identity">
+            <h2 id="stage-animal-name">아기 여우</h2>
+            <span class="stage-species-tag" id="stage-biome-tag">깊은 숲</span>
+          </div>
+          <div class="stage-time-meta">
+            <span id="stage-time-label">맑은 아침</span>
+            <span class="day-counter" id="stage-day-counter">생존 1일 차</span>
+          </div>
+        </div>
+
+        <div class="season-strip" aria-label="생애 주기 단계">
+          <span class="season-label">생애 주기</span>
+          <div class="season-cells" id="lifecycle-cells">
+            <span class="season-cell is-peak">1 탄생</span>
+            <span class="season-cell">2 탐색</span>
+            <span class="season-cell">3 성장</span>
+            <span class="season-cell">4 성숙</span>
+            <span class="season-cell">5 교감</span>
+            <span class="season-cell">6 번식</span>
+            <span class="season-cell">7 환생</span>
+          </div>
+        </div>
+
+        <div class="poly-viewport" id="poly-viewport">
+          <svg class="poly-svg" id="poly-stage" viewBox="0 0 720 380" role="img" aria-label="로우폴리 생태계와 현재 동물 모습">
+            <g id="biome-backdrop-layer"></g>
+            <g id="animal-stage-layer" transform="translate(240, 128) scale(1.05)"></g>
+          </svg>
+          <div class="time-tint-layer is-day" id="time-tint-layer" aria-hidden="true"></div>
+          <div class="particle-layer" id="particle-layer" aria-hidden="true"></div>
+          <div class="stage-toast" id="stage-toast" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="gauges-panel" aria-label="생존 상태 게이지">
+        <div class="gauge-card">
+          <div class="gauge-header">
+            <span class="gauge-name">
+              <i data-lucide="utensils" aria-hidden="true"></i>
+              <span>포만감</span>
+            </span>
+            <span class="gauge-val" id="val-satiety">75%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill is-satiety" id="bar-satiety" style="width: 75%;"></div>
+          </div>
+          <span class="gauge-state" id="state-satiety">안정</span>
+        </div>
+
+        <div class="gauge-card">
+          <div class="gauge-header">
+            <span class="gauge-name">
+              <i data-lucide="flame" aria-hidden="true"></i>
+              <span id="label-energy">에너지</span>
+            </span>
+            <span class="gauge-val" id="val-energy">80%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill is-energy" id="bar-energy" style="width: 80%;"></div>
+          </div>
+          <span class="gauge-state" id="state-energy">충분</span>
+        </div>
+
+        <div class="gauge-card">
+          <div class="gauge-header">
+            <span class="gauge-name">
+              <i data-lucide="shield" aria-hidden="true"></i>
+              <span>안전</span>
+            </span>
+            <span class="gauge-val" id="val-safety">85%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill is-safety" id="bar-safety" style="width: 85%;"></div>
+          </div>
+          <span class="gauge-state" id="state-safety">평온</span>
+        </div>
+      </section>
+
+      <section class="actions-panel" aria-label="동물의 고유 행동">
+        <div class="cycle-ended-box" id="cycle-ended-box" hidden>
+          <strong id="cycle-ended-title">자연의 품으로 고요히 돌아갔습니다</strong>
+          <span id="cycle-ended-desc">이번 생의 흔적은 카르마로 남아 다음 생명을 틔우는 씨앗이 됩니다.</span>
+        </div>
+
+        <div class="actions-grid" id="actions-grid">
+          <button type="button" class="action-btn" id="act-btn-0" onclick="performAction(0)">
+            <span class="action-btn-title"><i data-lucide="utensils" aria-hidden="true"></i><span id="act-title-0">먹이 찾기</span></span>
+            <span class="action-btn-hint" id="act-hint-0">+포만감 · -에너지</span>
+          </button>
+          <button type="button" class="action-btn" id="act-btn-1" onclick="performAction(1)">
+            <span class="action-btn-title"><i data-lucide="footprints" aria-hidden="true"></i><span id="act-title-1">숲속 탐색</span></span>
+            <span class="action-btn-hint" id="act-hint-1">고유 습성 · 경험 축적</span>
+          </button>
+          <button type="button" class="action-btn" id="act-btn-2" onclick="performAction(2)">
+            <span class="action-btn-title"><i data-lucide="moon" aria-hidden="true"></i><span id="act-title-2">휴식과 은신</span></span>
+            <span class="action-btn-hint" id="act-hint-2">+에너지 · +안전</span>
+          </button>
+        </div>
+
+        <div class="lifecycle-cta-row">
+          <button type="button" class="btn-primary btn-breed" id="btn-breed" onclick="performBreed()" hidden>
+            <i data-lucide="heart" aria-hidden="true"></i>
+            <span>짝을 만나 다음 세대 잇기 (+50 카르마)</span>
+          </button>
+          <button type="button" class="btn-primary" id="btn-reincarnate" onclick="reincarnateInSelectedBiome()">
+            <i data-lucide="dices" aria-hidden="true"></i>
+            <span id="reincarnate-btn-label">새로운 생명으로 환생하기</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sim-secondary-col" aria-label="생태 규칙과 기록">
+      <article class="card is-leaf-highlight">
+        <div class="rule-header">
+          <div>
+            <p class="kicker" style="color: var(--on-primary-container);">NATURE RULE · 현재 동물의 생태 규칙</p>
+            <h3 id="rule-animal-title">아기 여우</h3>
+          </div>
+          <span class="rule-role-badge" id="rule-role-badge">기민한 잡식 포식자</span>
+        </div>
+        <p class="rule-quote" id="rule-text">덤불 사이를 낮게 스치며 들쥐와 산열매를 찾습니다. 에너지가 낮아지면 사냥 성공률이 떨어지니 굴속에서 충분히 쉬어가세요.</p>
+        <div class="rule-meta-grid">
+          <div class="rule-meta-item">
+            <span class="rule-meta-label">주 먹이</span>
+            <span class="rule-meta-val" id="rule-diet">들쥐 · 산열매</span>
+          </div>
+          <div class="rule-meta-item">
+            <span class="rule-meta-label">경계 대상</span>
+            <span class="rule-meta-val" id="rule-predator">검독수리 · 늑대</span>
+          </div>
+          <div class="rule-meta-item">
+            <span class="rule-meta-label">생태 팁</span>
+            <span class="rule-meta-val" id="rule-tip">4일 차 성숙기에 짝을 만날 수 있어요</span>
+          </div>
+          <div class="rule-meta-item">
+            <span class="rule-meta-label">고유 체질</span>
+            <span class="rule-meta-val" id="rule-trait">날렵한 도약과 감각</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="log-header">
+          <div>
+            <p class="kicker">FIELD JOURNAL</p>
+            <h3>생태 일지</h3>
+          </div>
+          <span class="log-meta" id="log-count-label">최근 기록</span>
+        </div>
+        <ul class="log-list" id="log-list"></ul>
+      </article>
+    </aside>
+  </main>
+
+  <section class="codex-section" aria-label="5대 생태계 환생 도감">
+    <div class="codex-topbar">
+      <div>
+        <p class="kicker">REINCARNATION CODEX · 20 SPECIES</p>
+        <h2>환생의 숲 도감</h2>
+        <p class="codex-feedback" id="codex-feedback" role="status" aria-live="polite"></p>
+      </div>
+      <div class="codex-filters" role="group" aria-label="도감 서식지 필터">
+        <button type="button" class="filter-chip is-active" data-filter="all" onclick="setCodexFilter('all')">전체 20종</button>
+        <button type="button" class="filter-chip" data-filter="forest" onclick="setCodexFilter('forest')">깊은 숲</button>
+        <button type="button" class="filter-chip" data-filter="ocean" onclick="setCodexFilter('ocean')">산호 바다</button>
+        <button type="button" class="filter-chip" data-filter="savanna" onclick="setCodexFilter('savanna')">사바나</button>
+        <button type="button" class="filter-chip" data-filter="amazon" onclick="setCodexFilter('amazon')">아마존</button>
+        <button type="button" class="filter-chip" data-filter="antarctica" onclick="setCodexFilter('antarctica')">남극 설원</button>
+      </div>
+    </div>
+
+    <div class="codex-grid" id="codex-grid"></div>
+  </section>
+</div>
+
+<api-shim></api-shim>
+<script>
+const BIOMES = {
+  forest: {
+    id: `forest`,
+    name: `깊은 숲`,
+    energyLabel: `에너지`,
+    particleColors: [`var(--bio-forest-tree-1)`, `var(--bio-forest-sun)`, `var(--pal-fox-2)`],
+    events: [
+      `참나무 잎 사이로 따스한 햇빛이 스며들며 숲이 숨을 쉽니다.`,
+      `멀리서 늑대의 낮은 울음소리가 들려 주변 덤불이 긴장합니다.`,
+      `이끼 낀 바위 아래에서 맑은 샘물 소리가 졸졸 흐릅니다.`
+    ]
+  },
+  ocean: {
+    id: `ocean`,
+    name: `산호 바다`,
+    energyLabel: `에너지`,
+    particleColors: [`var(--bio-ocean-ray)`, `var(--bio-ocean-coral-1)`, `var(--bio-ocean-coral-3)`],
+    events: [
+      `따뜻한 난류가 산호초 사이를 지나며 플랑크톤을 실어 나릅니다.`,
+      `수면 위로 부서진 햇살이 다각형 물결 무늬를 그려냅니다.`,
+      `심해 쪽에서 커다란 그림자가 스쳐 지나가며 바다가 고요해집니다.`
+    ]
+  },
+  savanna: {
+    id: `savanna`,
+    name: `사바나`,
+    energyLabel: `체온 · 에너지`,
+    particleColors: [`var(--bio-savanna-sun)`, `var(--bio-savanna-plain-2)`, `var(--bio-savanna-tree-1)`],
+    events: [
+      `건조한 바람이 황금빛 풀밭을 쓸고 지나가며 흙내음을 남깁니다.`,
+      `아카시아 나무 그늘 아래로 한낮의 열기가 잠시 누그러집니다.`,
+      `하늘 높이 맴도는 독수리의 그림자에 초원 동물들이 귀를 세웁니다.`
+    ]
+  },
+  amazon: {
+    id: `amazon`,
+    name: `아마존`,
+    energyLabel: `에너지`,
+    particleColors: [`var(--bio-amazon-canopy-3)`, `var(--bio-amazon-river-1)`, `var(--bio-amazon-mist)`],
+    events: [
+      `짧은 스콜이 잎사귀를 두드린 뒤 초록빛 안개가 피어오릅니다.`,
+      `거대한 수관층 위에서 열대 새들의 노랫소리가 울려 퍼집니다.`,
+      `강변 덤불 뒤에서 조용한 물결이 일며 경계심을 불러일으킵니다.`
+    ]
+  },
+  antarctica: {
+    id: `antarctica`,
+    name: `남극 설원`,
+    energyLabel: `체온`,
+    particleColors: [`var(--bio-ice-berg-1)`, `var(--bio-ice-berg-2)`, `var(--pal-penguin-4)`],
+    events: [
+      `빙산 모서리에 부딪힌 극지 햇살이 파스텔빛 무지개를 만듭니다.`,
+      `매서운 눈보라가 몰아치며 체온이 빠르게 식어가고 있습니다.`,
+      `갈라진 유빙 아래 깊은 바다에서 차가운 물보라가 솟구칩니다.`
+    ]
+  }
+};
+
+const ANIMALS = [
+  /* 1. 깊은 숲 (Forest) */
+  {
+    id: `fox`,
+    biome: `forest`,
+    name: `아기 여우`,
+    role: `민첩한 잡식 탐색자`,
+    diet: `들쥐 · 산열매`,
+    predator: `검독수리 · 늑대`,
+    trait: `부드러운 도약과 예민한 귀`,
+    tip: `포만감과 에너지 균형이 사냥 성공을 돕습니다`,
+    rule: `덤불 사이를 낮게 스치며 들쥐와 산열매를 찾습니다. 밤이 깊어지면 굴속에서 체력을 아끼고 새벽 이슬과 함께 다시 움직이세요.`,
+    actions: [
+      { label: `들쥐 매복 사냥`, hint: `+24 포만감 · -12 에너지 · -4 안전`, ds: 24, de: -12, deSafe: -4, log: `납작 엎드려 풀숲의 소리를 쫓아 잽싸게 도약했습니다.` },
+      { label: `이끼길 산책 탐색`, hint: `-8 포만감 · -10 에너지 · +8 안전`, ds: -8, de: -10, deSafe: 8, log: `나뭇가지 냄새를 맡으며 안전한 숨은 길을 기억해 두었습니다.` },
+      { label: `굴속 둥글게 휴식`, hint: `-6 포만감 · +26 에너지 · +14 안전`, ds: -6, de: 26, deSafe: 14, log: `복슬복슬한 꼬리로 코를 덮고 흙굴 안에서 평온히 쉬었습니다.` }
+    ]
+  },
+  {
+    id: `deer`,
+    biome: `forest`,
+    name: `꽃사슴`,
+    role: `숲의 경계 초식자`,
+    diet: `연한 새순 · 이끼`,
+    predator: `회색 늑대`,
+    trait: `360도 청력과 우아한 도약`,
+    tip: `안전 수치가 떨어질 땐 즉시 전력 질주로 벗어나세요`,
+    rule: `항상 귀를 쫑긋 세운 채 연한 새순을 뜯어 먹습니다. 포식자의 발소리가 들리면 시야 밖으로 전력 질주해 몸을 숨겨야 합니다.`,
+    actions: [
+      { label: `새벽 새순 뜯기`, hint: `+22 포만감 · -6 에너지 · -8 안전`, ds: 22, de: -6, deSafe: -8, log: `주변을 두리번거리며 이슬 맺힌 부드러운 풀잎을 뜯었습니다.` },
+      { label: `계곡 너머 도약 질주`, hint: `-10 포만감 · -16 에너지 · +24 안전`, ds: -10, de: -16, deSafe: 24, log: `위험을 감지하고 쓰러진 고목을 가볍게 뛰어넘어 숲 깊숙이 달렸습니다.` },
+      { label: `수풀 속 정지 위장`, hint: `-5 포만감 · +22 에너지 · +12 안전`, ds: -5, de: 22, deSafe: 12, log: `등의 흰 반점을 햇살 얼룩에 섞어 숨죽이고 기운을 회복했습니다.` }
+    ]
+  },
+  {
+    id: `squirrel`,
+    biome: `forest`,
+    name: `다람쥐`,
+    role: `수관층 도토리 수집가`,
+    diet: `도토리 · 잣`,
+    predator: `올빼미 · 족제비`,
+    trait: `수직 나무 타기와 볼주머니`,
+    tip: `바닥보다는 높은 가지 위에서 쉬어야 안전합니다`,
+    rule: `참나무 가지를 오가며 도토리를 모읍니다. 땅에 오래 머물면 위에서 내려다보는 포식자의 시선에 노출되니 나무 위를 지키세요.`,
+    actions: [
+      { label: `도토리 알뜰 채집`, hint: `+20 포만감 · -10 에너지 · -6 안전`, ds: 20, de: -10, deSafe: -6, log: `볼이 빵빵해질 때까지 참나무 아래 떨어진 도토리를 주워 담았습니다.` },
+      { label: `높은 가지 타기`, hint: `-7 포만감 · -10 에너지 · +20 안전`, ds: -7, de: -10, deSafe: 20, log: `가느다란 나뭇가지를 타고 잎사귀 지붕 위로 잽싸게 올라갔습니다.` },
+      { label: `나무 구멍 낮잠`, hint: `-5 포만감 · +25 에너지 · +12 안전`, ds: -5, de: 25, deSafe: 12, log: `부드러운 마른 이끼를 깔아둔 나무 구멍에서 포근하게 눈을 감았습니다.` }
+    ]
+  },
+  {
+    id: `owl`,
+    biome: `forest`,
+    name: `수리부엉이`,
+    role: `고요한 야행성 사냥꾼`,
+    diet: `들쥐 · 작은 새`,
+    predator: `없음 (영역 경쟁)`,
+    trait: `소리 없는 깃털과 야간 시력`,
+    tip: `낮의 휴식이 밤의 완벽한 활강을 만듭니다`,
+    rule: `낮에는 늙은 전나무 곁에 나무껍질처럼 붙어 체력을 아끼고, 어스름이 내리면 소리 없는 날개로 숲 위를 활강합니다.`,
+    actions: [
+      { label: `무음 활강 사냥`, hint: `+25 포만감 · -14 에너지 · -2 안전`, ds: 25, de: -14, deSafe: -2, log: `바람 소리조차 내지 않는 부드러운 날갯짓으로 먹이를 포착했습니다.` },
+      { label: `영역 순찰 비행`, hint: `-8 포만감 · -12 에너지 · +16 안전`, ds: -8, de: -12, deSafe: 16, log: `커다란 호박색 눈으로 숲 전체의 기척을 살피며 고목을 선회했습니다.` },
+      { label: `고목 위 낮잠 보호색`, hint: `-6 포만감 · +28 에너지 · +12 안전`, ds: -6, de: 28, deSafe: 12, log: `깃털을 세워 나무줄기와 하나가 된 채 깊은 휴식에 잠겼습니다.` }
+    ]
+  },
+
+  /* 2. 산호 바다 (Ocean) */
+  {
+    id: `turtle`,
+    biome: `ocean`,
+    name: `푸른바다거북`,
+    role: `장거리 해류 여행자`,
+    diet: `해초 · 잘피`,
+    predator: `뱀상어`,
+    trait: `단단한 등껍질과 느긋한 호흡`,
+    tip: `해류를 타면 에너지를 적게 쓰며 멀리 갑니다`,
+    rule: `거센 해류에도 흔들리지 않고 느긋하게 해초밭을 유영합니다. 숨을 쉬기 위해 수면 위로 얼굴을 내미는 순간 주변을 살피세요.`,
+    actions: [
+      { label: `해초 정원 식사`, hint: `+22 포만감 · -8 에너지 · -4 안전`, ds: 22, de: -8, deSafe: -4, log: `일렁이는 초록빛 해초밭 사이에서 신선한 잎을 천천히 뜯어 먹었습니다.` },
+      { label: `수면 호흡과 해류 타기`, hint: `-6 포만감 · +12 에너지 · +8 안전`, ds: -6, de: 12, deSafe: 8, log: `수면 위로 코끝을 내밀어 신선한 공기를 마시고 해류에 몸을 실었습니다.` },
+      { label: `산호 동굴 등딱지 휴식`, hint: `-5 포만감 · +20 에너지 · +18 안전`, ds: -5, de: 20, deSafe: 18, log: `오목한 산호 바위 아래로 몸을 밀어 넣고 등껍질에 기대어 쉬었습니다.` }
+    ]
+  },
+  {
+    id: `jellyfish`,
+    biome: `ocean`,
+    name: `보름달해파리`,
+    role: `부유하는 빛의 음유시인`,
+    diet: `미세 플랑크톤`,
+    predator: `바다거북 · 개복치`,
+    trait: `무동력 해류 표류와 발광`,
+    tip: `무작정 헤엄치기보다 물결에 몸을 맡기세요`,
+    rule: `스스로 빠르게 헤엄치기보다 조류를 타고 둥둥 떠다니며 플랑크톤을 흡수합니다. 위험할 땐 투명한 빛으로 시선을 흩뜨립니다.`,
+    actions: [
+      { label: `플랑크톤 부드러운 흡수`, hint: `+20 포만감 · -6 에너지 · -5 안전`, ds: 20, de: -6, deSafe: -5, log: `반투명한 갓을 율동적으로 오므리며 물속의 작은 생명들을 품었습니다.` },
+      { label: `조류 따라 둥둥 표류`, hint: `-5 포만감 · +14 에너지 · +10 안전`, ds: -5, de: 14, deSafe: 10, log: `힘을 빼고 푸른 물결의 흐름에 온몸을 맡긴 채 새 해역으로 떠내려갔습니다.` },
+      { label: `심해 수층 잠행 발광`, hint: `-5 포만감 · +18 에너지 · +18 안전`, ds: -5, de: 18, deSafe: 18, log: `은은한 연분홍 빛을 뿜어 포식자를 혼란시키고 차분한 수층으로 내려갔습니다.` }
+    ]
+  },
+  {
+    id: `clownfish`,
+    biome: `ocean`,
+    name: `흰동가리`,
+    role: `말미잘 속 공생 수호자`,
+    diet: `작은 갑각류 · 조류`,
+    predator: `라이언피쉬 · 곰치`,
+    trait: `독 촉수 면역을 지닌 점액`,
+    tip: `말미잘 집 곁을 떠나지 않는 것이 생존의 열쇠`,
+    rule: `독이 있는 말미잘 촉수 사이가 가장 안전한 안식처입니다. 먹이를 찾으러 잠깐 나왔다가도 위험이 느껴지면 즉시 촉수 품으로 숨으세요.`,
+    actions: [
+      { label: `산호 틈새 먹이 쪼기`, hint: `+21 포만감 · -9 에너지 · -8 안전`, ds: 21, de: -9, deSafe: -8, log: `말미잘 바로 바깥 산호 틈에서 작은 새우와 바다 이끼를 부지런히 쪼았습니다.` },
+      { label: `산호초 지형 정찰`, hint: `-7 포만감 · -10 에너지 · +10 안전`, ds: -7, de: -10, deSafe: 10, log: `알록달록한 산호 가지를 맴돌며 침입자가 없는지 작은 지느러미를 펄럭였습니다.` },
+      { label: `말미잘 촉수 속 숨기`, hint: `-4 포만감 · +22 에너지 · +24 안전`, ds: -4, de: 22, deSafe: 24, log: `일렁이는 말미잘 촉수 깊숙한 곳으로 파고들어 가장 안전한 잠자리에 들었습니다.` }
+    ]
+  },
+  {
+    id: `dolphin`,
+    biome: `ocean`,
+    name: `큰돌고래`,
+    role: `초음파 무리 항해자`,
+    diet: `정어리 · 오징어`,
+    predator: `범고래 · 백상아리`,
+    trait: `반향정위와 수면 도약`,
+    tip: `무리와 함께 호흡할 때 안전과 활력이 오릅니다`,
+    rule: `초음파로 물고기 떼를 탐색하고 수면 위로 가볍게 도약하며 숨을 고릅니다. 잠들 때도 뇌의 절반은 깨어 수면을 지킵니다.`,
+    actions: [
+      { label: `초음파 물고기 떼 사냥`, hint: `+26 포만감 · -14 에너지 · -4 안전`, ds: 26, de: -14, deSafe: -4, log: `맑은 클릭 음파를 쏘아 은빛 정어리 떼를 모으고 힘차게 사냥했습니다.` },
+      { label: `파도 위 무리 도약`, hint: `-8 포만감 · -8 에너지 · +18 안전`, ds: -8, de: -8, deSafe: 18, log: `무리와 나란히 물보라를 가르며 수면 위로 도약해 하늘의 공기를 마셨습니다.` },
+      { label: `반수면 순환 유영`, hint: `-6 포만감 · +26 에너지 · +12 안전`, ds: -6, de: 26, deSafe: 12, log: `천천히 원을 그리며 헤엄치는 동안 뇌의 반쪽을 재우며 피로를 풀었습니다.` }
+    ]
+  },
+
+  /* 3. 사바나 (Savanna) */
+  {
+    id: `cheetah`,
+    biome: `savanna`,
+    name: `치타`,
+    role: `사바나의 황금 섬광`,
+    diet: `가젤 · 초원 토끼`,
+    predator: `사자 · 하이에나`,
+    trait: `폭발적 가속과 높은 체온 상승`,
+    tip: `질주 후에는 반드시 그늘에서 체온을 식혀야 합니다`,
+    rule: `단 몇 초간의 폭발적 질주로 먹이를 쫓지만 금세 체온이 치솟습니다. 사냥 후엔 반드시 아카시아 그늘에서 열기를 식히세요.`,
+    actions: [
+      { label: `초원 전력 질주 사냥`, hint: `+28 포만감 · -20 에너지 · -6 안전`, ds: 28, de: -20, deSafe: -6, log: `황금빛 풀밭을 가르며 바람보다 빠르게 질주해 가젤의 발걸음을 따라잡았습니다.` },
+      { label: `흰개미 언덕 망보기`, hint: `-6 포만감 · -6 에너지 · +18 안전`, ds: -6, de: -6, deSafe: 18, log: `높은 흙더미 위에 올라 사자나 하이에나가 다가오지 않는지 지평선을 살폈습니다.` },
+      { label: `아카시아 그늘 식히기`, hint: `-5 포만감 · +30 에너지 · +10 안전`, ds: -5, de: 30, deSafe: 10, log: `나무 그늘 아래 배를 대고 길게 뻗어 과열된 체온과 숨결을 천천히 가라앉혔습니다.` }
+    ]
+  },
+  {
+    id: `zebra`,
+    biome: `savanna`,
+    name: `얼룩말`,
+    role: `줄무늬 초원 횡단자`,
+    diet: `억센 초원 풀`,
+    predator: `사자 · 나일악어`,
+    trait: `착시 줄무늬 무리 방어`,
+    tip: `무리와 발을 맞출 때 가장 안전합니다`,
+    rule: `흑백의 줄무늬는 무리 속에서 포식자의 거리 감각을 흐립니다. 풀을 뜯고 물을 마실 때도 동료들과 등을 맞대어 시야를 넓히세요.`,
+    actions: [
+      { label: `황금빛 초원 풀 뜯기`, hint: `+22 포만감 · -8 에너지 · -8 안전`, ds: 22, de: -8, deSafe: -8, log: `거친 초원의 풀줄기를 씹으며 바람결에 실려 오는 냄새를 예민하게 확인했습니다.` },
+      { label: `줄무늬 무리 대열 합류`, hint: `-8 포만감 · -10 에너지 · +24 안전`, ds: -8, de: -10, deSafe: 24, log: `수십 마리 동료의 줄무늬 사이로 파고들어 포식자가 한 개체를 노릴 수 없게 했습니다.` },
+      { label: `서서 잠깐 선잠 자기`, hint: `-5 포만감 · +22 에너지 · +12 안전`, ds: -5, de: 22, deSafe: 12, log: `동료가 망을 보는 사이 다리를 곧게 세운 채 짧은 선잠으로 기운을 되찾았습니다.` }
+    ]
+  },
+  {
+    id: `meerkat`,
+    biome: `savanna`,
+    name: `미어캣`,
+    role: `협동의 모래 파수꾼`,
+    diet: `전갈 · 딱정벌레`,
+    predator: `자칼 · 맹금류`,
+    trait: `직립 보초와 지하 굴 네트워크`,
+    tip: `하늘 경계를 놓치지 않으면 굴이 지켜줍니다`,
+    rule: `두 발로 꼿꼿이 서서 하늘의 독수리를 살피는 보초가 있어야 무리가 안전합니다. 해가 뜨면 모래 위에서 일광욕으로 배를 데웁니다.`,
+    actions: [
+      { label: `모래 파서 전갈 찾기`, hint: `+22 포만감 · -10 에너지 · -10 안전`, ds: 22, de: -10, deSafe: -10, log: `작은 앞발로 붉은 모래를 파헤쳐 바삭한 딱정벌레와 전갈을 찾아냈습니다.` },
+      { label: `두 발 직립 보초 서기`, hint: `-6 포만감 · -8 에너지 · +24 안전`, ds: -6, de: -8, deSafe: 24, log: `꼬리로 균형을 잡고 꼿꼿이 서서 사방과 하늘을 살피며 안전 신호를 보냈습니다.` },
+      { label: `아침 햇살 일광욕`, hint: `-4 포만감 · +26 에너지 · +12 안전`, ds: -4, de: 26, deSafe: 12, log: `굴 입구에 가족들과 나란히 서서 검은 눈두덩으로 눈부신 아침 햇살을 받았습니다.` }
+    ]
+  },
+  {
+    id: `giraffe`,
+    biome: `savanna`,
+    name: `기린`,
+    role: `아카시아 수관의 지붕`,
+    diet: `아카시아 새잎`,
+    predator: `사자 무리`,
+    trait: `압도적 시야와 5m 기럭지`,
+    tip: `목이 길어 물 마실 때 안전 관리가 중요합니다`,
+    rule: `다른 초식동물이 닿지 못하는 아카시아 나무 꼭대기의 연한 잎을 독점합니다. 다만 물을 마시려고 목을 숙이는 순간엔 극도로 신중하세요.`,
+    actions: [
+      { label: `아카시아 꼭대기 잎 따기`, hint: `+24 포만감 · -8 에너지 · -4 안전`, ds: 24, de: -8, deSafe: -4, log: `긴 보랏빛 혀로 가시 사이 연한 아카시아 잎사귀만 조심스레 감아 먹었습니다.` },
+      { label: `지평선 원거리 관측`, hint: `-6 포만감 · -8 에너지 · +20 안전`, ds: -6, de: -8, deSafe: 20, log: `높은 시야에서 사바나 저편의 움직임을 미리 읽어 위험 경로를 피해 걸었습니다.` },
+      { label: `천천히 거닐며 휴식`, hint: `-5 포만감 · +24 에너지 · +10 안전`, ds: -5, de: 24, deSafe: 10, log: `우아한 보폭으로 초원을 천천히 거닐며 햇살 아래 긴 목을 쉬게 했습니다.` }
+    ]
+  },
+
+  /* 4. 아마존 (Amazon) */
+  {
+    id: `sloth`,
+    biome: `amazon`,
+    name: `나무늘보`,
+    role: `이끼 낀 수관의 명상가`,
+    diet: `세크로피아 나뭇잎`,
+    predator: `하피독수리 · 재규어`,
+    trait: `초저속 대사와 위장 이끼 털`,
+    tip: `바닥에 내려가지 말고 나무 위 느림을 믿으세요`,
+    rule: `바닥으로 내려가면 너무 느려 위험합니다! 나무 위에서만 느릿느릿 움직이며 신선한 나뭇잎을 먹고 초록 이끼에 몸을 숨기세요.`,
+    actions: [
+      { label: `가까운 나뭇잎 천천히 씹기`, hint: `+18 포만감 · -4 에너지 · -2 안전`, ds: 18, de: -4, deSafe: -2, log: `한 번의 호흡만큼 느린 손놀림으로 바로 코앞의 연한 나뭇잎을 당겨 먹었습니다.` },
+      { label: `나뭇가지 느긋이 옮겨 타기`, hint: `-4 포만감 · -6 에너지 · +16 안전`, ds: -4, de: -6, deSafe: 16, log: `긴 발톱으로 단단한 가지를 붙잡고 초록 잎사귀 그늘 속으로 조용히 이동했습니다.` },
+      { label: `이끼 위장 깊은 명상`, hint: `-3 포만감 · +24 에너지 · +18 안전`, ds: -3, de: 24, deSafe: 18, log: `털에 자란 초록 이끼 덕분에 잎뭉치처럼 보인 채 평온한 낮잠에 들었습니다.` }
+    ]
+  },
+  {
+    id: `capybara`,
+    biome: `amazon`,
+    name: `카피바라`,
+    role: `강변의 온화한 현자`,
+    diet: `수생 식물 · 강변 풀`,
+    predator: `재규어 · 아나콘다`,
+    trait: `반수생 적응력과 평화적 친화력`,
+    tip: `위협이 오면 물속 잠수로 즉시 회피하세요`,
+    rule: `물과 숲의 경계에서 평화롭게 풀을 뜯습니다. 포식자가 다가오면 주저 없이 강물로 뛰어들어 콧구멍만 내놓고 숨을 고르세요.`,
+    actions: [
+      { label: `강변 수초 풀 뜯기`, hint: `+22 포만감 · -7 에너지 · -6 안전`, ds: 22, de: -7, deSafe: -6, log: `물가 햇볕 아래 둥글게 앉아 부드러운 물풀을 오물오물 맛있게 먹었습니다.` },
+      { label: `강물 속 콧구멍 잠수`, hint: `-6 포만감 · -8 에너지 · +22 안전`, ds: -6, de: -8, deSafe: 22, log: `풍덩 소리 없이 강물로 미끄러져 들어가 눈과 코만 수면 위에 남긴 채 숨었습니다.` },
+      { label: `진흙 물가 온천욕`, hint: `-4 포만감 · +26 에너지 · +12 안전`, ds: -4, de: 26, deSafe: 12, log: `시원한 진흙 물가에 턱을 괴고 작은 새들이 털을 다듬어 주는 동안 쉬었습니다.` }
+    ]
+  },
+  {
+    id: `toucan`,
+    biome: `amazon`,
+    name: `토코투칸`,
+    role: `무지개 부리의 과일 전령`,
+    diet: `파파야 · 열대 열매`,
+    predator: `독수리 · 맹금류`,
+    trait: `가벼운 거대 부리와 체온 방출`,
+    tip: `열매를 찾아 숲의 씨앗을 널리 퍼뜨립니다`,
+    rule: `크지만 속이 비어 가벼운 주황색 부리로 높은 가지 끝의 열대 과일을 따 먹습니다. 부리를 통해 뜨거운 열대 열기를 식힙니다.`,
+    actions: [
+      { label: `열대 과일 부리로 따기`, hint: `+22 포만감 · -10 에너지 · -5 안전`, ds: 22, de: -10, deSafe: -5, log: `커다란 주황색 부리를 뻗어 가지 끝의 달콤한 열대 과일을 톡 따서 삼켰습니다.` },
+      { label: `수관층 짧은 도약 비행`, hint: `-7 포만감 · -10 에너지 · +16 안전`, ds: -7, de: -10, deSafe: 16, log: `푸른 나뭇잎 사이를 짧고 경쾌하게 날아올라 안전한 나무 꼭대기로 자리를 옮겼습니다.` },
+      { label: `부리 숨기고 나무 구멍 휴식`, hint: `-5 포만감 · +24 에너지 · +16 안전`, ds: -5, de: 24, deSafe: 16, log: `큰 부리를 등 뒤 깃털에 포개어 넣고 둥근 깃털 뭉치처럼 되어 잠들었습니다.` }
+    ]
+  },
+  {
+    id: `jaguar`,
+    biome: `amazon`,
+    name: `재규어`,
+    role: `강과 밀림의 그림자 군주`,
+    diet: `카이만 · 카피바라`,
+    predator: `없음 (밀림 최상위)`,
+    trait: `강력한 턱과 뛰어난 수영 능력`,
+    tip: `물속과 나무 위를 가리지 않는 매복을 활용하세요`,
+    rule: `물을 두려워하지 않는 밀림의 최상위 사냥꾼입니다. 무성한 덩굴 속에 매화점 무늬를 감추고 조용히 기회를 기다립니다.`,
+    actions: [
+      { label: `물가 매복 급습 사냥`, hint: `+28 포만감 · -16 에너지 · -2 안전`, ds: 28, de: -16, deSafe: -2, log: `물결 소리 하나 내지 않고 강을 헤엄쳐 덤불 앞의 사냥감을 단번에 제압했습니다.` },
+      { label: `밀림 강가 영역 순찰`, hint: `-8 포만감 · -12 에너지 · +18 안전`, ds: -8, de: -12, deSafe: 18, log: `묵직하고 고요한 발걸음으로 자신의 물가 영역과 나무 쉼터를 살폈습니다.` },
+      { label: `큰 나뭇가지 위 휴식`, hint: `-6 포만감 · +28 에너지 · +12 안전`, ds: -6, de: 28, deSafe: 12, log: `강물이 내려다보이는 굵은 나뭇가지에 네 발을 늘어뜨리고 한낮의 열기를 피했습니다.` }
+    ]
+  },
+
+  /* 5. 남극 설원 (Antarctica) */
+  {
+    id: `penguin`,
+    biome: `antarctica`,
+    name: `아기 아델리 펭귄`,
+    role: `빙판 위의 당찬 모험가`,
+    diet: `남극 크릴새우`,
+    predator: `범고래 · 표범해표`,
+    trait: `유선형 배 슬라이딩과 잠수`,
+    tip: `눈보라가 칠 땐 무리와 몸을 맞대어 체온을 지키세요`,
+    rule: `얼음 위에서는 뒤뚱거리며 걷거나 배로 미끄러집니다. 물속에 뛰어들면 3배 빨라지지만, 물 밑의 범고래를 항상 조심하세요!`,
+    actions: [
+      { label: `얼음 바다 크릴 사냥`, hint: `+24 포만감 · -14 체온 · -8 안전`, ds: 24, de: -14, deSafe: -8, log: `차가운 바닷물 속으로 쏜살같이 뛰어들어 반짝이는 크릴새우 무리를 잡았습니다.` },
+      { label: `눈밭 신나는 배 슬라이딩`, hint: `-7 포만감 · -8 체온 · +18 안전`, ds: -7, de: -8, deSafe: 18, log: `작은 배를 눈밭에 대고 지느러미로 밀며 언덕 아래로 미끄러져 위험을 벗어났습니다.` },
+      { label: `무리 속 몸 웅크리기`, hint: `-5 포만감 · +28 체온 · +12 안전`, ds: -5, de: 28, deSafe: 12, log: `동료 펭귄들의 따뜻한 등 사이로 파고들어 매서운 남극 바람을 함께 이겨냈습니다.` }
+    ]
+  },
+  {
+    id: `seal`,
+    biome: `antarctica`,
+    name: `웨델바다표범`,
+    role: `빙하 아래 깊은 잠수부`,
+    diet: `남극 빙어 · 오징어`,
+    predator: `범고래`,
+    trait: `1시간 잠수와 두꺼운 지방층`,
+    tip: `숨구멍 주변의 얼음을 확인하고 햇볕을 쬐세요`,
+    rule: `두꺼운 해빙 아래로 깊이 잠수해 먹이를 찾습니다. 사냥을 마치고 얼음 위로 올라오면 부드러운 극지 햇살 아래 체온을 회복합니다.`,
+    actions: [
+      { label: `해빙 아래 심해 잠수`, hint: `+25 포만감 · -12 체온 · -6 안전`, ds: 25, de: -12, deSafe: -6, log: `푸른 얼음 천장 아래로 유유히 미끄러져 내려가 은빛 빙어를 잡아 올렸습니다.` },
+      { label: `숨구멍 주변 안전 살피기`, hint: `-6 포만감 · -6 체온 · +20 안전`, ds: -6, de: -6, deSafe: 20, log: `얼음 구멍 가장자리를 다듬고 물 아래 범고래의 움직임이 없는지 꼼꼼히 살폈습니다.` },
+      { label: `빙하 위 나른한 일광욕`, hint: `-5 포만감 · +26 체온 · +14 안전`, ds: -5, de: 26, deSafe: 14, log: `깨끗한 눈 위에 통통한 몸을 뉘이고 포근한 햇살 아래 두꺼운 피하지방을 데웠습니다.` }
+    ]
+  },
+  {
+    id: `orca`,
+    biome: `antarctica`,
+    name: `범고래`,
+    role: `유빙 바다의 지략가`,
+    diet: `바다표범 · 큰 물고기`,
+    predator: `없음 (극지 최상위)`,
+    trait: `파도 일으키기 협동 사냥`,
+    tip: `거대한 체구만큼 꾸준한 영양 보충이 중요합니다`,
+    rule: `검고 흰 선명한 몸으로 극지 바다를 호령합니다. 무리와 지능적인 파도를 일으켜 사냥하고 깊은 바다를 느리게 순찰합니다.`,
+    actions: [
+      { label: `파도 협동 사냥`, hint: `+28 포만감 · -14 체온 · -2 안전`, ds: 28, de: -14, deSafe: -2, log: `무리와 일정한 박자로 헤엄쳐 거대한 물결을 일으켜 유빙 위 먹이를 공략했습니다.` },
+      { label: `유빙 해협 깊이 유영`, hint: `-8 포만감 · -8 체온 · +18 안전`, ds: -8, de: -8, deSafe: 18, log: `높은 등지느러미로 찬 수면을 가르며 광활한 빙하 해협을 유유히 순찰했습니다.` },
+      { label: `수면 곁 느긋한 호흡`, hint: `-5 포만감 · +24 체온 · +12 안전`, ds: -5, de: 24, deSafe: 12, log: `시원한 물기둥을 뿜어 올리며 무리 곁에서 느리게 떠다니며 숨을 고랐습니다.` }
+    ]
+  },
+  {
+    id: `arctic_fox`,
+    biome: `antarctica`,
+    name: `북극여우`,
+    role: `설원의 흰 발자국`,
+    diet: `눈 밑 작은 설치류 · 어류`,
+    predator: `북극곰 · 흰올빼미`,
+    trait: `풍성한 흰 털과 수직 눈 점프`,
+    tip: `눈보라가 칠 땐 눈굴을 파고 꼬리로 코를 감싸세요`,
+    rule: `두꺼운 순백의 털로 영하의 칼바람 속에서도 체온을 지킵니다. 눈 덮인 표면 아래 미세한 소리를 듣고 수직으로 뛰어올라 사냥합니다.`,
+    actions: [
+      { label: `눈 속 수직 점프 사냥`, hint: `+24 포만감 · -13 체온 · -6 안전`, ds: 24, de: -13, deSafe: -6, log: `고개를 갸웃거리며 눈 아래 소리를 듣더니 공중으로 솟구쳐 눈 속에 머리부터 뛰어들었습니다.` },
+      { label: `설원 바람길 능선 이동`, hint: `-7 포만감 · -10 체온 · +20 안전`, ds: -7, de: -10, deSafe: 20, log: `눈빛과 어우러진 흰 털을 살려 시야가 트인 안전 능선으로 발자국 없이 옮겼습니다.` },
+      { label: `눈굴 파고 꼬리 이불 휴식`, hint: `-5 포만감 · +28 체온 · +14 안전`, ds: -5, de: 28, deSafe: 14, log: `부드러운 눈을 파서 아늑한 굴을 만들고 풍성한 흰 꼬리를 코에 감은 채 잠들었습니다.` }
+    ]
+  }
+];
+
+/* Low-Poly Biome Backdrops (Pure Polygon Facets, Zero Black Outlines) */
+function getBiomeBackdropSvg(biomeId) {
+  if (biomeId === `forest`) {
+    return `
+      <polygon points="0,0 720,0 720,240 0,240" fill="var(--bio-forest-sky-1)"/>
+      <polygon points="0,100 360,40 720,120 720,250 0,250" fill="var(--bio-forest-sky-2)"/>
+      <polygon points="560,55 605,35 630,75 595,105 550,90" fill="var(--bio-forest-sun)"/>
+      <polygon points="480,0 620,0 420,380 260,380" fill="var(--bio-forest-sun)" opacity="0.22"/>
+      <polygon points="-20,240 140,120 310,240" fill="var(--bio-forest-mtn-1)"/>
+      <polygon points="140,120 310,240 205,240" fill="var(--bio-forest-mtn-2)"/>
+      <polygon points="220,240 430,95 620,240" fill="var(--bio-forest-mtn-1)"/>
+      <polygon points="430,95 620,240 480,240" fill="var(--bio-forest-mtn-2)"/>
+      <polygon points="490,240 650,130 750,240" fill="var(--bio-forest-mtn-2)"/>
+      <polygon points="0,235 260,195 520,230 720,205 720,300 0,300" fill="var(--bio-forest-hill-1)"/>
+      <polygon points="260,195 520,230 390,295" fill="var(--bio-forest-hill-2)"/>
+      <polygon points="0,270 210,245 480,275 720,250 720,380 0,380" fill="var(--bio-forest-floor)"/>
+      <polygon points="210,245 480,275 340,380 90,380" fill="var(--bio-forest-hill-1)" opacity="0.35"/>
+      <!-- Left Low-Poly Pine Trees -->
+      <polygon points="68,265 78,265 73,215" fill="var(--bio-forest-trunk)"/>
+      <polygon points="73,95 30,220 73,220" fill="var(--bio-forest-tree-1)"/>
+      <polygon points="73,95 116,220 73,220" fill="var(--bio-forest-tree-2)"/>
+      <polygon points="73,135 38,240 73,240" fill="var(--bio-forest-tree-3)"/>
+      <polygon points="73,135 108,240 73,240" fill="var(--bio-forest-tree-1)"/>
+      <polygon points="142,272 150,272 146,232" fill="var(--bio-forest-trunk)"/>
+      <polygon points="146,145 115,240 146,240" fill="var(--bio-forest-tree-3)"/>
+      <polygon points="146,145 178,240 146,240" fill="var(--bio-forest-tree-2)"/>
+      <!-- Right Low-Poly Pine Trees -->
+      <polygon points="602,270 614,270 608,215" fill="var(--bio-forest-trunk)"/>
+      <polygon points="608,105 562,230 608,230" fill="var(--bio-forest-tree-1)"/>
+      <polygon points="608,105 654,230 608,230" fill="var(--bio-forest-tree-2)"/>
+      <polygon points="655,260 663,260 659,225" fill="var(--bio-forest-trunk)"/>
+      <polygon points="659,150 626,232 659,232" fill="var(--bio-forest-tree-3)"/>
+      <polygon points="659,150 692,232 659,232" fill="var(--bio-forest-tree-2)"/>
+    `;
+  }
+  if (biomeId === `ocean`) {
+    return `
+      <polygon points="0,0 720,0 720,160 0,160" fill="var(--bio-ocean-sky-1)"/>
+      <polygon points="0,120 720,90 720,250 0,250" fill="var(--bio-ocean-sky-2)"/>
+      <polygon points="0,210 720,190 720,380 0,380" fill="var(--bio-ocean-deep-1)"/>
+      <polygon points="110,0 205,0 320,380 185,380" fill="var(--bio-ocean-ray)" opacity="0.28"/>
+      <polygon points="360,0 440,0 590,380 470,380" fill="var(--bio-ocean-ray)" opacity="0.22"/>
+      <polygon points="0,290 240,260 460,295 720,268 720,380 0,380" fill="var(--bio-ocean-deep-2)"/>
+      <polygon points="0,315 210,292 430,322 720,298 720,380 0,380" fill="var(--bio-ocean-sand-1)"/>
+      <polygon points="210,292 430,322 310,380 95,380" fill="var(--bio-ocean-sand-2)"/>
+      <!-- Low-Poly Corals & Kelp -->
+      <polygon points="58,325 78,245 98,325" fill="var(--bio-ocean-kelp)"/>
+      <polygon points="78,245 98,325 112,265" fill="var(--bio-ocean-deep-1)"/>
+      <polygon points="110,328 130,275 150,328" fill="var(--bio-ocean-coral-1)"/>
+      <polygon points="130,275 150,328 164,290" fill="var(--bio-ocean-coral-2)"/>
+      <polygon points="560,325 588,255 612,325" fill="var(--bio-ocean-coral-3)"/>
+      <polygon points="588,255 612,325 636,272" fill="var(--bio-ocean-coral-1)"/>
+      <polygon points="625,330 648,240 672,330" fill="var(--bio-ocean-kelp)"/>
+      <!-- Geometric Water Bubbles -->
+      <polygon points="180,140 190,132 200,140 190,148" fill="var(--bio-ocean-ray)" opacity="0.7"/>
+      <polygon points="515,112 527,102 539,112 527,122" fill="var(--bio-ocean-ray)" opacity="0.65"/>
+      <polygon points="545,155 553,149 561,155 553,161" fill="var(--bio-ocean-ray)" opacity="0.55"/>
+    `;
+  }
+  if (biomeId === `savanna`) {
+    return `
+      <polygon points="0,0 720,0 720,175 0,175" fill="var(--bio-savanna-sky-1)"/>
+      <polygon points="0,120 720,100 720,255 0,255" fill="var(--bio-savanna-sky-2)"/>
+      <polygon points="540,95 572,64 614,76 626,118 594,148 552,136" fill="var(--bio-savanna-sun)"/>
+      <polygon points="-20,235 120,155 240,155 340,235" fill="var(--bio-savanna-mtn-1)"/>
+      <polygon points="120,155 240,155 190,235" fill="var(--bio-savanna-mtn-2)"/>
+      <polygon points="410,235 530,170 670,235" fill="var(--bio-savanna-mtn-1)"/>
+      <polygon points="530,170 670,235 555,235" fill="var(--bio-savanna-mtn-2)"/>
+      <polygon points="0,230 340,210 720,235 720,380 0,380" fill="var(--bio-savanna-plain-1)"/>
+      <polygon points="0,285 260,255 540,288 720,268 720,380 0,380" fill="var(--bio-savanna-plain-2)"/>
+      <polygon points="260,255 540,288 395,380 120,380" fill="var(--bio-savanna-plain-1)" opacity="0.45"/>
+      <!-- Low-Poly Acacia Tree Left -->
+      <polygon points="95,280 112,280 105,165 92,165" fill="var(--bio-savanna-trunk)"/>
+      <polygon points="102,175 155,148 145,140 98,162" fill="var(--bio-savanna-trunk)"/>
+      <polygon points="28,158 102,126 184,158" fill="var(--bio-savanna-tree-1)"/>
+      <polygon points="102,126 184,158 112,162" fill="var(--bio-savanna-tree-2)"/>
+      <!-- Low-Poly Acacia Tree Right -->
+      <polygon points="602,272 615,272 610,185 600,185" fill="var(--bio-savanna-trunk)"/>
+      <polygon points="545,182 608,158 672,182" fill="var(--bio-savanna-tree-1)"/>
+      <polygon points="608,158 672,182 612,186" fill="var(--bio-savanna-tree-2)"/>
+    `;
+  }
+  if (biomeId === `amazon`) {
+    return `
+      <polygon points="0,0 720,0 720,230 0,230" fill="var(--bio-amazon-sky-1)"/>
+      <polygon points="0,105 720,80 720,260 0,260" fill="var(--bio-amazon-sky-2)"/>
+      <polygon points="240,0 380,0 240,380 110,380" fill="var(--bio-amazon-mist)" opacity="0.32"/>
+      <polygon points="0,210 280,180 510,215 720,185 720,300 0,300" fill="var(--bio-amazon-canopy-3)"/>
+      <polygon points="0,255 320,230 720,260 720,380 0,380" fill="var(--bio-amazon-canopy-1)"/>
+      <!-- Winding Jade River -->
+      <polygon points="0,315 260,295 450,322 720,298 720,380 0,380" fill="var(--bio-amazon-river-1)"/>
+      <polygon points="260,295 450,322 330,380 120,380" fill="var(--bio-amazon-river-2)"/>
+      <polygon points="145,270 315,250 475,276 310,305" fill="var(--bio-amazon-canopy-3)"/>
+      <!-- Top & Side Tropical Canopy Facets -->
+      <polygon points="0,0 180,0 115,130 0,95" fill="var(--bio-amazon-canopy-2)"/>
+      <polygon points="115,130 180,0 245,75" fill="var(--bio-amazon-canopy-1)"/>
+      <polygon points="520,0 720,0 720,120 605,145" fill="var(--bio-amazon-canopy-2)"/>
+      <polygon points="520,0 605,145 480,68" fill="var(--bio-amazon-canopy-1)"/>
+      <!-- Hanging Lianas -->
+      <polygon points="92,92 100,92 94,195" fill="var(--bio-amazon-vine)"/>
+      <polygon points="622,125 630,125 620,218" fill="var(--bio-amazon-vine)"/>
+      <polygon points="60,295 110,210 155,295" fill="var(--bio-amazon-canopy-2)"/>
+      <polygon points="565,295 620,198 675,295" fill="var(--bio-amazon-canopy-2)"/>
+    `;
+  }
+  /* Antarctica */
+  return `
+    <polygon points="0,0 720,0 720,220 0,220" fill="var(--bio-ice-sky-1)"/>
+    <polygon points="0,110 720,90 720,245 0,245" fill="var(--bio-ice-sky-2)"/>
+    <!-- Jagged Faceted Icebergs -->
+    <polygon points="25,245 125,85 205,245" fill="var(--bio-ice-berg-1)"/>
+    <polygon points="125,85 205,245 140,245" fill="var(--bio-ice-berg-2)"/>
+    <polygon points="155,245 235,130 305,245" fill="var(--bio-ice-berg-2)"/>
+    <polygon points="235,130 305,245 245,245" fill="var(--bio-ice-berg-3)"/>
+    <polygon points="440,245 555,75 660,245" fill="var(--bio-ice-berg-1)"/>
+    <polygon points="555,75 660,245 570,245" fill="var(--bio-ice-berg-2)"/>
+    <polygon points="600,245 675,140 735,245" fill="var(--bio-ice-berg-3)"/>
+    <!-- Polar Water & Ice Floes -->
+    <polygon points="0,240 720,240 720,380 0,380" fill="var(--bio-ice-water-1)"/>
+    <polygon points="0,275 340,260 720,285 720,380 0,380" fill="var(--bio-ice-water-2)"/>
+    <polygon points="90,305 265,282 470,286 625,310 545,355 160,355" fill="var(--bio-ice-snow-1)"/>
+    <polygon points="160,355 545,355 625,310 590,375 135,375" fill="var(--bio-ice-snow-2)"/>
+  `;
+}
+
+/* Low-Poly Animal Mesh Generator (240x200 coordinate space, 4 colors max, 0 black strokes) */
+function getAnimalMeshSvg(animalId, isSilhouette) {
+  const c = (idx, palPrefix) => isSilhouette
+    ? [`var(--silhouette-1)`, `var(--silhouette-2)`, `var(--silhouette-3)`, `var(--silhouette-2)`][idx - 1]
+    : `var(--${palPrefix}-${idx})`;
+  const eye = isSilhouette ? `var(--silhouette-3)` : `var(--eye-dark)`;
+  const shadow = isSilhouette ? `` : `<polygon points="62,162 120,152 178,162 120,172" fill="var(--shadow-ground)"/>`;
+
+  switch (animalId) {
+    case `fox`: {
+      const c1 = c(1, `pal-fox`), c2 = c(2, `pal-fox`), c3 = c(3, `pal-fox`), c4 = c(4, `pal-fox`);
+      return `${shadow}<g class="animal-rig">
+        <!-- Fluffy Tail -->
+        <polygon points="150,126 196,92 204,118" fill="${c1}"/>
+        <polygon points="150,126 204,118 176,144" fill="${c3}"/>
+        <polygon points="196,92 218,86 204,118" fill="${c4}"/>
+        <!-- Body -->
+        <polygon points="84,115 144,104 156,144 92,146" fill="${c1}"/>
+        <polygon points="84,115 144,104 114,126" fill="${c2}"/>
+        <polygon points="92,146 114,126 156,144" fill="${c3}"/>
+        <!-- Chest & Legs -->
+        <polygon points="78,118 106,124 94,148" fill="${c4}"/>
+        <polygon points="92,146 104,146 98,162 88,162" fill="${c3}"/>
+        <polygon points="138,144 150,144 146,162 134,162" fill="${c3}"/>
+        <!-- Head & Ears -->
+        <polygon points="72,72 86,50 96,76" fill="${c3}"/>
+        <polygon points="98,74 114,48 122,78" fill="${c1}"/>
+        <polygon points="66,94 94,70 118,86 96,114" fill="${c1}"/>
+        <polygon points="66,94 94,70 90,94" fill="${c2}"/>
+        <polygon points="48,104 66,94 96,114 70,114" fill="${c4}"/>
+        <polygon points="48,104 56,100 54,108" fill="${eye}"/>
+        <polygon points="78,86 84,84 82,90" fill="${eye}"/>
+      </g>`;
+    }
+    case `deer`: {
+      const c1 = c(1, `pal-deer`), c2 = c(2, `pal-deer`), c3 = c(3, `pal-deer`), c4 = c(4, `pal-deer`);
+      return `${shadow}<g class="animal-rig">
+        <!-- Legs -->
+        <polygon points="92,130 100,130 96,164 88,164" fill="${c3}"/>
+        <polygon points="144,130 152,130 148,164 140,164" fill="${c3}"/>
+        <!-- Body -->
+        <polygon points="86,106 156,102 162,134 90,134" fill="${c1}"/>
+        <polygon points="86,106 156,102 122,120" fill="${c2}"/>
+        <polygon points="116,112 124,108 122,116" fill="${c4}"/>
+        <polygon points="134,116 142,112 140,120" fill="${c4}"/>
+        <!-- Neck & Head -->
+        <polygon points="78,76 98,78 106,116 84,114" fill="${c1}"/>
+        <polygon points="78,76 92,102 84,114" fill="${c4}"/>
+        <!-- Antlers -->
+        <polygon points="86,58 76,34 82,34 90,56" fill="${c3}"/>
+        <polygon points="96,56 108,32 114,34 100,58" fill="${c3}"/>
+        <!-- Ears & Face -->
+        <polygon points="94,64 114,52 106,72" fill="${c2}"/>
+        <polygon points="60,72 86,58 102,74 72,84" fill="${c1}"/>
+        <polygon points="60,72 86,58 80,72" fill="${c2}"/>
+        <polygon points="56,74 62,72 60,78" fill="${eye}"/>
+        <polygon points="78,66 83,65 81,70" fill="${eye}"/>
+      </g>`;
+    }
+    case `squirrel`: {
+      const c1 = c(1, `pal-squirrel`), c2 = c(2, `pal-squirrel`), c3 = c(3, `pal-squirrel`), c4 = c(4, `pal-squirrel`);
+      return `${shadow}<g class="animal-rig">
+        <!-- Big Bushy Tail -->
+        <polygon points="128,144 166,120 176,74 142,60 128,95" fill="${c1}"/>
+        <polygon points="142,60 176,74 156,106" fill="${c2}"/>
+        <polygon points="128,144 166,120 138,116" fill="${c3}"/>
+        <!-- Body -->
+        <polygon points="90,104 128,98 136,148 92,148" fill="${c1}"/>
+        <polygon points="86,112 104,112 102,148 88,144" fill="${c4}"/>
+        <polygon points="94,148 114,148 108,162 92,162" fill="${c3}"/>
+        <!-- Head & Ears -->
+        <polygon points="96,74 106,54 114,76" fill="${c3}"/>
+        <polygon points="74,88 96,72 118,86 104,108 78,104" fill="${c1}"/>
+        <polygon points="74,88 96,72 96,92" fill="${c2}"/>
+        <polygon points="74,94 86,94 84,104" fill="${c4}"/>
+        <polygon points="88,83 94,81 92,87" fill="${eye}"/>
+      </g>`;
+    }
+    case `owl`: {
+      const c1 = c(1, `pal-owl`), c2 = c(2, `pal-owl`), c3 = c(3, `pal-owl`), c4 = c(4, `pal-owl`);
+      return `${shadow}<g class="animal-rig">
+        <!-- Wings & Body -->
+        <polygon points="88,82 152,82 164,140 120,158 76,140" fill="${c1}"/>
+        <polygon points="88,82 120,82 102,146 76,140" fill="${c3}"/>
+        <polygon points="152,82 120,82 138,146 164,140" fill="${c3}"/>
+        <polygon points="102,96 138,96 120,150" fill="${c2}"/>
+        <!-- Ear Tufts -->
+        <polygon points="86,74 78,48 102,68" fill="${c3}"/>
+        <polygon points="154,74 162,48 138,68" fill="${c3}"/>
+        <!-- Facial Disc -->
+        <polygon points="90,68 120,62 150,68 144,94 120,100 96,94" fill="${c2}"/>
+        <polygon points="98,74 114,74 106,88" fill="${c4}"/>
+        <polygon points="126,74 142,74 134,88" fill="${c4}"/>
+        <polygon points="103,78 109,78 106,84" fill="${eye}"/>
+        <polygon points="131,78 137,78 134,84" fill="${eye}"/>
+        <polygon points="116,84 124,84 120,96" fill="${c4}"/>
+        <!-- Claws -->
+        <polygon points="104,154 114,154 108,164" fill="${c4}"/>
+        <polygon points="126,154 136,154 132,164" fill="${c4}"/>
+      </g>`;
+    }
+    case `turtle`: {
+      const c1 = c(1, `pal-turtle`), c2 = c(2, `pal-turtle`), c3 = c(3, `pal-turtle`), c4 = c(4, `pal-turtle`);
+      return `${shadow}<g class="animal-rig">
+        <!-- Flippers -->
+        <polygon points="74,120 52,144 82,140" fill="${c4}"/>
+        <polygon points="146,124 176,144 162,118" fill="${c4}"/>
+        <!-- Faceted Shell -->
+        <polygon points="72,116 96,76 144,76 168,116" fill="${c1}"/>
+        <polygon points="96,76 144,76 120,98" fill="${c2}"/>
+        <polygon points="72,116 96,76 102,114" fill="${c2}"/>
+        <polygon points="144,76 168,116 138,114" fill="${c3}"/>
+        <polygon points="72,116 168,116 154,128 84,128" fill="${c4}"/>
+        <!-- Head -->
+        <polygon points="48,96 74,88 78,112 52,112" fill="${c2}"/>
+        <polygon points="52,112 78,112 72,118" fill="${c3}"/>
+        <polygon points="58,96 64,95 62,101" fill="${eye}"/>
+      </g>`;
+    }
+    case `jellyfish`: {
+      const c1 = c(1, `pal-jelly`), c2 = c(2, `pal-jelly`), c3 = c(3, `pal-jelly`), c4 = c(4, `pal-jelly`);
+      return `${shadow}<g class="animal-rig">
+        <!-- Tentacles -->
+        <polygon points="92,108 100,108 88,162" fill="${c3}"/>
+        <polygon points="114,110 124,110 118,168" fill="${c4}"/>
+        <polygon points="136,108 144,108 152,162" fill="${c3}"/>
+        <!-- Translucent Bell -->
+        <polygon points="74,108 92,64 120,54 148,64 166,108" fill="${c1}"/>
+        <polygon points="92,64 120,54 120,92 84,98" fill="${c2}"/>
+        <polygon points="120,54 148,64 156,98 120,92" fill="${c1}"/>
+        <polygon points="104,76 120,68 136,76 120,92" fill="${c4}"/>
+        <polygon points="74,108 120,100 166,108 146,114 94,114" fill="${c3}"/>
+      </g>`;
+    }
+    case `clownfish`: {
+      const c1 = c(1, `pal-clown`), c2 = c(2, `pal-clown`), c3 = c(3, `pal-clown`), c4 = c(4, `pal-clown`);
+      return `${shadow}<g class="animal-rig">
+        <!-- Tail & Fins -->
+        <polygon points="154,108 186,84 186,132" fill="${c3}"/>
+        <polygon points="110,82 128,66 138,88" fill="${c2}"/>
+        <polygon points="104,132 122,148 132,132" fill="${c3}"/>
+        <!-- Body -->
+        <polygon points="62,108 92,82 156,96 156,120 92,134" fill="${c1}"/>
+        <polygon points="62,108 92,82 104,108" fill="${c2}"/>
+        <!-- White Stripes -->
+        <polygon points="90,83 102,84 102,132 90,133" fill="${c4}"/>
+        <polygon points="126,90 136,92 136,124 126,126" fill="${c4}"/>
+        <polygon points="74,100 80,99 78,105" fill="${eye}"/>
+      </g>`;
+    }
+    case `dolphin`: {
+      const c1 = c(1, `pal-dolphin`), c2 = c(2, `pal-dolphin`), c3 = c(3, `pal-dolphin`), c4 = c(4, `pal-dolphin`);
+      return `${shadow}<g class="animal-rig">
+        <!-- Dorsal Fin & Fluke -->
+        <polygon points="116,86 138,54 142,88" fill="${c3}"/>
+        <polygon points="172,116 202,94 190,118 202,140" fill="${c3}"/>
+        <!-- Streamlined Body -->
+        <polygon points="52,114 78,94 126,82 174,112 130,134 78,128" fill="${c1}"/>
+        <polygon points="78,94 126,82 118,108" fill="${c2}"/>
+        <polygon points="78,128 130,134 118,112" fill="${c4}"/>
+        <!-- Rostrum & Flipper -->
+        <polygon points="40,116 58,108 62,120" fill="${c2}"/>
+        <polygon points="98,120 116,146 124,122" fill="${c3}"/>
+        <polygon points="68,105 74,104 72,109" fill="${eye}"/>
+      </g>`;
+    }
+    case `cheetah`: {
+      const c1 = c(1, `pal-cheetah`), c2 = c(2, `pal-cheetah`), c3 = c(3, `pal-cheetah`), c4 = c(4, `pal-cheetah`);
+      return `${shadow}<g class="animal-rig">
+        <polygon points="154,114 196,122 192,130 150,122" fill="${c3}"/>
+        <polygon points="88,132 96,132 92,162 84,162" fill="${c3}"/>
+        <polygon points="146,130 154,130 150,162 142,162" fill="${c3}"/>
+        <polygon points="82,106 156,102 162,132 88,134" fill="${c1}"/>
+        <polygon points="82,106 156,102 120,118" fill="${c2}"/>
+        <polygon points="112,112 118,110 116,116" fill="${c4}"/>
+        <polygon points="132,114 138,112 136,118" fill="${c4}"/>
+        <!-- Head -->
+        <polygon points="76,78 96,76 102,114 82,112" fill="${c1}"/>
+        <polygon points="82,66 90,54 96,68" fill="${c3}"/>
+        <polygon points="60,84 84,66 98,82 72,96" fill="${c2}"/>
+        <polygon points="74,80 78,88 72,92" fill="${c4}"/>
+        <polygon points="72,76 77,75 75,80" fill="${eye}"/>
+      </g>`;
+    }
+    case `zebra`: {
+      const c1 = c(1, `pal-zebra`), c2 = c(2, `pal-zebra`), c3 = c(3, `pal-zebra`), c4 = c(4, `pal-zebra`);
+      return `${shadow}<g class="animal-rig">
+        <polygon points="90,132 98,132 94,162 86,162" fill="${c3}"/>
+        <polygon points="144,132 152,132 148,162 140,162" fill="${c3}"/>
+        <polygon points="86,104 156,102 160,134 88,134" fill="${c1}"/>
+        <polygon points="86,104 156,102 120,118" fill="${c2}"/>
+        <!-- Stripes -->
+        <polygon points="104,104 110,104 104,134 98,134" fill="${c4}"/>
+        <polygon points="122,103 128,103 122,134 116,134" fill="${c4}"/>
+        <polygon points="140,102 146,102 140,134 134,134" fill="${c4}"/>
+        <!-- Neck, Mane & Head -->
+        <polygon points="76,72 98,74 106,112 84,110" fill="${c1}"/>
+        <polygon points="94,64 102,64 106,104 98,104" fill="${c4}"/>
+        <polygon points="54,82 82,62 96,78 66,94" fill="${c2}"/>
+        <polygon points="54,82 64,76 62,88" fill="${c4}"/>
+        <polygon points="74,70 79,69 77,74" fill="${eye}"/>
+      </g>`;
+    }
+    case `meerkat`: {
+      const c1 = c(1, `pal-meerkat`), c2 = c(2, `pal-meerkat`), c3 = c(3, `pal-meerkat`), c4 = c(4, `pal-meerkat`);
+      return `${shadow}<g class="animal-rig">
+        <!-- Upright Tripod Tail -->
+        <polygon points="128,144 154,158 148,162 124,152" fill="${c3}"/>
+        <!-- Upright Torso -->
+        <polygon points="104,88 130,88 136,154 100,154" fill="${c1}"/>
+        <polygon points="104,96 122,96 118,150 104,150" fill="${c2}"/>
+        <polygon points="102,154 114,154 110,164 98,164" fill="${c3}"/>
+        <polygon points="122,154 134,154 130,164 118,164" fill="${c3}"/>
+        <!-- Head -->
+        <polygon points="98,64 118,54 136,66 130,88 102,88" fill="${c2}"/>
+        <polygon points="102,70 114,68 112,78 104,78" fill="${c4}"/>
+        <polygon points="122,70 132,68 130,78 122,78" fill="${c4}"/>
+        <polygon points="106,71 111,71 108,76" fill="${eye}"/>
+        <polygon points="124,71 129,71 126,76" fill="${eye}"/>
+        <polygon points="114,80 120,80 117,85" fill="${c4}"/>
+      </g>`;
+    }
+    case `giraffe`: {
+      const c1 = c(1, `pal-giraffe`), c2 = c(2, `pal-giraffe`), c3 = c(3, `pal-giraffe`), c4 = c(4, `pal-giraffe`);
+      return `${shadow}<g class="animal-rig">
+        <polygon points="94,130 102,130 98,166 90,166" fill="${c3}"/>
+        <polygon points="140,130 148,130 144,166 136,166" fill="${c3}"/>
+        <polygon points="92,102 152,104 154,134 94,134" fill="${c1}"/>
+        <polygon points="110,110 122,108 118,122" fill="${c3}"/>
+        <polygon points="132,112 144,110 140,124" fill="${c3}"/>
+        <!-- Long Neck -->
+        <polygon points="84,48 98,48 110,112 90,110" fill="${c2}"/>
+        <polygon points="90,68 98,66 96,76" fill="${c3}"/>
+        <polygon points="94,88 102,86 100,96" fill="${c3}"/>
+        <polygon points="96,48 102,48 112,102 106,102" fill="${c4}"/>
+        <!-- Ossicones & Head -->
+        <polygon points="84,44 82,30 88,30 88,44" fill="${c4}"/>
+        <polygon points="92,44 92,30 98,30 96,44" fill="${c4}"/>
+        <polygon points="66,52 92,42 100,56 72,62" fill="${c1}"/>
+        <polygon points="80,48 85,47 83,52" fill="${eye}"/>
+      </g>`;
+    }
+    case `sloth`: {
+      const c1 = c(1, `pal-sloth`), c2 = c(2, `pal-sloth`), c3 = c(3, `pal-sloth`), c4 = c(4, `pal-sloth`);
+      return `${shadow}<g class="animal-rig">
+        <!-- Branch -->
+        <polygon points="48,74 192,66 192,76 48,84" fill="${c3}"/>
+        <!-- Hanging Arms & Legs -->
+        <polygon points="86,76 98,74 106,112 92,112" fill="${c3}"/>
+        <polygon points="138,72 150,70 148,110 134,110" fill="${c3}"/>
+        <!-- Round Hanging Body with Moss -->
+        <polygon points="86,104 152,102 156,138 120,148 84,136" fill="${c1}"/>
+        <polygon points="104,116 138,116 122,146" fill="${c4}"/>
+        <!-- Sleepy Face -->
+        <polygon points="74,90 100,82 112,106 86,116" fill="${c2}"/>
+        <polygon points="82,96 90,94 88,104" fill="${c3}"/>
+        <polygon points="96,94 104,92 102,102" fill="${c3}"/>
+        <polygon points="84,99 88,99 86,101" fill="${eye}"/>
+        <polygon points="98,97 102,97 100,99" fill="${eye}"/>
+      </g>`;
+    }
+    case `capybara`: {
+      const c1 = c(1, `pal-capy`), c2 = c(2, `pal-capy`), c3 = c(3, `pal-capy`), c4 = c(4, `pal-capy`);
+      return `${shadow}<g class="animal-rig">
+        <polygon points="88,136 100,136 96,160 84,160" fill="${c3}"/>
+        <polygon points="146,136 158,136 154,160 142,160" fill="${c3}"/>
+        <polygon points="80,104 156,98 168,138 82,142" fill="${c1}"/>
+        <polygon points="80,104 156,98 118,122" fill="${c2}"/>
+        <!-- Blocky Chill Head -->
+        <polygon points="84,74 96,64 98,78" fill="${c4}"/>
+        <polygon points="52,82 88,72 98,106 58,110" fill="${c2}"/>
+        <polygon points="52,82 62,82 60,96 54,96" fill="${c4}"/>
+        <polygon points="72,82 79,80 76,85" fill="${eye}"/>
+      </g>`;
+    }
+    case `toucan`: {
+      const c1 = c(1, `pal-toucan`), c2 = c(2, `pal-toucan`), c3 = c(3, `pal-toucan`), c4 = c(4, `pal-toucan`);
+      return `${shadow}<g class="animal-rig">
+        <!-- Tail & Body -->
+        <polygon points="132,124 166,146 150,158 122,138" fill="${c1}"/>
+        <polygon points="94,86 132,84 140,134 98,136" fill="${c1}"/>
+        <polygon points="94,86 116,84 112,118 96,114" fill="${c4}"/>
+        <polygon points="104,136 122,136 114,158" fill="${c3}"/>
+        <!-- Giant Faceted Beak -->
+        <polygon points="50,92 98,74 100,98 54,100" fill="${c3}"/>
+        <polygon points="50,92 98,74 84,92" fill="${c4}"/>
+        <polygon points="84,78 96,78 92,86" fill="${c2}"/>
+        <polygon points="88,80 93,80 91,84" fill="${eye}"/>
+      </g>`;
+    }
+    case `jaguar`: {
+      const c1 = c(1, `pal-jaguar`), c2 = c(2, `pal-jaguar`), c3 = c(3, `pal-jaguar`), c4 = c(4, `pal-jaguar`);
+      return `${shadow}<g class="animal-rig">
+        <polygon points="156,118 194,132 186,142 150,128" fill="${c3}"/>
+        <polygon points="86,132 98,132 94,162 82,162" fill="${c3}"/>
+        <polygon points="146,132 158,132 154,162 142,162" fill="${c3}"/>
+        <polygon points="82,102 158,100 164,136 86,136" fill="${c1}"/>
+        <polygon points="82,102 158,100 118,120" fill="${c2}"/>
+        <polygon points="108,110 118,108 114,118" fill="${c4}"/>
+        <polygon points="130,112 140,110 136,120" fill="${c4}"/>
+        <polygon points="74,76 98,74 104,114 80,112" fill="${c1}"/>
+        <polygon points="56,88 86,70 98,86 72,102" fill="${c2}"/>
+        <polygon points="72,80 78,79 76,84" fill="${eye}"/>
+      </g>`;
+    }
+    case `penguin`: {
+      const c1 = c(1, `pal-penguin`), c2 = c(2, `pal-penguin`), c3 = c(3, `pal-penguin`), c4 = c(4, `pal-penguin`);
+      return `${shadow}<g class="animal-rig">
+        <!-- Feet -->
+        <polygon points="94,156 114,156 102,164 88,162" fill="${c4}"/>
+        <polygon points="126,156 146,156 148,162 132,164" fill="${c4}"/>
+        <!-- Chubby Faceted Body -->
+        <polygon points="94,76 146,76 156,136 120,158 84,136" fill="${c1}"/>
+        <polygon points="94,76 120,76 106,144 84,136" fill="${c2}"/>
+        <polygon points="100,92 140,92 142,142 120,154 98,142" fill="${c3}"/>
+        <!-- Flippers -->
+        <polygon points="86,98 72,132 90,126" fill="${c1}"/>
+        <polygon points="154,98 168,132 150,126" fill="${c1}"/>
+        <!-- Head & Beak -->
+        <polygon points="98,64 120,54 142,64 140,90 100,90" fill="${c1}"/>
+        <polygon points="104,70 112,68 110,76" fill="${c3}"/>
+        <polygon points="128,70 136,68 130,76" fill="${c3}"/>
+        <polygon points="106,71 111,71 108,75" fill="${eye}"/>
+        <polygon points="129,71 134,71 131,75" fill="${eye}"/>
+        <polygon points="112,78 128,78 120,90" fill="${c4}"/>
+      </g>`;
+    }
+    case `seal`: {
+      const c1 = c(1, `pal-seal`), c2 = c(2, `pal-seal`), c3 = c(3, `pal-seal`), c4 = c(4, `pal-seal`);
+      return `${shadow}<g class="animal-rig">
+        <!-- Tail Flippers & Side Flipper -->
+        <polygon points="164,132 194,118 188,144" fill="${c3}"/>
+        <polygon points="62,134 94,102 154,114 168,144 88,150" fill="${c1}"/>
+        <polygon points="94,102 154,114 122,126" fill="${c2}"/>
+        <polygon points="88,150 156,146 130,130" fill="${c4}"/>
+        <polygon points="94,136 116,156 122,134" fill="${c3}"/>
+        <!-- Round Head -->
+        <polygon points="56,98 84,82 104,106 86,126 60,118" fill="${c2}"/>
+        <polygon points="72,96 78,95 76,101" fill="${eye}"/>
+        <polygon points="58,104 64,102 62,108" fill="${eye}"/>
+      </g>`;
+    }
+    case `orca`: {
+      const c1 = c(1, `pal-orca`), c2 = c(2, `pal-orca`), c3 = c(3, `pal-orca`), c4 = c(4, `pal-orca`);
+      return `${shadow}<g class="animal-rig">
+        <!-- Tall Dorsal Fin & Fluke -->
+        <polygon points="116,84 134,36 144,86" fill="${c1}"/>
+        <polygon points="174,116 206,94 192,118 206,142" fill="${c1}"/>
+        <polygon points="48,118 82,88 136,80 178,114 132,140 72,136" fill="${c1}"/>
+        <polygon points="82,88 136,80 124,106" fill="${c2}"/>
+        <polygon points="132,90 154,96 140,108" fill="${c4}"/>
+        <polygon points="68,124 136,138 118,118" fill="${c3}"/>
+        <!-- Signature White Eye Patch -->
+        <polygon points="74,98 92,94 88,104" fill="${c3}"/>
+        <polygon points="66,105 72,104 70,109" fill="${eye}"/>
+      </g>`;
+    }
+    case `arctic_fox`:
+    default: {
+      const c1 = c(1, `pal-afox`), c2 = c(2, `pal-afox`), c3 = c(3, `pal-afox`), c4 = c(4, `pal-afox`);
+      return `${shadow}<g class="animal-rig">
+        <polygon points="148,126 196,94 206,122 174,144" fill="${c1}"/>
+        <polygon points="148,126 206,122 174,144" fill="${c3}"/>
+        <polygon points="84,114 146,104 156,144 92,146" fill="${c1}"/>
+        <polygon points="84,114 146,104 114,126" fill="${c2}"/>
+        <polygon points="92,146 114,126 156,144" fill="${c3}"/>
+        <polygon points="90,146 102,146 96,162 86,162" fill="${c3}"/>
+        <polygon points="138,144 150,144 146,162 134,162" fill="${c3}"/>
+        <polygon points="74,76 86,58 96,78" fill="${c3}"/>
+        <polygon points="98,76 112,56 120,80" fill="${c1}"/>
+        <polygon points="56,100 92,72 116,88 94,114 68,112" fill="${c2}"/>
+        <polygon points="52,102 60,98 58,106" fill="${c4}"/>
+        <polygon points="78,86 84,84 82,90" fill="${eye}"/>
+      </g>`;
+    }
+  }
+}
+
+/* Application State */
+let appState = {
+  selectedBiome: `forest`,
+  animalId: `fox`,
+  day: 1,
+  stepPhase: 0, /* 0: morning, 1: sunset, 2: night */
+  satiety: 76,
+  energy: 82,
+  safety: 86,
+  karma: 0,
+  reincarnations: 1,
+  bredInCurrentLife: false,
+  isDead: false,
+  codexFilter: `all`,
+  soundEnabled: true,
+  discovered: {
+    fox: { count: 1, bred: 0, maxDay: 1 }
+  },
+  logs: [
+    { day: 1, text: `깊은 숲의 부드러운 풀냄새와 함께 아기 여우로 첫 생명을 시작했습니다.`, tone: `normal` }
+  ]
+};
+
+let audioCtx = null;
+let toastTimer = null;
+
+function playGentleTone(freq, duration) {
+  if (!appState.soundEnabled) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === `suspended`) audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = `triangle`;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration + 0.02);
+  } catch (e) {
+    /* Audio optional */
+  }
+}
+
+function playPentatonicChord() {
+  const notes = [523.25, 659.25, 783.99, 1046.5];
+  notes.forEach(function (n, idx) {
+    setTimeout(function () { playGentleTone(n, 0.36); }, idx * 90);
+  });
+}
+
+function getAnimal(id) {
+  return ANIMALS.find(function (a) { return a.id === id; }) || ANIMALS[0];
+}
+
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v));
+}
+
+async function saveState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (e) {
+    /* Persist safely */
+  }
+}
+
+function showStageToast(msg) {
+  const el = document.getElementById(`stage-toast`);
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add(`is-visible`);
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () {
+    const t = document.getElementById(`stage-toast`);
+    if (t) t.classList.remove(`is-visible`);
+  }, 2600);
+}
+
+function spawnParticles(colorList, count) {
+  const layer = document.getElementById(`particle-layer`);
+  if (!layer) return;
+  layer.innerHTML = ``;
+  for (let i = 0; i < count; i++) {
+    const svg = document.createElementNS(`http://www.w3.org/2000/svg`, `svg`);
+    svg.setAttribute(`viewBox`, `0 0 16 16`);
+    svg.setAttribute(`class`, `poly-particle`);
+    const leftPct = 36 + Math.random() * 28;
+    const topPct = 42 + Math.random() * 22;
+    const dx = (Math.random() - 0.5) * 120;
+    const dy = -40 - Math.random() * 65;
+    const rot = (Math.random() - 0.5) * 260;
+    svg.style.left = `${leftPct}%`;
+    svg.style.top = `${topPct}%`;
+    svg.style.setProperty(`--dx`, `${dx}px`);
+    svg.style.setProperty(`--dy`, `${dy}px`);
+    svg.style.setProperty(`--rot`, `${rot}deg`);
+    const poly = document.createElementNS(`http://www.w3.org/2000/svg`, `polygon`);
+    poly.setAttribute(`points`, `8,1 15,14 1,14`);
+    poly.setAttribute(`fill`, colorList[i % colorList.length]);
+    svg.appendChild(poly);
+    layer.appendChild(svg);
+  }
+}
+
+function pushLog(text, tone) {
+  appState.logs.unshift({
+    day: appState.day,
+    text: text,
+    tone: tone || `normal`
+  });
+  if (appState.logs.length > 18) {
+    appState.logs = appState.logs.slice(0, 18);
+  }
+}
+
+function renderAll() {
+  const animal = getAnimal(appState.animalId);
+  const biome = BIOMES[animal.biome];
+  const selectedBiome = BIOMES[appState.selectedBiome];
+
+  /* HUD Metrics */
+  const hudKarma = document.getElementById(`hud-karma`);
+  const hudReinc = document.getElementById(`hud-reincarnations`);
+  const hudCodex = document.getElementById(`hud-codex`);
+  if (hudKarma) hudKarma.textContent = String(appState.karma);
+  if (hudReinc) hudReinc.textContent = `${appState.reincarnations}회`;
+  if (hudCodex) hudCodex.textContent = `${Object.keys(appState.discovered).length} / 20`;
+
+  /* Sound Button */
+  const btnSound = document.getElementById(`btn-sound`);
+  if (btnSound) {
+    btnSound.setAttribute(`aria-pressed`, appState.soundEnabled ? `true` : `false`);
+    const iconName = appState.soundEnabled ? `volume-2` : `volume-x`;
+    const labelText = appState.soundEnabled ? `소리 켜짐` : `소리 꺼짐`;
+    btnSound.innerHTML = `<i data-lucide="${iconName}" aria-hidden="true"></i><span id="label-sound">${labelText}</span>`;
+  }
+
+  /* Biome Tabs */
+  const biomeBtns = document.querySelectorAll(`.biome-btn`);
+  biomeBtns.forEach(function (btn) {
+    const active = btn.getAttribute(`data-biome`) === appState.selectedBiome;
+    btn.classList.toggle(`is-active`, active);
+  });
+
+  /* Biome Notice if browsing another biome */
+  const noticeEl = document.getElementById(`biome-notice`);
+  const noticeText = document.getElementById(`biome-notice-text`);
+  const noticeCta = document.getElementById(`biome-notice-cta`);
+  if (noticeEl && noticeText && noticeCta) {
+    if (appState.selectedBiome !== animal.biome) {
+      noticeEl.hidden = false;
+      noticeText.textContent = `지금은 [${biome.name}]의 ${animal.name}로 살아가고 있어요. [${selectedBiome.name}]의 새 생명으로 환생할까요?`;
+      noticeCta.textContent = `${selectedBiome.name}에서 태어나기`;
+    } else {
+      noticeEl.hidden = true;
+    }
+  }
+
+  /* Stage Header & Time */
+  const stageName = document.getElementById(`stage-animal-name`);
+  const stageBiomeTag = document.getElementById(`stage-biome-tag`);
+  const stageTimeLabel = document.getElementById(`stage-time-label`);
+  const stageDayCounter = document.getElementById(`stage-day-counter`);
+  const timeTint = document.getElementById(`time-tint-layer`);
+  if (stageName) stageName.textContent = animal.name;
+  if (stageBiomeTag) stageBiomeTag.textContent = biome.name;
+  const phaseNames = [`맑은 아침`, `따뜻한 노을`, `고요한 밤`];
+  const phaseClasses = [`is-day`, `is-sunset`, `is-night`];
+  if (stageTimeLabel) stageTimeLabel.textContent = phaseNames[appState.stepPhase % 3];
+  if (stageDayCounter) stageDayCounter.textContent = `생존 ${appState.day}일 차`;
+  if (timeTint) {
+    timeTint.className = `time-tint-layer ${phaseClasses[appState.stepPhase % 3]}`;
+  }
+
+  /* Life-cycle Almanac Strip (7 stages) */
+  const cellsWrap = document.getElementById(`lifecycle-cells`);
+  if (cellsWrap) {
+    const stageLabels = [`1 탄생`, `2 탐색`, `3 성장`, `4 성숙`, `5 교감`, `6 번식`, `7 환생`];
+    const currentIdx = Math.min(6, appState.day - 1);
+    cellsWrap.innerHTML = stageLabels.map(function (lbl, idx) {
+      let cls = `season-cell`;
+      if (idx < currentIdx) cls += ` is-prep`;
+      else if (idx === currentIdx) cls += ` is-peak`;
+      return `<span class="${cls}">${lbl}</span>`;
+    }).join(``);
+  }
+
+  /* Low-Poly Stage SVG */
+  const bgLayer = document.getElementById(`biome-backdrop-layer`);
+  const animalLayer = document.getElementById(`animal-stage-layer`);
+  if (bgLayer) bgLayer.innerHTML = getBiomeBackdropSvg(animal.biome);
+  if (animalLayer) animalLayer.innerHTML = getAnimalMeshSvg(animal.id, false);
+
+  /* Gauges */
+  const energyLabel = document.getElementById(`label-energy`);
+  if (energyLabel) energyLabel.textContent = biome.energyLabel;
+
+  updateGaugeDisplay(`satiety`, appState.satiety, `is-satiety`, [`허기짐`, `출출함`, `안정`, `든든함`]);
+  updateGaugeDisplay(`energy`, appState.energy, `is-energy`, [`지침`, `피곤함`, `충분`, `활력 넘침`]);
+  updateGaugeDisplay(`safety`, appState.safety, `is-safety`, [`위태로움`, `경계 필요`, `평온`, `매우 안전`]);
+
+  /* Action Buttons */
+  animal.actions.forEach(function (act, idx) {
+    const btn = document.getElementById(`act-btn-${idx}`);
+    const titleEl = document.getElementById(`act-title-${idx}`);
+    const hintEl = document.getElementById(`act-hint-${idx}`);
+    if (btn) btn.disabled = appState.isDead;
+    if (titleEl) titleEl.textContent = act.label;
+    if (hintEl) hintEl.textContent = act.hint;
+  });
+
+  /* Cycle Ended & Breed Button */
+  const endedBox = document.getElementById(`cycle-ended-box`);
+  if (endedBox) endedBox.hidden = !appState.isDead;
+
+  const breedBtn = document.getElementById(`btn-breed`);
+  if (breedBtn) {
+    const canBreed = !appState.isDead && !appState.bredInCurrentLife && appState.day >= 4 && appState.satiety >= 40 && appState.energy >= 40 && appState.safety >= 40;
+    breedBtn.hidden = !canBreed;
+  }
+
+  const reincLabel = document.getElementById(`reincarnate-btn-label`);
+  if (reincLabel) {
+    reincLabel.textContent = `${selectedBiome.name}에서 새 생명으로 환생하기`;
+  }
+
+  /* Nature Rule Highlight Card */
+  const ruleTitle = document.getElementById(`rule-animal-title`);
+  const ruleBadge = document.getElementById(`rule-role-badge`);
+  const ruleText = document.getElementById(`rule-text`);
+  const ruleDiet = document.getElementById(`rule-diet`);
+  const rulePred = document.getElementById(`rule-predator`);
+  const ruleTip = document.getElementById(`rule-tip`);
+  const ruleTrait = document.getElementById(`rule-trait`);
+  if (ruleTitle) ruleTitle.textContent = animal.name;
+  if (ruleBadge) ruleBadge.textContent = animal.role;
+  if (ruleText) ruleText.textContent = animal.rule;
+  if (ruleDiet) ruleDiet.textContent = animal.diet;
+  if (rulePred) rulePred.textContent = animal.predator;
+  if (ruleTip) ruleTip.textContent = animal.tip;
+  if (ruleTrait) ruleTrait.textContent = animal.trait;
+
+  /* Logs */
+  const logList = document.getElementById(`log-list`);
+  if (logList) {
+    logList.innerHTML = appState.logs.map(function (entry) {
+      const cls = entry.tone === `karma` ? `log-item is-karma` : (entry.tone === `alert` ? `log-item is-alert` : `log-item`);
+      return `<li class="${cls}"><span class="log-meta">${entry.day}일 차</span><span>${entry.text}</span></li>`;
+    }).join(``);
+  }
+
+  /* Codex Grid */
+  renderCodex();
+
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+}
+
+function updateGaugeDisplay(key, value, baseClass, stateLabels) {
+  const valEl = document.getElementById(`val-${key}`);
+  const barEl = document.getElementById(`bar-${key}`);
+  const stEl = document.getElementById(`state-${key}`);
+  if (valEl) valEl.textContent = `${value}%`;
+  if (barEl) {
+    barEl.style.width = `${value}%`;
+    barEl.className = `gauge-fill ${baseClass}`;
+    if (value <= 20) barEl.classList.add(`is-low`);
+    else if (value <= 42) barEl.classList.add(`is-warn`);
+  }
+  if (stEl) {
+    if (value <= 20) stEl.textContent = stateLabels[0];
+    else if (value <= 45) stEl.textContent = stateLabels[1];
+    else if (value <= 75) stEl.textContent = stateLabels[2];
+    else stEl.textContent = stateLabels[3];
+  }
+}
+
+function renderCodex() {
+  const grid = document.getElementById(`codex-grid`);
+  if (!grid) return;
+
+  const filterBtns = document.querySelectorAll(`.filter-chip`);
+  filterBtns.forEach(function (b) {
+    b.classList.toggle(`is-active`, b.getAttribute(`data-filter`) === appState.codexFilter);
+  });
+
+  const filtered = appState.codexFilter === `all`
+    ? ANIMALS
+    : ANIMALS.filter(function (a) { return a.biome === appState.codexFilter; });
+
+  grid.innerHTML = filtered.map(function (animal) {
+    const rec = appState.discovered[animal.id];
+    const isDiscovered = Boolean(rec);
+    const isCurrent = appState.animalId === animal.id && !appState.isDead;
+    const biomeName = BIOMES[animal.biome].name;
+    const cardClass = `codex-card${isDiscovered ? ` is-discovered` : ``}${isCurrent ? ` is-current` : ``}`;
+    const thumbSvg = `<svg viewBox="0 0 240 200" aria-hidden="true">${getAnimalMeshSvg(animal.id, !isDiscovered)}</svg>`;
+    const statsText = isDiscovered
+      ? `환생 ${rec.count}회 · 최장 ${rec.maxDay}일 · 번식 ${rec.bred}회`
+      : `아직 만나지 못한 생명`;
+    const btnDisabled = isCurrent || appState.karma < 30;
+    const btnText = isCurrent
+      ? `현재 살아가는 중`
+      : (appState.karma >= 30 ? `카르마 30으로 지정 환생` : `지정 환생 (카르마 30 필요)`);
+
+    return `
+      <article class="${cardClass}">
+        <div class="codex-thumb">${thumbSvg}</div>
+        <div class="codex-card-head">
+          <h3>${isDiscovered ? animal.name : `미지의 ${biomeName} 생명`}</h3>
+          <span class="codex-biome-tag">${biomeName}</span>
+        </div>
+        <span class="codex-stats">${statsText}</span>
+        <button type="button" class="codex-summon-btn" onclick="summonAnimal('${animal.id}')" ${btnDisabled ? `disabled` : ``}>
+          ${btnText}
+        </button>
+      </article>
+    `;
+  }).join(``);
+}
+
+/* Interactive Handlers (Hoisted function declarations) */
+function selectBiome(biomeId) {
+  if (!BIOMES[biomeId]) return;
+  appState.selectedBiome = biomeId;
+  playGentleTone(440, 0.14);
+  renderAll();
+  saveState();
+}
+
+function performAction(idx) {
+  if (appState.isDead) return;
+  const animal = getAnimal(appState.animalId);
+  const biome = BIOMES[animal.biome];
+  const act = animal.actions[idx];
+  if (!act) return;
+
+  /* Trigger hop animation */
+  const rig = document.querySelector(`#animal-stage-layer .animal-rig`);
+  if (rig) {
+    rig.classList.remove(`is-acting`);
+    void rig.offsetWidth;
+    rig.classList.add(`is-acting`);
+  }
+
+  /* Apply state changes */
+  appState.satiety = clamp(appState.satiety + act.ds, 0, 100);
+  appState.energy = clamp(appState.energy + act.de, 0, 100);
+  appState.safety = clamp(appState.safety + act.deSafe, 0, 100);
+
+  /* Advance time */
+  appState.stepPhase += 1;
+  let newDayReached = false;
+  if (appState.stepPhase % 2 === 0) {
+    appState.day += 1;
+    newDayReached = true;
+    appState.karma += 5;
+    if (appState.discovered[animal.id]) {
+      appState.discovered[animal.id].maxDay = Math.max(appState.discovered[animal.id].maxDay, appState.day);
+    }
+  }
+
+  pushLog(act.log, `normal`);
+
+  /* Occasional natural ecosystem event */
+  if (Math.random() < 0.35) {
+    const ev = biome.events[Math.floor(Math.random() * biome.events.length)];
+    if (ev.indexOf(`늑대`) >= 0 || ev.indexOf(`그림자`) >= 0 || ev.indexOf(`눈보라`) >= 0 || ev.indexOf(`경계`) >= 0) {
+      appState.safety = clamp(appState.safety - 10, 0, 100);
+      if (animal.biome === `antarctica`) appState.energy = clamp(appState.energy - 8, 0, 100);
+      pushLog(ev, `alert`);
+    } else {
+      appState.energy = clamp(appState.energy + 4, 0, 100);
+      pushLog(ev, `normal`);
+    }
+  }
+
+  if (newDayReached && appState.day === 4) {
+    pushLog(`${animal.name}가 성숙기에 접어들었습니다. 체력이 안정되면 짝을 만나 다음 세대를 이을 수 있습니다.`, `karma`);
+  }
+
+  if (newDayReached && appState.day === 7) {
+    appState.karma += 20;
+    pushLog(`7일간의 생애 주기를 온전히 완주하여 카르마 +20을 얻었습니다!`, `karma`);
+    playPentatonicChord();
+  } else {
+    const freqs = [523.25, 587.33, 659.25];
+    playGentleTone(freqs[idx % 3], 0.2);
+  }
+
+  /* Check gentle natural return if any vital hits 0 */
+  if (appState.satiety <= 0 || appState.energy <= 0 || appState.safety <= 0) {
+    appState.isDead = true;
+    appState.karma += 10;
+    pushLog(`${animal.name}가 자연의 품으로 고요히 돌아갔습니다. 남겨진 숨결이 카르마 +10이 되어 새 생명을 기다립니다.`, `karma`);
+    showStageToast(`이번 생의 여정을 마치고 자연으로 돌아갔습니다 (+10 카르마)`);
+  } else {
+    showStageToast(`${act.label} 완료`);
+  }
+
+  spawnParticles(biome.particleColors, 10);
+  renderAll();
+  saveState();
+}
+
+function performBreed() {
+  if (appState.isDead || appState.bredInCurrentLife) return;
+  const animal = getAnimal(appState.animalId);
+  const biome = BIOMES[animal.biome];
+  appState.bredInCurrentLife = true;
+  appState.karma += 50;
+  if (appState.discovered[animal.id]) {
+    appState.discovered[animal.id].bred += 1;
+  }
+  pushLog(`짝을 만나 작은 새 생명을 품에 안았습니다! 숲의 순환이 이어지며 카르마 +50을 얻었습니다.`, `karma`);
+  showStageToast(`번식 성공! 다음 세대가 이어졌습니다 (+50 카르마)`);
+  spawnParticles([`var(--tertiary)`, `var(--primary)`, ...biome.particleColors], 16);
+  playPentatonicChord();
+  renderAll();
+  saveState();
+}
+
+function reincarnateInSelectedBiome() {
+  const targetBiome = appState.selectedBiome;
+  const pool = ANIMALS.filter(function (a) { return a.biome === targetBiome; });
+  const filteredPool = pool.filter(function (a) { return a.id !== appState.animalId; });
+  const candidates = filteredPool.length > 0 ? filteredPool : pool;
+  const nextAnimal = candidates[Math.floor(Math.random() * candidates.length)];
+  startNewLife(nextAnimal, 0);
+}
+
+function summonAnimal(animalId) {
+  const feedback = document.getElementById(`codex-feedback`);
+  if (appState.karma < 30) {
+    if (feedback) feedback.textContent = `카르마가 부족합니다. 생존과 번식으로 카르마 30을 모아주세요.`;
+    return;
+  }
+  const target = getAnimal(animalId);
+  appState.selectedBiome = target.biome;
+  startNewLife(target, 30);
+  if (feedback) feedback.textContent = `카르마 30을 사용하여 ${target.name}로 지정 환생했습니다.`;
+}
+
+function startNewLife(animal, karmaCost) {
+  const isFirstDiscovery = !appState.discovered[animal.id];
+  appState.karma = Math.max(0, appState.karma - karmaCost);
+  if (isFirstDiscovery) {
+    appState.karma += 30;
+    appState.discovered[animal.id] = { count: 1, bred: 0, maxDay: 1 };
+  } else {
+    appState.discovered[animal.id].count += 1;
+  }
+
+  appState.animalId = animal.id;
+  appState.selectedBiome = animal.biome;
+  appState.day = 1;
+  appState.stepPhase = 0;
+  appState.satiety = 78;
+  appState.energy = 82;
+  appState.safety = 85;
+  appState.bredInCurrentLife = false;
+  appState.isDead = false;
+  appState.reincarnations += 1;
+
+  const biome = BIOMES[animal.biome];
+  pushLog(`${biome.name}의 바람 속에서 ${animal.name}로 새롭게 환생했습니다.`, `normal`);
+  if (isFirstDiscovery) {
+    pushLog(`도감 첫 발견 보너스로 카르마 +30을 받았습니다!`, `karma`);
+  }
+
+  showStageToast(`${animal.name}로 환생했습니다!`);
+  spawnParticles(biome.particleColors, 14);
+  playPentatonicChord();
+  renderAll();
+  saveState();
+}
+
+function setCodexFilter(filterId) {
+  appState.codexFilter = filterId;
+  playGentleTone(493.88, 0.12);
+  renderCodex();
+  saveState();
+}
+
+function toggleSound() {
+  appState.soundEnabled = !appState.soundEnabled;
+  if (appState.soundEnabled) playGentleTone(587.33, 0.16);
+  renderAll();
+  saveState();
+}
+
+function exportProgressCsv() {
+  const rows = [`동물ID,이름,서식지,환생횟수,번식성공,최장생존일`];
+  ANIMALS.forEach(function (a) {
+    const d = appState.discovered[a.id];
+    rows.push(`${a.id},${a.name},${BIOMES[a.biome].name},${d ? d.count : 0},${d ? d.bred : 0},${d ? d.maxDay : 0}`);
+  });
+  const csv = rows.join(`\n`);
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: csv,
+      contentType: `text/csv`,
+      encoding: `UTF-8`,
+      filename: `nature_rule_codex.csv`
+    });
+    showStageToast(`생태 도감 기록을 CSV로 저장했습니다`);
+  }
+}
+
+function handleResetClick(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.classList.add(`is-armed`);
+    const span = btn.querySelector(`span`);
+    if (span) span.textContent = `한번 더 눌러 초기화`;
+    setTimeout(function () {
+      if (btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.classList.remove(`is-armed`);
+        const s = btn.querySelector(`span`);
+        if (s) s.textContent = `초기화`;
+      }
+    }, 3200);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.classList.remove(`is-armed`);
+  const span = btn.querySelector(`span`);
+  if (span) span.textContent = `초기화`;
+
+  appState = {
+    selectedBiome: `forest`,
+    animalId: `fox`,
+    day: 1,
+    stepPhase: 0,
+    satiety: 76,
+    energy: 82,
+    safety: 86,
+    karma: 0,
+    reincarnations: 1,
+    bredInCurrentLife: false,
+    isDead: false,
+    codexFilter: `all`,
+    soundEnabled: appState.soundEnabled,
+    discovered: { fox: { count: 1, bred: 0, maxDay: 1 } },
+    logs: [{ day: 1, text: `새로운 마음으로 깊은 숲의 아기 여우부터 다시 시작합니다.`, tone: `normal` }]
+  };
+  showStageToast(`모든 환생 기록을 초기화했습니다`);
+  renderAll();
+  saveState();
+}
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object` && saved.animalId) {
+        appState = Object.assign(appState, saved);
+      }
+    }
+  } catch (e) {
+    /* Fallback to default initial state */
+  }
+  renderAll();
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

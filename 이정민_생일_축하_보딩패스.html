@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>이정민 생일 &amp; 스웨덴 출국 응원 항공권 · JM-2013</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=IBM+Plex+Mono:wght@500;600&family=Jua&family=Noto+Sans+KR:wght@400;500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker foundation adapted to crisp white + refreshing sky/pastel blue */
+      --background: #f5fbff;               /* clear sky-tinted white */
+      --surface-container-low: #ffffff;    /* pure crisp white boarding pass & cards */
+      --surface-container: #eaf6ff;        /* pastel sky well */
+      --surface-container-high: #d7eeff;   /* deeper pastel sky for tracks/hovers */
+
+      /* Ink */
+      --on-surface: #0f2942;               /* deep airline navy-slate */
+      --on-surface-variant: #46637f;       /* slate blue for captions & metadata */
+
+      /* Rules */
+      --outline: #8ec5ea;                  /* pastel sky border for controls */
+      --outline-variant: #cfe7f8;          /* soft ticket perforation & dividers */
+
+      /* Accents (WCAG AA compliant for text & buttons) */
+      --primary: #0369a1;                  /* vibrant deep sky blue: actions & emphasis (5.9:1 on white) */
+      --primary-hover: #075985;
+      --on-primary: #ffffff;
+      --primary-container: #dff2fe;        /* soft pastel sky chip fill */
+      --on-primary-container: #0c4a6e;
+      --secondary: #1d6fa5;                /* secondary sky-cobalt */
+      --secondary-container: #e3f0ff;
+      --tertiary: #5ec2f2;                 /* bright pastel sky blue: fills, clouds, illustrations only */
+      --accent-sun: #f59e0b;               /* warm celebratory gold for stamps/confetti */
+      --accent-coral: #e15b7c;             /* warm heart/confetti pop */
+      --accent-mint: #0f8b6d;              /* passport cleared green */
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Data & confetti palette */
+      --data-1: #0369a1;
+      --data-2: #5ec2f2;
+      --data-3: #f59e0b;
+      --data-4: #e15b7c;
+      --data-context: #b8d8ee;
+
+      /* Fonts */
+      --font-headline: 'Jua', 'Noto Sans KR', 'Nunito', sans-serif;
+      --font-body: 'Noto Sans KR', 'Nunito', sans-serif;
+      --font-hand: 'Gaegu', 'Noto Sans KR', cursive, sans-serif;
+      --font-label: 'Nunito', 'Noto Sans KR', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 1.75rem;
+      --rounded-full: 9999px;
+
+      /* Tinted sky-blue shadows */
+      --shadow-sky: 0 10px 28px rgb(14 130 210 / 0.14);
+      --shadow-sky-deep: 0 16px 36px rgb(14 130 210 / 0.24);
+      --shadow-soft: 0 4px 14px rgb(15 41 66 / 0.08);
+      --shadow-polaroid: 0 12px 26px rgb(14 130 210 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #0f8b6d;
+      --warning: #d97706;
+      --focus: #0369a1;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+      --space-3xl: 5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Decorative sky canvas & background clouds */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .sky-backdrop {
+      position: relative;
+      background: linear-gradient(180deg, var(--surface-container-high) 0%, var(--background) 34%, var(--surface-container-low) 100%);
+      min-height: 100vh;
+    }
+
+    .cloud-layer {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 360px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cloud-svg {
+      position: absolute;
+      color: var(--surface-container-low);
+      opacity: 0.9;
+    }
+    .cloud-1 { top: 24px; left: -24px; width: 170px; animation: floatCloud 18s ease-in-out infinite alternate; }
+    .cloud-2 { top: 68px; right: -16px; width: 200px; animation: floatCloud 22s ease-in-out infinite alternate-reverse; }
+    .cloud-3 { top: 190px; left: 8%; width: 120px; opacity: 0.7; animation: floatCloud 15s ease-in-out infinite alternate; }
+
+    @keyframes floatCloud {
+      from { transform: translateX(0) translateY(0); }
+      to { transform: translateX(18px) translateY(-6px); }
+    }
+
+    /* Main container */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-md) var(--space-3xl);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Top Control Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-sky);
+      border: 2px solid var(--outline-variant);
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons (44px+ touch targets) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+      user-select: none;
+    }
+
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: var(--shadow-sky-deep);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-soft:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-soft.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .btn-celebrate {
+      background: var(--accent-sun);
+      color: var(--on-surface);
+      box-shadow: 0 6px 18px rgb(245 158 11 / 0.28);
+    }
+    .btn-celebrate:hover {
+      box-shadow: 0 10px 26px rgb(245 158 11 / 0.38);
+    }
+
+    /* Music Equalizer Indicator */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      width: 14px;
+    }
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: height var(--dur-micro) var(--ease-out);
+    }
+    .is-active .eq-bar:nth-child(1) { animation: eqBounce 0.65s ease-in-out infinite alternate; }
+    .is-active .eq-bar:nth-child(2) { animation: eqBounce 0.5s ease-in-out 0.15s infinite alternate; }
+    .is-active .eq-bar:nth-child(3) { animation: eqBounce 0.75s ease-in-out 0.3s infinite alternate; }
+    @keyframes eqBounce {
+      from { height: 4px; }
+      to { height: 14px; }
+    }
+
+    /* Hero Header */
+    .hero-header {
+      text-align: center;
+      padding: var(--space-md) var(--space-sm) 0;
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+
+    .kicker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      line-height: 1.18;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary);
+      background: linear-gradient(180deg, transparent 58%, var(--surface-container-high) 58%);
+      padding: 0 4px;
+      border-radius: 6px;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      max-width: 50ch;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      font-weight: 500;
+    }
+
+    /* Boarding Pass Ticket Card */
+    .ticket-card {
+      position: relative;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky-deep);
+      overflow: hidden;
+      border: 2px solid var(--outline-variant);
+    }
+
+    .ticket-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: var(--on-primary);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .airline-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+
+    .class-pill {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: var(--label-size);
+      padding: 6px 14px;
+      border-radius: var(--rounded-full);
+      letter-spacing: 0.04em;
+    }
+
+    /* Route & Airplane Stage */
+    .ticket-main {
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .route-stage {
+      position: relative;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg) var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-sm);
+      overflow: hidden;
+    }
+
+    .airport-block {
+      display: grid;
+      gap: 2px;
+    }
+    .airport-block.dest { text-align: right; }
+
+    .airport-code {
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: clamp(1.85rem, 1.4rem + 1.8vw, 2.6rem);
+      line-height: 1;
+      color: var(--on-surface);
+      letter-spacing: -0.02em;
+    }
+    .airport-city {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .airport-ko {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .flight-arc-box {
+      position: relative;
+      height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flight-arc-svg {
+      width: 100%;
+      height: 58px;
+      overflow: visible;
+    }
+
+    .flying-plane {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -68%);
+      color: var(--primary);
+      transition: transform var(--dur-long) var(--ease-out);
+      pointer-events: none;
+    }
+
+    .flying-plane.is-taking-off {
+      animation: planeTakeOff 1.65s var(--ease-out) forwards;
+    }
+
+    @keyframes planeTakeOff {
+      0% { transform: translate(-150%, 10%) rotate(-12deg) scale(0.95); opacity: 0.9; }
+      45% { transform: translate(0%, -105%) rotate(6deg) scale(1.22); opacity: 1; }
+      85% { transform: translate(155%, -10%) rotate(16deg) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -68%) rotate(0deg) scale(1); opacity: 1; }
+    }
+
+    .flight-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-primary-container);
+      background: var(--surface-container-low);
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      margin-top: 2px;
+    }
+
+    /* Fly action row */
+    .flight-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--primary-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .flight-counter-info {
+      display: grid;
+      gap: 2px;
+    }
+    .flight-counter-title {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      color: var(--on-primary-container);
+    }
+    .flight-counter-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Ticket Metadata Grid */
+    .ticket-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .meta-cell {
+      background: var(--background);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: 4px;
+    }
+
+    .meta-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .meta-value {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+    .meta-note {
+      font-size: 0.8125rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Boarding Pass Passport Stamp */
+    .passport-stamp {
+      position: absolute;
+      top: 72px;
+      right: 20px;
+      transform: rotate(-11deg) scale(0.92);
+      border: 3px solid var(--accent-mint);
+      color: var(--accent-mint);
+      border-radius: var(--rounded);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.25;
+      background: rgb(255 255 255 / 0.88);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-long) var(--ease-bounce);
+      z-index: 3;
+    }
+    .passport-stamp.is-visible {
+      opacity: 1;
+      transform: rotate(-8deg) scale(1);
+    }
+
+    /* Perforated Tear-Off Divider */
+    .ticket-perforation {
+      position: relative;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-lg);
+    }
+    .ticket-perforation::before,
+    .ticket-perforation::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      transform: translateY(-50%);
+    }
+    .ticket-perforation::before { left: -16px; }
+    .ticket-perforation::after { right: -16px; }
+
+    .perforation-line {
+      width: 100%;
+      border-top: 2.5px dashed var(--outline);
+    }
+
+    /* Lower Stub: Polaroid Frame + Barcode */
+    .ticket-stub {
+      padding: var(--space-lg);
+      background: linear-gradient(180deg, var(--surface-container-low) 0%, var(--surface-container) 100%);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    /* Polaroid Frame */
+    .polaroid-wrapper {
+      position: relative;
+      justify-self: center;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 96px;
+      height: 24px;
+      background: var(--tertiary);
+      opacity: 0.72;
+      border-radius: 4px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .polaroid-frame {
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-md) var(--space-lg);
+      border-radius: 14px;
+      box-shadow: var(--shadow-polaroid);
+      border: 1.5px solid var(--outline-variant);
+      transform: rotate(-1.5deg);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .polaroid-frame:hover,
+    .polaroid-frame:focus-within {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: var(--shadow-sky-deep);
+    }
+
+    .photo-dropzone {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      background: var(--surface-container);
+      border: 2px dashed var(--outline);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .photo-dropzone:hover,
+    .photo-dropzone.is-dragover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .photo-dropzone.has-photo {
+      border-style: solid;
+      border-color: var(--outline-variant);
+      padding: 0;
+    }
+
+    .photo-preview {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .photo-dropzone.has-photo .photo-preview {
+      display: block;
+    }
+    .photo-dropzone.has-photo .photo-empty-guide {
+      display: none;
+    }
+
+    .photo-empty-guide {
+      display: grid;
+      gap: var(--space-xs);
+      justify-items: center;
+      color: var(--on-primary-container);
+    }
+    .photo-empty-title {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .photo-empty-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .polaroid-caption {
+      margin: var(--space-md) 0 0;
+      text-align: center;
+      font-family: var(--font-hand);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+
+    .photo-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .mini-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .mini-pill-btn:hover {
+      background: var(--primary-container);
+      transform: scale(1.03);
+    }
+
+    .photo-status {
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--positive);
+      font-weight: 700;
+      min-height: 1.3em;
+      margin-top: var(--space-xs);
+    }
+
+    /* Stub Summary & Barcode */
+    .stub-info {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+    }
+    .stub-heading {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .stub-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+    }
+    .stub-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px dashed var(--outline-variant);
+      padding-bottom: 4px;
+    }
+    .stub-list span:first-child { color: var(--on-surface-variant); font-weight: 500; }
+    .stub-list strong { color: var(--on-surface); font-family: var(--font-mono); font-size: 0.85rem; }
+
+    .barcode-box {
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+      padding-top: var(--space-xs);
+    }
+    .barcode-svg {
+      width: 100%;
+      max-width: 210px;
+      height: 44px;
+      color: var(--on-surface);
+    }
+    .barcode-code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.14em;
+    }
+
+    /* Oh Dari's Letter Card */
+    .letter-card {
+      position: relative;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      border: 2px solid var(--outline-variant);
+      overflow: hidden;
+    }
+
+    .airmail-stripe {
+      height: 10px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--primary) 0px,
+        var(--primary) 16px,
+        var(--surface-container-low) 16px,
+        var(--surface-container-low) 28px,
+        var(--tertiary) 28px,
+        var(--tertiary) 44px,
+        var(--surface-container-low) 44px,
+        var(--surface-container-low) 56px
+      );
+    }
+
+    .letter-inner {
+      padding: var(--space-xl) var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .letter-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 2px dashed var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+
+    .letter-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .letter-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary-container);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .letter-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .letter-from-badge {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: var(--label-size);
+      padding: 6px 14px;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline);
+    }
+
+    .letter-paper {
+      background: linear-gradient(180deg, var(--background) 0%, var(--surface-container-low) 100%);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 1.5px solid var(--outline-variant);
+    }
+
+    .letter-body {
+      margin: 0;
+      font-family: var(--font-hand);
+      font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.45rem);
+      font-weight: 700;
+      line-height: 1.75;
+      color: var(--on-surface);
+      white-space: pre-line;
+      max-width: 65ch;
+    }
+
+    .letter-sign {
+      margin: var(--space-md) 0 0;
+      text-align: right;
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      color: var(--primary);
+    }
+
+    /* Interactive Cheer Stamps */
+    .stamps-section {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .stamps-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .stamp-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .stamp-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .stamp-chip:hover { transform: var(--pop-scale); background: var(--surface-container); }
+    .stamp-chip.is-stamped {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sky);
+    }
+
+    /* Inline Toast Feedback */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--on-surface);
+      color: var(--surface-container-low);
+      padding: 10px 20px;
+      border-radius: var(--rounded-full);
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1000;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-bounce);
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast-banner.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+
+    .tip-details {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      max-width: 520px;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+    .tip-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      padding: 4px 0;
+    }
+    .tip-details p {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile / iPhone optimizations */
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .top-bar {
+        border-radius: var(--rounded);
+        justify-content: center;
+      }
+      .audio-controls {
+        width: 100%;
+        justify-content: center;
+      }
+      .audio-controls .btn {
+        flex: 1 1 auto;
+        padding: var(--space-sm) var(--space-md);
+        font-size: 0.875rem;
+      }
+      .ticket-main {
+        padding: var(--space-lg) var(--space-md) var(--space-md);
+      }
+      .route-stage {
+        padding: var(--space-md) var(--space-sm);
+      }
+      .ticket-meta-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+      .ticket-stub {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .letter-inner {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .letter-paper {
+        padding: var(--space-md);
+      }
+      .passport-stamp {
+        top: 64px;
+        right: 12px;
+        font-size: 0.68rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <div class="sky-backdrop">
+    <!-- Floating Sky Clouds -->
+    <div class="cloud-layer" aria-hidden="true">
+      <svg class="cloud-svg cloud-1" viewBox="0 0 180 90" fill="currentColor">
+        <path d="M35 76h110a22 22 0 0 0 4-43.6A32 32 0 0 0 88 18a36 36 0 0 0-66 18.5A20 20 0 0 0 35 76Z"/>
+      </svg>
+      <svg class="cloud-svg cloud-2" viewBox="0 0 200 100" fill="currentColor">
+        <path d="M40 84h122a24 24 0 0 0 3-47.8A36 36 0 0 0 98 20a38 38 0 0 0-70 20A22 22 0 0 0 40 84Z"/>
+      </svg>
+      <svg class="cloud-svg cloud-3" viewBox="0 0 150 76" fill="currentColor">
+        <path d="M30 66h92a18 18 0 0 0 3-35.8A26 26 0 0 0 76 16a28 28 0 0 0-52 15A17 17 0 0 0 30 66Z"/>
+      </svg>
+    </div>
+
+    <main class="page-shell">
+      <!-- Top Audio & Celebration Controls -->
+      <header class="top-bar">
+        <div class="brand-pill">
+          <i data-lucide="plane" width="16" height="16" aria-hidden="true"></i>
+          <span>JM-2013 · BIRTHDAY FLIGHT</span>
+        </div>
+
+        <div class="audio-controls">
+          <button type="button" id="bgm-toggle-btn" class="btn btn-soft" aria-pressed="false" onclick="toggleBgm()">
+            <span class="eq-bars" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </span>
+            <span id="bgm-btn-label">생일 축하 피아노 BGM</span>
+          </button>
+
+          <button type="button" id="celebrate-btn" class="btn btn-celebrate" onclick="triggerCelebration()">
+            <i data-lucide="sparkles" width="18" height="18" aria-hidden="true"></i>
+            <span>폭죽 &amp; 함성 발사!</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Hero Greeting -->
+      <section class="hero-header">
+        <span class="kicker-badge">
+          <i data-lucide="cake" width="14" height="14" aria-hidden="true"></i>
+          <span>HAPPY BIRTHDAY &amp; BON VOYAGE</span>
+        </span>
+        <h1 class="hero-title">
+          정민이의 생일과<br>
+          <em>스웨덴 비행</em>을 축하해!
+        </h1>
+        <p class="hero-subtitle">
+          2013년 초등학교 3학년 첫 만남부터 이어진 소중한 우정.
+          인생 1등석 탑승권을 끊어주는 10년 지기 오다리의 선물!
+        </p>
+      </section>
+
+      <!-- Boarding Pass Card -->
+      <article class="ticket-card" aria-label="이정민 생일 및 스웨덴 출국 응원 항공권">
+        <div class="ticket-banner">
+          <div class="airline-brand">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+            </svg>
+            <span>JEONGMIN AIR · BOARDING PASS</span>
+          </div>
+          <span class="class-pill">FIRST CLASS · 인생 1등석</span>
+        </div>
+
+        <div id="passport-stamp" class="passport-stamp" aria-live="polite">
+          SWEDEN BOUND<br>
+          CHEERS SENT!
+        </div>
+
+        <div class="ticket-main">
+          <!-- Flight Route -->
+          <div class="route-stage">
+            <div class="airport-block">
+              <span class="airport-city">DEPARTURE</span>
+              <span class="airport-code">ICN</span>
+              <span class="airport-ko">서울 (SEOUL)</span>
+            </div>
+
+            <div class="flight-arc-box">
+              <svg class="flight-arc-svg" viewBox="0 0 180 60" fill="none" aria-hidden="true">
+                <path d="M 8 48 Q 90 -8 172 48" stroke="var(--outline)" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+                <circle cx="8" cy="48" r="4.5" fill="var(--primary)"/>
+                <circle cx="172" cy="48" r="4.5" fill="var(--accent-sun)"/>
+              </svg>
+              <div id="flying-plane" class="flying-plane" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="var(--primary)">
+                  <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                </svg>
+              </div>
+              <span class="flight-tag">JM-2013</span>
+            </div>
+
+            <div class="airport-block dest">
+              <span class="airport-city">ARRIVAL</span>
+              <span class="airport-code">ARN</span>
+              <span class="airport-ko">스웨덴 (SWEDEN)</span>
+            </div>
+          </div>
+
+          <!-- Interactive Fly Airplane Button -->
+          <div class="flight-action-row">
+            <div class="flight-counter-info">
+              <span class="flight-counter-title">스웨덴행 응원의 비행기 날리기</span>
+              <span class="flight-counter-sub" id="flight-counter-text">지금까지 0대의 축하 비행기가 이륙했어요</span>
+            </div>
+            <button type="button" id="fly-plane-btn" class="btn btn-primary" onclick="flyToSweden()">
+              <i data-lucide="send" width="17" height="17" aria-hidden="true"></i>
+              <span>스웨덴으로 축하 비행기 날리기</span>
+            </button>
+          </div>
+
+          <!-- Passenger & Flight Info -->
+          <div class="ticket-meta-grid">
+            <div class="meta-cell">
+              <span class="meta-label">PASSENGER · 탑승객</span>
+              <span class="meta-value">LEE JEONGMIN (이정민)</span>
+              <span class="meta-note">똑똑하고 주체적인 오늘의 주인공</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">FLIGHT · 편명</span>
+              <span class="meta-value">JM-2013</span>
+              <span class="meta-note">2013년 초3 첫 만남 기념</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">ROUTE · 여정</span>
+              <span class="meta-value">SEOUL (ICN) &rarr; SWEDEN (ARN)</span>
+              <span class="meta-note">1월 스웨덴 출국 대응원</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">SEAT · 좌석 등급</span>
+              <span class="meta-value">FIRST CLASS</span>
+              <span class="meta-note">인생 1등석 평생 무료 업그레이드</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ticket Perforation -->
+        <div class="ticket-perforation" aria-hidden="true">
+          <div class="perforation-line"></div>
+        </div>
+
+        <!-- Stub: Polaroid Photo + Ticket Details -->
+        <div class="ticket-stub">
+          <div class="polaroid-wrapper">
+            <div class="washi-tape" aria-hidden="true"></div>
+            <div class="polaroid-frame">
+              <div
+                id="photo-dropzone"
+                class="photo-dropzone"
+                role="button"
+                tabindex="0"
+                aria-label="사진을 클릭하여 업로드하거나 Cmd+V 또는 Ctrl+V로 붙여넣으세요"
+                onclick="openPhotoPicker()"
+                onkeydown="handleDropzoneKey(event)"
+              >
+                <img id="photo-preview" class="photo-preview" alt="25년 2월의 우리 추억 사진">
+                <div class="photo-empty-guide">
+                  <i data-lucide="camera" width="32" height="32" aria-hidden="true"></i>
+                  <span class="photo-empty-title">우리 사진 여기에 쏙!</span>
+                  <span class="photo-empty-sub">
+                    터치해서 사진 선택하거나<br>
+                    복사한 사진을 <strong>Cmd+V / Ctrl+V</strong>로 붙여넣기!
+                  </span>
+                </div>
+              </div>
+              <p class="polaroid-caption">25년 2월의 우리 좀 귀여움ㅋ</p>
+            </div>
+
+            <input type="file" id="photo-file-input" accept="image/*" hidden onchange="handlePhotoFileChange(event)">
+
+            <div class="photo-toolbar">
+              <button type="button" class="mini-pill-btn" onclick="openPhotoPicker()">
+                <i data-lucide="image-plus" width="14" height="14" aria-hidden="true"></i>
+                <span>사진 고르기</span>
+              </button>
+              <button type="button" class="mini-pill-btn" onclick="pasteFromClipboardBtn()">
+                <i data-lucide="clipboard-paste" width="14" height="14" aria-hidden="true"></i>
+                <span>붙여넣기 (Cmd+V)</span>
+              </button>
+              <button type="button" id="clear-photo-btn" class="mini-pill-btn" style="display: none;" onclick="clearPhoto()">
+                <i data-lucide="rotate-ccw" width="14" height="14" aria-hidden="true"></i>
+                <span>비우기</span>
+              </button>
+            </div>
+            <div id="photo-status" class="photo-status" aria-live="polite"></div>
+          </div>
+
+          <div class="stub-info">
+            <h2 class="stub-heading">탑승권 상세 스펙</h2>
+            <ul class="stub-list">
+              <li><span>탑승권 번호</span><strong>2013-03-JM</strong></li>
+              <li><span>목적지</span><strong>STOCKHOLM (ARN)</strong></li>
+              <li><span>수하물</span><strong>추억 &amp; 응원 무제한</strong></li>
+              <li><span>특별 기내식</span><strong>생일 케이크 &amp; 미역국</strong></li>
+              <li><span>보증 기간</span><strong>평생 유효</strong></li>
+            </ul>
+            <div class="barcode-box" aria-hidden="true">
+              <svg class="barcode-svg" viewBox="0 0 210 44" fill="currentColor">
+                <rect x="2" y="2" width="4" height="40" rx="1"/>
+                <rect x="9" y="2" width="2" height="40" rx="1"/>
+                <rect x="14" y="2" width="6" height="40" rx="1"/>
+                <rect x="24" y="2" width="3" height="40" rx="1"/>
+                <rect x="30" y="2" width="5" height="40" rx="1"/>
+                <rect x="39" y="2" width="2" height="40" rx="1"/>
+                <rect x="44" y="2" width="7" height="40" rx="1"/>
+                <rect x="55" y="2" width="2" height="40" rx="1"/>
+                <rect x="61" y="2" width="4" height="40" rx="1"/>
+                <rect x="69" y="2" width="6" height="40" rx="1"/>
+                <rect x="78" y="2" width="2" height="40" rx="1"/>
+                <rect x="84" y="2" width="5" height="40" rx="1"/>
+                <rect x="93" y="2" width="3" height="40" rx="1"/>
+                <rect x="100" y="2" width="6" height="40" rx="1"/>
+                <rect x="110" y="2" width="2" height="40" rx="1"/>
+                <rect x="116" y="2" width="4" height="40" rx="1"/>
+                <rect x="124" y="2" width="7" height="40" rx="1"/>
+                <rect x="135" y="2" width="3" height="40" rx="1"/>
+                <rect x="142" y="2" width="5" height="40" rx="1"/>
+                <rect x="151" y="2" width="2" height="40" rx="1"/>
+                <rect x="157" y="2" width="6" height="40" rx="1"/>
+                <rect x="167" y="2" width="3" height="40" rx="1"/>
+                <rect x="174" y="2" width="5" height="40" rx="1"/>
+                <rect x="183" y="2" width="2" height="40" rx="1"/>
+                <rect x="189" y="2" width="7" height="40" rx="1"/>
+                <rect x="200" y="2" width="4" height="40" rx="1"/>
+              </svg>
+              <span class="barcode-code">JM-2013-ICN-ARN-VIP</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Oh Dari's Letter -->
+      <section class="letter-card" aria-labelledby="letter-heading">
+        <div class="airmail-stripe" aria-hidden="true"></div>
+        <div class="letter-inner">
+          <div class="letter-header">
+            <div class="letter-title-wrap">
+              <span class="letter-icon-badge" aria-hidden="true">
+                <i data-lucide="mail-open" width="22" height="22"></i>
+              </span>
+              <h2 id="letter-heading" class="letter-title">오다리의 편지</h2>
+            </div>
+            <span class="letter-from-badge">AIRMAIL · 2013년부터 이어진 우정</span>
+          </div>
+
+          <div class="letter-paper">
+            <p class="letter-body">정민 하이 우리가 초등학교 3학년 때 첨 만났으니깐 참 오래됐다! 2013년이니... 잠시 떨어진 적도 있었지만 고등학교 때 같은 반까지 하게 될 줄이야!! 올해 1월에 스웨덴 가는 것도 넘 멋지고 부럽다~~^^ 주체적이고 어른스러운 것 같음 알바 꾸준히 하는 것도!! 수학 영어 잘하고 똑똑하고~~ 스웨덴 가서 더 견문을 넓히고 스마트해지겠는걸~~~? 정말로 생일 추카추카용. 얼마 전에 몸 안 좋았던 건 이제 괜찮아? 힘들 때 연락하그라 ㅎㅎ 내가 이렇게 재밌는 거라도 만들어보내주꾸마~^^ 항상 정민이를 응원하는 가족과 친구들이 있어 사랑해.
+나 항상 응원해줘서 고맙고, 나도 너 항상 응원한다!</p>
+            <p class="letter-sign">늘 너를 응원하는 친구 오다리 올림</p>
+          </div>
+
+          <!-- Interactive Stamp Check-off -->
+          <div class="stamps-section">
+            <span class="stamps-label">정민이의 오늘의 응원 도장 꾹! (눌러서 티켓에 모으기)</span>
+            <div class="stamp-chips" id="stamp-chips">
+              <button type="button" class="stamp-chip" data-stamp="health" onclick="toggleStamp('health', this)">
+                <i data-lucide="heart-pulse" width="16" height="16" aria-hidden="true"></i>
+                <span>몸 건강 완전 회복!</span>
+              </button>
+              <button type="button" class="stamp-chip" data-stamp="sweden" onclick="toggleStamp('sweden', this)">
+                <i data-lucide="compass" width="16" height="16" aria-hidden="true"></i>
+                <span>1월 스웨덴 대모험</span>
+              </button>
+              <button type="button" class="stamp-chip" data-stamp="smart" onclick="toggleStamp('smart', this)">
+                <i data-lucide="graduation-cap" width="16" height="16" aria-hidden="true"></i>
+                <span>수학·영어 천재 인정</span>
+              </button>
+              <button type="button" class="stamp-chip" data-stamp="friends" onclick="toggleStamp('friends', this)">
+                <i data-lucide="users" width="16" height="16" aria-hidden="true"></i>
+                <span>2013 우정 영원히</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="page-footer">
+        <div class="footer-actions">
+          <button type="button" class="btn btn-soft" onclick="triggerCelebration()">
+            <i data-lucide="party-popper" width="17" height="17" aria-hidden="true"></i>
+            <span>폭죽 한 번 더 터뜨리기</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="flyToSweden()">
+            <i data-lucide="plane-takeoff" width="17" height="17" aria-hidden="true"></i>
+            <span>스웨덴행 비행기 다시 날리기</span>
+          </button>
+        </div>
+
+        <details class="tip-details">
+          <summary>사진 넣기 &amp; 음악 재생 작은 팁</summary>
+          <p>
+            1) 사진 프레임에 찍어둔 사진을 드래그하거나, 사진을 복사한 뒤 화면 어디서나 <strong>Cmd+V (또는 Ctrl+V)</strong>를 누르면 바로 폴라로이드에 들어갑니다.<br>
+            2) 아이폰에서는 사진 영역을 터치해 사진 보관함에서 바로 고를 수 있어요.<br>
+            3) 상단의 <strong>생일 축하 피아노 BGM</strong>과 <strong>폭죽 &amp; 함성 발사!</strong> 버튼을 눌러 소리와 함께 즐겨보세요!
+          </p>
+        </details>
+
+        <p style="margin: 0;">JEONGMIN AIR · FLIGHT JM-2013 · HAPPY BIRTHDAY &amp; SAFE FLIGHT TO SWEDEN</p>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <api-shim></api-shim>
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // App State (persisted via window.notebookAppApi, no binary blobs)
+      // ============================================================
+      const appState = {
+        flightCount: 0,
+        stamps: []
+      };
+
+      let bgmPlaying = false;
+      let bgmTimerId = null;
+      let bgmStepIndex = 0;
+      let audioCtx = null;
+      let currentObjectUrl = null;
+      let toastTimeout = null;
+      let confettiParticles = [];
+      let fireworkBursts = [];
+      let animFrameId = null;
+
+      // Happy Birthday melody in F major (freq in Hz, duration in beats, chord notes)
+      const MELODY_TEMPO_SEC = 0.42;
+      const BIRTHDAY_SCORE = [
+        { freq: 261.63, beats: 0.75, chord: [174.61, 220.00] },
+        { freq: 261.63, beats: 0.25, chord: null },
+        { freq: 293.66, beats: 1.0,  chord: [174.61, 220.00, 261.63] },
+        { freq: 261.63, beats: 1.0,  chord: [220.00, 261.63] },
+        { freq: 349.23, beats: 1.0,  chord: [174.61, 220.00, 261.63] },
+        { freq: 329.63, beats: 2.0,  chord: [130.81, 196.00, 261.63] },
+
+        { freq: 261.63, beats: 0.75, chord: [130.81, 196.00] },
+        { freq: 261.63, beats: 0.25, chord: null },
+        { freq: 293.66, beats: 1.0,  chord: [196.00, 261.63] },
+        { freq: 261.63, beats: 1.0,  chord: [130.81, 196.00] },
+        { freq: 392.00, beats: 1.0,  chord: [196.00, 246.94, 293.66] },
+        { freq: 349.23, beats: 2.0,  chord: [174.61, 220.00, 261.63] },
+
+        { freq: 261.63, beats: 0.75, chord: [174.61, 220.00] },
+        { freq: 261.63, beats: 0.25, chord: null },
+        { freq: 523.25, beats: 1.0,  chord: [174.61, 261.63, 349.23] },
+        { freq: 440.00, beats: 1.0,  chord: [220.00, 261.63] },
+        { freq: 349.23, beats: 1.0,  chord: [174.61, 233.08, 293.66] },
+        { freq: 329.63, beats: 1.0,  chord: [196.00, 261.63] },
+        { freq: 293.66, beats: 2.0,  chord: [146.83, 233.08, 293.66] },
+
+        { freq: 466.16, beats: 0.75, chord: [233.08, 293.66] },
+        { freq: 466.16, beats: 0.25, chord: null },
+        { freq: 440.00, beats: 1.0,  chord: [174.61, 220.00, 261.63] },
+        { freq: 349.23, beats: 1.0,  chord: [174.61, 220.00] },
+        { freq: 392.00, beats: 1.0,  chord: [130.81, 196.00, 261.63] },
+        { freq: 349.23, beats: 2.5,  chord: [174.61, 220.00, 261.63, 349.23] }
+      ];
+
+      function getTokenColor(tokenName, fallback) {
+        const val = getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
+        return val || fallback;
+      }
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      // Warm felt-piano note synthesis
+      function playPianoNote(freq, startTime, duration, volume) {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const osc3 = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gainNode = ctx.createGain();
+
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, startTime);
+
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+        osc3.type = 'sine';
+        osc3.frequency.setValueAtTime(freq * 3, startTime);
+
+        const g2 = ctx.createGain();
+        g2.gain.value = 0.22;
+        const g3 = ctx.createGain();
+        g3.gain.value = 0.07;
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(2200, startTime);
+        filter.frequency.exponentialRampToValueAtTime(680, startTime + Math.min(duration, 1.1));
+
+        gainNode.gain.setValueAtTime(0.0001, startTime);
+        gainNode.gain.linearRampToValueAtTime(volume, startTime + 0.018);
+        gainNode.gain.exponentialRampToValueAtTime(volume * 0.45, startTime + duration * 0.45);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.35);
+
+        osc1.connect(filter);
+        osc2.connect(g2);
+        g2.connect(filter);
+        osc3.connect(g3);
+        g3.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(ctx.destination);
+
+        osc1.start(startTime);
+        osc2.start(startTime);
+        osc3.start(startTime);
+
+        const stopTime = startTime + duration + 0.4;
+        osc1.stop(stopTime);
+        osc2.stop(stopTime);
+        osc3.stop(stopTime);
+      }
+
+      function scheduleNextBgmNote() {
+        if (!bgmPlaying) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const item = BIRTHDAY_SCORE[bgmStepIndex];
+        const durationSec = item.beats * MELODY_TEMPO_SEC;
+        const now = ctx.currentTime + 0.03;
+
+        playPianoNote(item.freq, now, durationSec, 0.14);
+
+        if (item.chord && item.chord.length > 0) {
+          for (let i = 0; i < item.chord.length; i++) {
+            playPianoNote(item.chord[i], now + i * 0.025, durationSec * 1.15, 0.045);
+          }
+        }
+
+        bgmStepIndex = (bgmStepIndex + 1) % BIRTHDAY_SCORE.length;
+        bgmTimerId = window.setTimeout(scheduleNextBgmNote, durationSec * 1000);
+      }
+
+      function toggleBgm() {
+        const btn = document.getElementById('bgm-toggle-btn');
+        const label = document.getElementById('bgm-btn-label');
+
+        if (!bgmPlaying) {
+          const ctx = ensureAudioContext();
+          if (!ctx) {
+            showToast(`이 브라우저에서는 오디오를 재생할 수 없어요.`);
+            return;
+          }
+          bgmPlaying = true;
+          bgmStepIndex = 0;
+          if (btn) {
+            btn.classList.add('is-active');
+            btn.setAttribute('aria-pressed', 'true');
+          }
+          if (label) label.textContent = `피아노 BGM 끄기`;
+          scheduleNextBgmNote();
+          showToast(`은은한 생일 축하 피아노 BGM이 켜졌어요!`);
+        } else {
+          bgmPlaying = false;
+          if (bgmTimerId) {
+            window.clearTimeout(bgmTimerId);
+            bgmTimerId = null;
+          }
+          if (btn) {
+            btn.classList.remove('is-active');
+            btn.setAttribute('aria-pressed', 'false');
+          }
+          if (label) label.textContent = `생일 축하 피아노 BGM`;
+          showToast(`BGM이 잠시 멈췄어요.`);
+        }
+      }
+
+      // Synthesize Fireworks + Enthusiastic Cheering & Applause
+      function playFireworkAndCheerAudio() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+
+        // Create shared pink-ish noise buffer (3 seconds)
+        const sampleRate = ctx.sampleRate;
+        const bufferLen = sampleRate * 3;
+        const noiseBuffer = ctx.createBuffer(1, bufferLen, sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < bufferLen; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99765 * b0 + white * 0.0990460;
+          b1 = 0.96300 * b1 + white * 0.2965164;
+          b2 = 0.57000 * b2 + white * 1.0526913;
+          output[i] = (b0 + b1 + b2 + white * 0.1848) * 0.22;
+        }
+
+        // 1. Firework launches & bursts (3 staggered blasts)
+        const fireworkTimes = [0.02, 0.38, 0.78];
+        for (let f = 0; f < fireworkTimes.length; f++) {
+          const t0 = now + fireworkTimes[f];
+
+          // Whistle up
+          const whistle = ctx.createOscillator();
+          const whistleGain = ctx.createGain();
+          whistle.type = 'sine';
+          whistle.frequency.setValueAtTime(520 + f * 90, t0);
+          whistle.frequency.exponentialRampToValueAtTime(1750 + f * 120, t0 + 0.24);
+          whistleGain.gain.setValueAtTime(0.001, t0);
+          whistleGain.gain.linearRampToValueAtTime(0.07, t0 + 0.05);
+          whistleGain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.25);
+          whistle.connect(whistleGain);
+          whistleGain.connect(ctx.destination);
+          whistle.start(t0);
+          whistle.stop(t0 + 0.26);
+
+          // Boom burst
+          const burstStart = t0 + 0.25;
+          const sub = ctx.createOscillator();
+          const subGain = ctx.createGain();
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(115, burstStart);
+          sub.frequency.exponentialRampToValueAtTime(34, burstStart + 0.35);
+          subGain.gain.setValueAtTime(0.28, burstStart);
+          subGain.gain.exponentialRampToValueAtTime(0.001, burstStart + 0.4);
+          sub.connect(subGain);
+          subGain.connect(ctx.destination);
+          sub.start(burstStart);
+          sub.stop(burstStart + 0.42);
+
+          const boomNoise = ctx.createBufferSource();
+          boomNoise.buffer = noiseBuffer;
+          const boomFilter = ctx.createBiquadFilter();
+          boomFilter.type = 'lowpass';
+          boomFilter.frequency.setValueAtTime(900, burstStart);
+          boomFilter.frequency.exponentialRampToValueAtTime(180, burstStart + 0.5);
+          const boomGain = ctx.createGain();
+          boomGain.gain.setValueAtTime(0.32, burstStart);
+          boomGain.gain.exponentialRampToValueAtTime(0.001, burstStart + 0.55);
+          boomNoise.connect(boomFilter);
+          boomFilter.connect(boomGain);
+          boomGain.connect(ctx.destination);
+          boomNoise.start(burstStart);
+          boomNoise.stop(burstStart + 0.6);
+
+          // Sparkle crackles after burst
+          for (let c = 0; c < 10; c++) {
+            const ct = burstStart + 0.1 + Math.random() * 0.65;
+            const crackle = ctx.createBufferSource();
+            crackle.buffer = noiseBuffer;
+            const cFilter = ctx.createBiquadFilter();
+            cFilter.type = 'bandpass';
+            cFilter.frequency.value = 3200 + Math.random() * 2600;
+            cFilter.Q.value = 2.0;
+            const cGain = ctx.createGain();
+            cGain.gain.setValueAtTime(0.14, ct);
+            cGain.gain.exponentialRampToValueAtTime(0.001, ct + 0.045);
+            crackle.connect(cFilter);
+            cFilter.connect(cGain);
+            cGain.connect(ctx.destination);
+            crackle.start(ct, Math.random() * 1.5, 0.06);
+          }
+        }
+
+        // 2. Enthusiastic Crowd Cheering (formant-filtered swelling noise)
+        const cheerFormants = [580, 1180, 2150];
+        for (let i = 0; i < cheerFormants.length; i++) {
+          const cheerSrc = ctx.createBufferSource();
+          cheerSrc.buffer = noiseBuffer;
+          cheerSrc.loop = true;
+
+          const formant = ctx.createBiquadFilter();
+          formant.type = 'bandpass';
+          formant.frequency.setValueAtTime(cheerFormants[i], now + 0.15);
+          formant.frequency.linearRampToValueAtTime(cheerFormants[i] * 1.12, now + 0.9);
+          formant.frequency.linearRampToValueAtTime(cheerFormants[i] * 0.95, now + 2.4);
+          formant.Q.value = 3.2;
+
+          const cheerGain = ctx.createGain();
+          cheerGain.gain.setValueAtTime(0.001, now + 0.12);
+          cheerGain.gain.linearRampToValueAtTime(0.22 - i * 0.04, now + 0.45);
+          cheerGain.gain.setValueAtTime(0.20 - i * 0.04, now + 1.4);
+          cheerGain.gain.exponentialRampToValueAtTime(0.001, now + 2.75);
+
+          cheerSrc.connect(formant);
+          formant.connect(cheerGain);
+          cheerGain.connect(ctx.destination);
+          cheerSrc.start(now + 0.12, Math.random() * 1.2);
+          cheerSrc.stop(now + 2.8);
+        }
+
+        // 3. Enthusiastic Applause Claps
+        for (let p = 0; p < 34; p++) {
+          const pt = now + 0.2 + Math.random() * 2.1;
+          const clap = ctx.createBufferSource();
+          clap.buffer = noiseBuffer;
+          const clapFilter = ctx.createBiquadFilter();
+          clapFilter.type = 'bandpass';
+          clapFilter.frequency.value = 1100 + Math.random() * 900;
+          clapFilter.Q.value = 1.6;
+          const clapGain = ctx.createGain();
+          clapGain.gain.setValueAtTime(0.11, pt);
+          clapGain.gain.exponentialRampToValueAtTime(0.001, pt + 0.032);
+          clap.connect(clapFilter);
+          clapFilter.connect(clapGain);
+          clapGain.connect(ctx.destination);
+          clap.start(pt, Math.random() * 1.5, 0.04);
+        }
+
+        // 4. Celebratory Joyful Bell Fanfare (F major 9 shimmer)
+        const fanfare = [523.25, 659.25, 783.99, 1046.50, 1174.66];
+        for (let n = 0; n < fanfare.length; n++) {
+          playPianoNote(fanfare[n], now + 0.26 + n * 0.075, 0.9, 0.085);
+        }
+      }
+
+      // Cute chime & swoosh for plane takeoff / stamp
+      function playTakeoffWhoosh() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [349.23, 440.00, 523.25, 698.46];
+        for (let i = 0; i < notes.length; i++) {
+          playPianoNote(notes[i], now + i * 0.08, 0.55, 0.09);
+        }
+      }
+
+      function playStampSound() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        playPianoNote(587.33, now, 0.25, 0.08);
+        playPianoNote(880.00, now + 0.06, 0.35, 0.07);
+      }
+
+      // ============================================================
+      // Canvas Confetti & Fireworks Visuals
+      // ============================================================
+      function resizeCanvas() {
+        const canvas = document.getElementById('celebration-canvas');
+        if (!canvas) return;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function spawnConfettiAndFireworks() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+        const canvas = document.getElementById('celebration-canvas');
+        if (!canvas) return;
+        resizeCanvas();
+
+        const palette = [
+          getTokenColor('--primary', '#0369a1'),
+          getTokenColor('--tertiary', '#5ec2f2'),
+          getTokenColor('--accent-sun', '#f59e0b'),
+          getTokenColor('--accent-coral', '#e15b7c'),
+          getTokenColor('--surface-container-low', '#ffffff')
+        ];
+
+        const w = canvas.width;
+        const h = canvas.height;
+
+        // Confetti burst from left, center, right
+        for (let i = 0; i < 110; i++) {
+          const originX = w * (0.2 + Math.random() * 0.6);
+          const originY = h * (0.25 + Math.random() * 0.25);
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+          const speed = 5 + Math.random() * 10;
+          confettiParticles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            size: 6 + Math.random() * 6,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            phase: Math.random() * Math.PI * 2,
+            spin: 0.08 + Math.random() * 0.14,
+            alpha: 1
+          });
+        }
+
+        // Firework star bursts
+        const burstCenters = [
+          { x: w * 0.25, y: h * 0.24 },
+          { x: w * 0.72, y: h * 0.20 },
+          { x: w * 0.50, y: h * 0.16 }
+        ];
+        for (let b = 0; b < burstCenters.length; b++) {
+          const center = burstCenters[b];
+          const burstColor = palette[b % palette.length];
+          for (let s = 0; s < 26; s++) {
+            const ang = (Math.PI * 2 * s) / 26 + Math.random() * 0.15;
+            const spd = 2.5 + Math.random() * 5.2;
+            fireworkBursts.push({
+              x: center.x,
+              y: center.y,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+              radius: 2.5 + Math.random() * 2.5,
+              color: burstColor,
+              alpha: 1,
+              delay: b * 14
+            });
+          }
+        }
+
+        if (!animFrameId) {
+          animFrameId = requestAnimationFrame(renderCelebrationCanvas);
+        }
+      }
+
+      function renderCelebrationCanvas() {
+        const canvas = document.getElementById('celebration-canvas');
+        if (!canvas) {
+          animFrameId = null;
+          return;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Update & draw firework sparks
+        for (let i = fireworkBursts.length - 1; i >= 0; i--) {
+          const p = fireworkBursts[i];
+          if (p.delay > 0) {
+            p.delay -= 1;
+            continue;
+          }
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.96;
+          p.vy = p.vy * 0.96 + 0.06;
+          p.alpha -= 0.018;
+
+          if (p.alpha <= 0) {
+            fireworkBursts.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Update & draw confetti ribbons
+        for (let i = confettiParticles.length - 1; i >= 0; i--) {
+          const c = confettiParticles[i];
+          c.x += c.vx;
+          c.y += c.vy;
+          c.vx *= 0.985;
+          c.vy += 0.22;
+          c.phase += c.spin;
+          if (c.y > canvas.height * 0.78) {
+            c.alpha -= 0.025;
+          }
+
+          if (c.alpha <= 0 || c.y > canvas.height + 30) {
+            confettiParticles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, c.alpha);
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.phase * 0.6);
+          ctx.fillStyle = c.color;
+          const wScale = Math.cos(c.phase);
+          ctx.fillRect(-c.size / 2, (-c.size * wScale) / 2, c.size, c.size * 0.65);
+          ctx.restore();
+        }
+
+        if (confettiParticles.length > 0 || fireworkBursts.length > 0) {
+          animFrameId = requestAnimationFrame(renderCelebrationCanvas);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          animFrameId = null;
+        }
+      }
+
+      // ============================================================
+      // Interactions: Celebrate, Fly to Sweden, Photo Upload/Paste, Stamps
+      // ============================================================
+      function triggerCelebration() {
+        playFireworkAndCheerAudio();
+        spawnConfettiAndFireworks();
+        showToast(`팡팡! 정민이 생일 & 스웨덴 출국을 열렬히 축하합니다!`);
+      }
+
+      function flyToSweden() {
+        const planeEl = document.getElementById('flying-plane');
+        const stampEl = document.getElementById('passport-stamp');
+        if (planeEl) {
+          planeEl.classList.remove('is-taking-off');
+          void planeEl.offsetWidth;
+          planeEl.classList.add('is-taking-off');
+        }
+        if (stampEl) {
+          stampEl.classList.add('is-visible');
+        }
+
+        appState.flightCount += 1;
+        updateFlightCounterUI();
+        saveAppState();
+
+        playTakeoffWhoosh();
+        spawnConfettiAndFireworks();
+        showToast(`JM-2013편이 스웨덴(ARN)을 향해 힘차게 이륙했어요!`);
+      }
+
+      function updateFlightCounterUI() {
+        const counterText = document.getElementById('flight-counter-text');
+        const stampEl = document.getElementById('passport-stamp');
+        if (counterText) {
+          if (appState.flightCount === 0) {
+            counterText.textContent = `버튼을 눌러 정민이의 스웨덴행 비행기를 띄워보세요!`;
+          } else {
+            counterText.textContent = `지금까지 ${appState.flightCount}대의 축하 비행기가 스웨덴으로 날아갔어요!`;
+          }
+        }
+        if (stampEl && appState.flightCount > 0) {
+          stampEl.classList.add('is-visible');
+        }
+      }
+
+      // Photo handling (File input, Drag & Drop, Cmd+V / Ctrl+V paste)
+      function openPhotoPicker() {
+        const input = document.getElementById('photo-file-input');
+        if (input) input.click();
+      }
+
+      function handleDropzoneKey(event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openPhotoPicker();
+        }
+      }
+
+      function handlePhotoFileChange(event) {
+        const files = event.target && event.target.files;
+        if (files && files[0]) {
+          displaySelectedImage(files[0], `사진이 폴라로이드에 예쁘게 담겼어요!`);
+        }
+      }
+
+      function displaySelectedImage(blobOrFile, successMsg) {
+        if (!blobOrFile || !blobOrFile.type.startsWith('image/')) {
+          setPhotoStatus(`이미지 파일(JPG, PNG 등)을 선택해 주세요.`, true);
+          return;
+        }
+        const preview = document.getElementById('photo-preview');
+        const dropzone = document.getElementById('photo-dropzone');
+        const clearBtn = document.getElementById('clear-photo-btn');
+        if (!preview || !dropzone) return;
+
+        if (currentObjectUrl) {
+          URL.revokeObjectURL(currentObjectUrl);
+        }
+        currentObjectUrl = URL.createObjectURL(blobOrFile);
+        preview.src = currentObjectUrl;
+        dropzone.classList.add('has-photo');
+        if (clearBtn) clearBtn.style.display = 'inline-flex';
+        setPhotoStatus(successMsg, false);
+        playStampSound();
+        showToast(successMsg);
+      }
+
+      function clearPhoto() {
+        const preview = document.getElementById('photo-preview');
+        const dropzone = document.getElementById('photo-dropzone');
+        const clearBtn = document.getElementById('clear-photo-btn');
+        const fileInput = document.getElementById('photo-file-input');
+
+        if (currentObjectUrl) {
+          URL.revokeObjectURL(currentObjectUrl);
+          currentObjectUrl = null;
+        }
+        if (preview) preview.removeAttribute('src');
+        if (dropzone) dropzone.classList.remove('has-photo');
+        if (clearBtn) clearBtn.style.display = 'none';
+        if (fileInput) fileInput.value = '';
+        setPhotoStatus(`새 사진을 고르거나 Cmd+V로 다시 붙여넣을 수 있어요.`, false);
+      }
+
+      function setPhotoStatus(message, isError) {
+        const statusEl = document.getElementById('photo-status');
+        if (!statusEl) return;
+        statusEl.textContent = message;
+        statusEl.style.color = isError ? 'var(--error)' : 'var(--positive)';
+      }
+
+      async function pasteFromClipboardBtn() {
+        if (!navigator.clipboard || typeof navigator.clipboard.read !== 'function') {
+          showToast(`키보드에서 Cmd+V (또는 Ctrl+V)를 바로 눌러 붙여넣어 보세요!`);
+          return;
+        }
+        try {
+          const items = await navigator.clipboard.read();
+          for (let i = 0; i < items.length; i++) {
+            const item = items[i];
+            const imageType = item.types.find(function (t) { return t.startsWith('image/'); });
+            if (imageType) {
+              const blob = await item.getType(imageType);
+              displaySelectedImage(blob, `클립보드 사진이 바로 붙여졌어요!`);
+              return;
+            }
+          }
+          showToast(`클립보드에 복사된 이미지가 없어요. 사진 복사 후 다시 시도해 주세요!`);
+        } catch (err) {
+          showToast(`키보드의 Cmd+V / Ctrl+V로 사진을 바로 붙여넣을 수 있어요!`);
+        }
+      }
+
+      // Global Cmd+V / Ctrl+V paste listener
+      document.addEventListener('paste', function (event) {
+        const clipboardData = event.clipboardData;
+        if (!clipboardData || !clipboardData.items) return;
+        for (let i = 0; i < clipboardData.items.length; i++) {
+          const item = clipboardData.items[i];
+          if (item.type && item.type.startsWith('image/')) {
+            const file = item.getAsFile();
+            if (file) {
+              event.preventDefault();
+              displaySelectedImage(file, `Cmd+V로 사진이 폴라로이드에 딱 붙었어요!`);
+              break;
+            }
+          }
+        }
+      });
+
+      // Drag and drop on Polaroid dropzone
+      function initDropzoneEvents() {
+        const dropzone = document.getElementById('photo-dropzone');
+        if (!dropzone) return;
+
+        dropzone.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          dropzone.classList.add('is-dragover');
+        });
+        dropzone.addEventListener('dragleave', function () {
+          dropzone.classList.remove('is-dragover');
+        });
+        dropzone.addEventListener('drop', function (e) {
+          e.preventDefault();
+          dropzone.classList.remove('is-dragover');
+          const files = e.dataTransfer && e.dataTransfer.files;
+          if (files && files[0]) {
+            displaySelectedImage(files[0], `드래그한 사진이 예쁘게 담겼어요!`);
+          }
+        });
+      }
+
+      // Interactive Cheer Stamps
+      function toggleStamp(stampKey, btn) {
+        const idx = appState.stamps.indexOf(stampKey);
+        if (idx === -1) {
+          appState.stamps.push(stampKey);
+          if (btn) btn.classList.add('is-stamped');
+          playStampSound();
+          showToast(`응원 도장을 꾹 찍었어요!`);
+        } else {
+          appState.stamps.splice(idx, 1);
+          if (btn) btn.classList.remove('is-stamped');
+        }
+        saveAppState();
+      }
+
+      function syncStampChipsUI() {
+        const buttons = document.querySelectorAll('#stamp-chips .stamp-chip');
+        for (let i = 0; i < buttons.length; i++) {
+          const b = buttons[i];
+          const key = b.getAttribute('data-stamp');
+          if (key && appState.stamps.indexOf(key) !== -1) {
+            b.classList.add('is-stamped');
+          } else {
+            b.classList.remove('is-stamped');
+          }
+        }
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast-banner');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        if (toastTimeout) window.clearTimeout(toastTimeout);
+        toastTimeout = window.setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 2800);
+      }
+
+      // ============================================================
+      // Persistence via window.notebookAppApi
+      // ============================================================
+      async function saveAppState() {
+        if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') {
+          return;
+        }
+        try {
+          await window.notebookAppApi.setAppState({
+            flightCount: appState.flightCount,
+            stamps: appState.stamps
+          });
+        } catch (err) {
+          // Ignore transient host persistence errors
+        }
+      }
+
+      async function initApp() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+        initDropzoneEvents();
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          try {
+            const saved = await window.notebookAppApi.getAppState();
+            if (saved) {
+              if (typeof saved.flightCount === 'number') {
+                appState.flightCount = saved.flightCount;
+              }
+              if (Array.isArray(saved.stamps)) {
+                appState.stamps = saved.stamps.slice();
+              }
+            }
+          } catch (err) {
+            // Continue with default state
+          }
+        }
+
+        updateFlightCounterUI();
+        syncStampChipsUI();
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+
+      // Expose hoisted handlers for inline onclick/onkeydown/onchange
+      window.toggleBgm = toggleBgm;
+      window.triggerCelebration = triggerCelebration;
+      window.flyToSweden = flyToSweden;
+      window.openPhotoPicker = openPhotoPicker;
+      window.handleDropzoneKey = handleDropzoneKey;
+      window.handlePhotoFileChange = handlePhotoFileChange;
+      window.pasteFromClipboardBtn = pasteFromClipboardBtn;
+      window.clearPhoto = clearPhoto;
+      window.toggleStamp = toggleStamp;
+
+      document.addEventListener('DOMContentLoaded', initApp);
+    })();
+  </script>
+</body>
+</html>

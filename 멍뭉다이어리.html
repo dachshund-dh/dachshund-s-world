@@ -1,0 +1,3103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>멍뭉다이어리 — 반려견 일상 기록 &amp; 라이프 트래커</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Sans+KR:wght@400;500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy :root block */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      --font-headline: 'Noto Sans KR', 'Literata', serif;
+      --font-body: 'Noto Sans KR', 'Nunito Sans', sans-serif;
+      --font-label: 'Noto Sans KR', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', 'Noto Sans KR', monospace;
+
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* 2. Shared semantic & scale tokens */
+      --positive: #2d6a4f;
+      --warning: #9c5c16;
+      --warning-container: #f8e3be;
+      --error-container: #f7d9d8;
+      --focus: #366948;
+
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* 3. Illustration & Polaroid Scene tokens */
+      --coat-cream: #f4dfc0;
+      --coat-cream-shade: #dfc198;
+      --coat-cheese: #e5a14e;
+      --coat-cheese-shade: #c27c2c;
+      --coat-choco: #7d5238;
+      --coat-choco-shade: #573622;
+      --coat-white: #f7f4ee;
+      --coat-white-shade: #ded8cc;
+      --coat-spot: #3d352e;
+      --puppy-nose: #2a2421;
+      --puppy-tongue: #e27874;
+      --puppy-tag: #e8b55d;
+      --scene-park-sky: #dcebd9;
+      --scene-park-hill: #9ec49b;
+      --scene-sunset-sky: #f5d6ba;
+      --scene-sunset-sun: #e59362;
+      --scene-sunset-river: #88a9b8;
+      --scene-room-wall: #efe4d2;
+      --scene-room-rug: #d6b696;
+      --scene-rain-sky: #d6e2e4;
+      --scene-rain-grass: #89b091;
+      --scene-kitchen-wall: #f6ead4;
+      --scene-kitchen-tile: #dfd1ba;
+      --polaroid-frame: #fffdf8;
+      --polaroid-border: #e0d6c5;
+      --scan-beam: rgb(54 105 72 / 0.22);
+      --progress-track-bg: rgb(31 77 48 / 0.16);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Profile */
+    .app-header {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--border-soft);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .brand-block {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 62ch;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      letter-spacing: 0;
+      text-transform: none;
+      margin: 0;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-soft-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-ochre {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-ochre:hover:not(:disabled) {
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-1px);
+    }
+    .btn-danger-ghost {
+      background-color: transparent;
+      color: var(--error);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background-color: var(--error-container);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .btn-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Quick Jump Bar */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border: 0;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      transform: translateY(-1px);
+    }
+    .nav-pill.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Puppy Profile Banner */
+    .profile-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+    .avatar-frame {
+      width: 96px;
+      height: 96px;
+      border-radius: var(--rounded-lg);
+      background-color: var(--background);
+      border: var(--border-soft);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .profile-meta {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .profile-name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .profile-name {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .badge-leaf {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-ochre {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .badge-loam {
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .profile-stats-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .profile-editor {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .profile-editor.is-hidden { display: none; }
+
+    /* Canopy Almanac Streak Strip */
+    .season-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .season-label {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      min-width: 34px;
+      height: 30px;
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+      font-weight: 600;
+      border: 0;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .season-cell:hover { transform: translateY(-1px); }
+    .season-cell.is-prep {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .season-cell.is-peak {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+    .season-cell.is-today {
+      outline: 2px solid var(--tertiary);
+      outline-offset: 2px;
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+    }
+    .section-desc {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Canopy Cards */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .card.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: space-between;
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .is-leaf-highlight .kpi-label {
+      color: var(--on-primary-container);
+      opacity: 0.88;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+      font-weight: 700;
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: 0;
+    }
+    .kpi-caption {
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin: 0;
+    }
+    .is-leaf-highlight .kpi-caption {
+      color: var(--on-primary-container);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background-color: var(--progress-track-bg);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+      width: 0%;
+    }
+
+    /* Asymmetric 2-column Layouts */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-balanced {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .field-select {
+      padding-right: 2rem;
+    }
+    .field-textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Walk Timer Panel */
+    .timer-box {
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .timer-display-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .timer-clock {
+      font-family: var(--font-mono);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .chip-btn {
+      min-height: 38px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: 0;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background-color: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+    .chip-btn.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Divider */
+    .soft-divider {
+      height: 1px;
+      background-color: var(--outline-variant);
+      border: 0;
+      margin: var(--space-md) 0;
+    }
+
+    /* Care Log List & Chart */
+    .chart-box {
+      width: 100%;
+      min-height: 190px;
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+    .log-list {
+      display: grid;
+      gap: var(--space-sm);
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .log-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+    }
+    .log-badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      background-color: var(--surface-container);
+    }
+    .log-badge-icon.is-walk { background-color: var(--primary-container); color: var(--on-primary-container); }
+    .log-badge-icon.is-meal { background-color: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .log-badge-icon.is-potty { background-color: var(--surface-container-high); color: var(--on-surface); }
+    .log-main {
+      display: grid;
+      gap: 2px;
+    }
+    .log-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+    .log-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .log-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .log-time {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background-color: var(--background);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+    .empty-state-title {
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .empty-state-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      max-width: 44ch;
+    }
+
+    /* Polaroid & Diary */
+    .segmented-control {
+      display: inline-flex;
+      background-color: var(--surface-container);
+      padding: 4px;
+      border-radius: var(--rounded);
+      gap: 4px;
+    }
+    .seg-btn {
+      min-height: 36px;
+      padding: 0 var(--space-md);
+      border: 0;
+      border-radius: 7px;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn.is-active {
+      background-color: var(--background);
+      color: var(--primary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .polaroid-preview-wrap {
+      display: grid;
+      justify-items: center;
+      padding: var(--space-sm) 0;
+    }
+    .polaroid-card {
+      background-color: var(--polaroid-frame);
+      border: 1px solid var(--polaroid-border);
+      border-radius: 10px;
+      padding: 12px 12px 16px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-sm);
+      width: 100%;
+      max-width: 310px;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .polaroid-card:hover {
+      transform: translateY(-2px);
+    }
+    .polaroid-photo-slot {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--surface-container);
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .polaroid-photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .polaroid-sticker {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-soft);
+    }
+    .polaroid-caption-area {
+      display: grid;
+      gap: 4px;
+    }
+    .polaroid-date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .polaroid-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+    .polaroid-body {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Fun Lab: MBTI & DNA */
+    .quiz-option-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--background);
+      cursor: pointer;
+      display: grid;
+      gap: 4px;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quiz-option-btn:hover {
+      background-color: var(--primary-container);
+      transform: translateY(-1px);
+    }
+    .quiz-option-btn.is-chosen {
+      background-color: var(--primary-container);
+      box-shadow: var(--focus-glow);
+    }
+    .mbti-result-card {
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .mbti-code {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .axis-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr) 72px;
+      gap: var(--space-sm);
+      align-items: center;
+      font-size: 0.8125rem;
+    }
+    .axis-bar {
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+      display: flex;
+    }
+    .axis-fill-left {
+      background-color: var(--primary);
+      height: 100%;
+    }
+    .axis-fill-right {
+      background-color: var(--tertiary);
+      height: 100%;
+    }
+
+    /* DNA Scanner & Stacked Bar */
+    .dna-scanner-stage {
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .dna-scanner-stage.is-scanning::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0%, var(--scan-beam) 50%, transparent 100%);
+      animation: scanSweep 0.9s var(--ease-in-out) infinite;
+      pointer-events: none;
+    }
+    @keyframes scanSweep {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+    .dna-stacked-bar {
+      width: 100%;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+      background-color: var(--surface-container);
+    }
+    .dna-segment {
+      height: 100%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .dna-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: var(--space-sm);
+    }
+    .dna-legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .dna-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    /* Growth Timeline */
+    .timeline-list {
+      display: grid;
+      gap: var(--space-md);
+      position: relative;
+      padding-left: var(--space-lg);
+    }
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background-color: var(--outline-variant);
+    }
+    .timeline-item {
+      position: relative;
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .timeline-node {
+      position: absolute;
+      left: calc(-1 * var(--space-lg) + 3px);
+      top: 18px;
+      width: 18px;
+      height: 18px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      border: 3px solid var(--surface-container-low);
+    }
+    .timeline-item:nth-child(even) .timeline-node {
+      background-color: var(--tertiary);
+    }
+    .timeline-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Inline status toast */
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .status-banner.is-visible { display: flex; }
+    .status-banner.is-success {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .status-banner.is-warning {
+      background-color: var(--warning-container);
+      color: var(--on-tertiary-container);
+    }
+    .status-banner.is-error {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Footer */
+    .app-footer {
+      border-top: var(--border-soft);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Utility visibility */
+    .is-hidden { display: none !important; }
+
+    /* Container query example on card wrappers */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 420px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive Mobile Breakpoint */
+    @media (max-width: 880px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-grid, .split-grid-balanced { grid-template-columns: 1fr; }
+      .profile-card { grid-template-columns: auto minmax(0, 1fr); }
+      .profile-edit-trigger { grid-column: 1 / -1; justify-self: start; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .profile-card { grid-template-columns: 1fr; text-align: left; }
+      .axis-row { grid-template-columns: 56px minmax(0, 1fr) 56px; font-size: 0.75rem; }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Header & Profile -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-block">
+          <p class="kicker">우리 집 댕댕이 일상 아카이브 · 멍뭉다이어리</p>
+          <h1 class="display-title">멍뭉다이어리 🐶</h1>
+          <p class="subtitle">오늘의 산책 시간, 배변·식사 기록, 폴라로이드 일기, 위트 있는 멍BTI·믹스견 유전자 추측과 성장 타임라인을 한곳에 차곡차곡 기록해 보세요.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-ochre" onclick="loadSamplePuppy()">
+            <i data-lucide="sparkles" class="btn-icon" aria-hidden="true"></i>
+            샘플 댕댕이(두부) 불러오기
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="exportDiaryCsv()">
+            <i data-lucide="download" class="btn-icon" aria-hidden="true"></i>
+            기록 CSV 내보내기
+          </button>
+          <button type="button" class="btn btn-danger-ghost" id="btn-reset-all" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" class="btn-icon" aria-hidden="true"></i>
+            초기화
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline status feedback banner (replaces alert/confirm) -->
+      <div id="global-status-banner" class="status-banner" role="status" aria-live="polite">
+        <span id="global-status-text"></span>
+        <button type="button" class="btn btn-sm btn-secondary" onclick="hideStatusBanner()">닫기</button>
+      </div>
+
+      <!-- Navigation pills -->
+      <nav class="section-nav" aria-label="섹션 바로가기">
+        <button type="button" class="nav-pill is-active" onclick="scrollToSection('tracker-section', this)">🐾 오늘 케어 트래커</button>
+        <button type="button" class="nav-pill" onclick="scrollToSection('diary-section', this)">📸 멍뭉 일기장</button>
+        <button type="button" class="nav-pill" onclick="scrollToSection('fun-lab-section', this)">🧬 멍BTI &amp; 유전자 랩</button>
+        <button type="button" class="nav-pill" onclick="scrollToSection('timeline-section', this)">🌱 성장 타임라인</button>
+      </nav>
+
+      <!-- Puppy Profile Card -->
+      <section class="profile-card" aria-label="반려견 프로필">
+        <div class="avatar-frame" id="profile-avatar-slot" aria-hidden="true"></div>
+        <div class="profile-meta">
+          <div class="profile-name-row">
+            <h2 class="profile-name" id="display-dog-name">우리 댕댕이</h2>
+            <span class="badge badge-leaf" id="display-dog-age-badge">프로필 설정 전</span>
+            <span class="badge badge-ochre" id="display-mbti-badge">멍BTI 미검사</span>
+            <span class="badge badge-loam" id="display-dna-badge">유전자 추측 전</span>
+          </div>
+          <div class="profile-stats-line">
+            <span id="display-dog-weight">현재 몸무게: — kg</span>
+            <span id="display-dog-goal">오늘 산책 목표: 60분</span>
+            <span id="display-dog-nickname">별명: 사랑둥이 막내</span>
+          </div>
+
+          <div id="profile-editor" class="profile-editor is-hidden">
+            <div class="field-group">
+              <label class="field-label" for="input-dog-name">댕댕이 이름</label>
+              <input class="field-input" id="input-dog-name" type="text" maxlength="20" placeholder="예: 두부">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-dog-months">나이 (개월 수)</label>
+              <input class="field-input" id="input-dog-months" type="number" min="1" max="240" step="1">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-dog-weight">몸무게 (kg)</label>
+              <input class="field-input" id="input-dog-weight" type="number" min="0.5" max="80" step="0.1">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-dog-goal">목표 산책 (분)</label>
+              <input class="field-input" id="input-dog-goal" type="number" min="10" max="240" step="5">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-dog-coat">모색</label>
+              <select class="field-select" id="input-dog-coat">
+                <option value="cream">크림 골드</option>
+                <option value="cheese">치즈 황구</option>
+                <option value="choco">초코 브라운</option>
+                <option value="white">포근한 백구</option>
+                <option value="spot">얼룩 바둑이</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-dog-ears">귀 모양</label>
+              <select class="field-select" id="input-dog-ears">
+                <option value="floppy">접힌 포근 귀</option>
+                <option value="pointy">쫑긋 세모 귀</option>
+                <option value="big">왕귀 코기 귀</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-dog-nickname">귀여운 별명</label>
+              <input class="field-input" id="input-dog-nickname" type="text" maxlength="24" placeholder="예: 간식 요정">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="saveProfile()">프로필 저장</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary profile-edit-trigger" id="btn-toggle-profile" onclick="toggleProfileEditor()">
+          <i data-lucide="sliders-horizontal" class="btn-icon" aria-hidden="true"></i>
+          프로필 꾸미기
+        </button>
+      </section>
+
+      <!-- Canopy Weekly Phenology / Walk Rhythm Strip -->
+      <div class="season-strip" aria-label="이번 주 산책 달성 스트립">
+        <div class="season-label">
+          <i data-lucide="calendar-heart" class="btn-icon" aria-hidden="true"></i>
+          <span id="weekly-streak-summary">이번 주 산책 리듬 · 요일을 눌러 기록 요약 보기</span>
+        </div>
+        <div class="season-cells" id="weekly-strip-cells"></div>
+      </div>
+    </header>
+
+    <!-- Section 1: Daily Care Tracker -->
+    <section id="tracker-section" class="section-block" aria-labelledby="tracker-heading">
+      <div class="section-head">
+        <div>
+          <p class="kicker">DAILY CARE TRACKER</p>
+          <h2 class="section-title" id="tracker-heading">오늘 산책 시간 및 배변·식사 기록</h2>
+          <p class="section-desc">실시간 산책 타이머로 발걸음을 재고, 밥·물·간식과 배변 컨디션을 터치 한 번으로 남기세요.</p>
+        </div>
+      </div>
+
+      <!-- 4 KPI Tiles (1st is Canopy pale-leaf highlight) -->
+      <div class="kpi-grid">
+        <article class="card is-leaf-highlight kpi-card">
+          <p class="kpi-label">오늘 총 산책 시간</p>
+          <p class="kpi-value" id="kpi-walk-minutes">0분</p>
+          <div>
+            <p class="kpi-caption" id="kpi-walk-caption">목표 60분 중 0% · 예상 0.0 km</p>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="walk-progress-bar-wrap">
+              <div class="progress-fill" id="walk-progress-fill"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card kpi-card">
+          <p class="kpi-label">식사 &amp; 물 마시기</p>
+          <p class="kpi-value" id="kpi-meal-summary">0끼 · 0ml</p>
+          <p class="kpi-caption" id="kpi-meal-caption">간식 0회 · 사료 0g 급여</p>
+        </article>
+
+        <article class="card kpi-card">
+          <p class="kpi-label">배변 컨디션</p>
+          <p class="kpi-value" id="kpi-potty-summary">쉬야 0 · 응가 0</p>
+          <p class="kpi-caption" id="kpi-potty-caption">오늘 첫 배변 기록을 기다려요</p>
+        </article>
+
+        <article class="card kpi-card">
+          <p class="kpi-label">오늘의 케어 점수</p>
+          <p class="kpi-value" id="kpi-care-score">0점</p>
+          <p class="kpi-caption" id="kpi-care-caption">첫 산책·식사로 점수를 올려요</p>
+        </article>
+      </div>
+
+      <div class="split-grid">
+        <!-- Left: Walk Timer + Quick Loggers -->
+        <div class="card is-interactive card-wrapper">
+          <h3 class="section-title" style="font-size: var(--subhead-size); margin-bottom: var(--space-md);">산책 타이머 &amp; 빠른 케어 기록</h3>
+
+          <!-- Walk Stopwatch -->
+          <div class="timer-box">
+            <div class="timer-display-row">
+              <div>
+                <p class="kpi-label">실시간 산책 스톱워치</p>
+                <div class="timer-clock" id="walk-timer-clock">00:00</div>
+              </div>
+              <div class="header-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-timer-toggle" onclick="toggleWalkTimer()">
+                  <i data-lucide="play" class="btn-icon" aria-hidden="true"></i>
+                  산책 시작
+                </button>
+                <button type="button" class="btn btn-ochre btn-sm" id="btn-timer-save" onclick="saveWalkFromTimer()" disabled>
+                  완료 저장
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p class="field-label" style="margin: 0 0 var(--space-xs);">산책 시간 빠른 추가</p>
+              <div class="quick-chips">
+                <button type="button" class="chip-btn" onclick="addQuickWalk(15, `동네 한 바퀴 냄새 산책`)">+15분 동네 산책</button>
+                <button type="button" class="chip-btn" onclick="addQuickWalk(30, `공원 잔디밭 산책`)">+30분 공원 산책</button>
+                <button type="button" class="chip-btn" onclick="addQuickWalk(60, `대운동장 전력 질주`)">+60분 대운동장</button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field-group">
+                <label class="field-label" for="input-custom-walk">직접 산책 시간 입력 (분)</label>
+                <input class="field-input" id="input-custom-walk" type="number" min="1" max="300" value="20">
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="addCustomWalk()">산책 기록</button>
+            </div>
+          </div>
+
+          <hr class="soft-divider">
+
+          <!-- Meal & Water Logger -->
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="input-meal-type">식사 / 음수 종류</label>
+                <select class="field-select" id="input-meal-type">
+                  <option value="meal">사료 한 끼 (g)</option>
+                  <option value="snack">맛있는 간식 (개)</option>
+                  <option value="water">신선한 물 (ml)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-meal-amount">양 (숫자 입력)</label>
+                <input class="field-input" id="input-meal-amount" type="number" min="1" max="2000" value="80">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field-group">
+                <label class="field-label" for="input-meal-note">식사 메모 (선택)</label>
+                <input class="field-input" id="input-meal-note" type="text" maxlength="40" placeholder="예: 닭가슴살 토핑 싹싹 비움">
+              </div>
+              <button type="button" class="btn btn-primary" onclick="addMealOrWater()">식사·물 저장</button>
+            </div>
+            <div class="quick-chips">
+              <button type="button" class="chip-btn" onclick="quickMeal('meal', 80, `아침 사료 완그릇`)">🍚 사료 80g</button>
+              <button type="button" class="chip-btn" onclick="quickMeal('water', 100, `시원한 물 벌컥벌컥`)">💧 물 100ml</button>
+              <button type="button" class="chip-btn" onclick="quickMeal('snack', 1, `동결건조 간식 1개`)">🦴 간식 1개</button>
+            </div>
+          </div>
+
+          <hr class="soft-divider">
+
+          <!-- Potty Logger -->
+          <div style="display: grid; gap: var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="select-potty-condition">배변 상태 선택</label>
+              <select class="field-select" id="select-potty-condition">
+                <option value="황금변 (매우 건강)">황금변 (매우 건강)</option>
+                <option value="보통 (양호함)">보통 (양호함)</option>
+                <option value="조금 묽음 (관찰 필요)">조금 묽음 (관찰 필요)</option>
+                <option value="단단함 (수분 보충 필요)">단단함 (수분 보충 필요)</option>
+              </select>
+            </div>
+            <div class="quick-chips">
+              <button type="button" class="btn btn-secondary" onclick="addPottyLog('pee')">💧 쉬야 완료 기록</button>
+              <button type="button" class="btn btn-ochre" onclick="addPottyLog('poop')">💩 응가 완료 기록</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Weekly Chart + Today's Care Feed -->
+        <div class="card" style="display: grid; gap: var(--space-md);">
+          <div class="chart-box">
+            <div class="chart-header">
+              <span>이번 주 요일별 산책 시간 (분)</span>
+              <span class="badge badge-leaf" id="chart-goal-badge">목표 60분</span>
+            </div>
+            <div id="weekly-walk-chart" style="min-height: 150px;"></div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <h3 class="section-title" style="font-size: var(--subhead-size);">오늘의 케어 타임라인</h3>
+            <span class="badge badge-loam" id="today-log-count">0건</span>
+          </div>
+
+          <div id="today-log-list" class="log-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Puppy Diary & Photo Upload Simulation -->
+    <section id="diary-section" class="section-block" aria-labelledby="diary-heading">
+      <div class="section-head">
+        <div>
+          <p class="kicker">POLAROID PUPPY DIARY</p>
+          <h2 class="section-title" id="diary-heading">강아지 일기 &amp; 폴라로이드 사진 업로드</h2>
+          <p class="section-desc">오늘의 장면을 폴라로이드 스냅샷 스튜디오로 꾸미거나, 내 사진 파일을 바로 올려 감성 일기 카드로 남겨보세요.</p>
+        </div>
+        <div class="segmented-control" role="tablist" aria-label="사진 입력 방식 선택">
+          <button type="button" class="seg-btn is-active" id="btn-photo-mode-studio" onclick="setPhotoMode('studio')">🎨 스냅샷 스튜디오</button>
+          <button type="button" class="seg-btn" id="btn-photo-mode-upload" onclick="setPhotoMode('upload')">📷 내 사진 미리보기</button>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <!-- Left: Diary Composer + Live Polaroid Preview -->
+        <div class="card is-interactive card-wrapper" style="display: grid; gap: var(--space-md);">
+          <div class="polaroid-preview-wrap">
+            <div class="polaroid-card">
+              <div class="polaroid-photo-slot" id="polaroid-preview-slot"></div>
+              <div class="polaroid-caption-area">
+                <div class="polaroid-date">
+                  <span id="preview-diary-date">2026-11-27</span>
+                  <span id="preview-diary-mood">신남 최고조</span>
+                </div>
+                <p class="polaroid-title" id="preview-diary-title">오늘의 작은 발자국</p>
+                <p class="polaroid-body" id="preview-diary-text">여기에 오늘 댕댕이와 나눈 특별한 이야기가 적혀요.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Studio Mode Controls -->
+          <div id="photo-studio-controls" style="display: grid; gap: var(--space-sm);">
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="select-scene">배경 장소</label>
+                <select class="field-select" id="select-scene" onchange="updateDiaryPreview()">
+                  <option value="park">햇살 가득 잔디 공원</option>
+                  <option value="sunset">노을 진 강변 산책길</option>
+                  <option value="room">포근한 거실 이불 위</option>
+                  <option value="rain">비 온 뒤 상쾌한 풀밭</option>
+                  <option value="kitchen">간식 기다리는 주방 앞</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="select-pose">댕댕이 표정·포즈</label>
+                <select class="field-select" id="select-pose" onchange="updateDiaryPreview()">
+                  <option value="happy">해맑게 혀 빼꼼</option>
+                  <option value="curious">고개 갸우뚱 호기심</option>
+                  <option value="sleepy">눈 감고 꿀잠 코~</option>
+                  <option value="zoom">신나서 껑충 점프</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="select-sticker">폴라로이드 스티커</label>
+              <select class="field-select" id="select-sticker" onchange="updateDiaryPreview()">
+                <option value="🐾 산책왕">🐾 산책왕</option>
+                <option value="🦴 간식요정">🦴 간식요정</option>
+                <option value="✨ 오늘의 모델">✨ 오늘의 모델</option>
+                <option value="💤 낮잠천재">💤 낮잠천재</option>
+                <option value="💖 집사 껌딱지">💖 집사 껌딱지</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Local File Upload Mode Controls -->
+          <div id="photo-upload-controls" class="is-hidden" style="display: grid; gap: var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="input-photo-file">내 기기에서 강아지 사진 선택 (로컬 미리보기)</label>
+              <input class="field-input" id="input-photo-file" type="file" accept="image/*" onchange="handlePhotoFileSelect(this)">
+            </div>
+            <p class="subtitle" style="font-size: 0.8125rem;">
+              선택한 사진은 현재 화면에서 폴라로이드로 즉시 미리보기 됩니다. 기록 저장 시에는 용량 경량화를 위해 선택한 스냅샷 일러스트 장면으로 보관돼요.
+            </p>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="input-diary-title">일기 한 줄 제목</label>
+              <input class="field-input" id="input-diary-title" type="text" maxlength="32" placeholder="예: 낙엽 밟으며 폭풍 킁킁" oninput="updateDiaryPreview()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="select-diary-mood">오늘의 기분</label>
+              <select class="field-select" id="select-diary-mood" onchange="updateDiaryPreview()">
+                <option value="신남 최고조">신남 최고조</option>
+                <option value="나른한 낮잠">나른한 낮잠</option>
+                <option value="간식 째려봄">간식 째려봄</option>
+                <option value="산책 가자 눈빛">산책 가자 눈빛</option>
+                <option value="집사 껌딱지">집사 껌딱지</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-diary-content">오늘의 일기 내용</label>
+            <textarea class="field-textarea" id="input-diary-content" maxlength="220" placeholder="오늘 우리 댕댕이가 보여준 귀여운 행동을 적어보세요." oninput="updateDiaryPreview()"></textarea>
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="saveDiaryEntry()">
+            <i data-lucide="camera" class="btn-icon" aria-hidden="true"></i>
+            폴라로이드 일기 저장하기
+          </button>
+        </div>
+
+        <!-- Right: Polaroid Album Grid -->
+        <div class="card" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 class="section-title" style="font-size: var(--subhead-size);">우리 댕댕이 폴라로이드 앨범</h3>
+            <span class="badge badge-ochre" id="diary-count-badge">0장</span>
+          </div>
+          <div id="diary-album-grid" class="album-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Fun Lab (Dog MBTI & Mix-Breed DNA Guesser) -->
+    <section id="fun-lab-section" class="section-block" aria-labelledby="fun-lab-heading">
+      <div class="section-head">
+        <div>
+          <p class="kicker">WAGGING PERSONALITY &amp; DNA LAB</p>
+          <h2 class="section-title" id="fun-lab-heading">위트 있는 멍BTI 테스트 &amp; 믹스견 유전자 추측기</h2>
+          <p class="section-desc">사소한 습관으로 알아보는 우리 집 댕댕이 성격 유형과, 생김새·특기 기반 재미용 믹스견 유전자 배합 리포트!</p>
+        </div>
+        <div class="segmented-control" role="tablist" aria-label="재미 랩 도구 전환">
+          <button type="button" class="seg-btn is-active" id="btn-lab-mbti" onclick="switchFunLab('mbti')">🧠 멍BTI 8문항 테스트</button>
+          <button type="button" class="seg-btn" id="btn-lab-dna" onclick="switchFunLab('dna')">🧬 믹스견 유전자 추측</button>
+        </div>
+      </div>
+
+      <!-- Panel A: Dog MBTI Test -->
+      <div id="lab-panel-mbti" class="split-grid-balanced">
+        <div class="card is-interactive" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="badge badge-leaf" id="mbti-progress-badge">1 / 8 문항</span>
+            <button type="button" class="btn btn-sm btn-secondary" onclick="restartMbtiQuiz()">처음부터 다시</button>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="mbti-progress-fill" style="width: 12.5%;"></div>
+          </div>
+          <h3 class="section-title" id="mbti-question-title" style="font-size: var(--subhead-size);">문항을 불러오는 중…</h3>
+          <div id="mbti-options-wrap" style="display: grid; gap: var(--space-sm);"></div>
+          <div style="display: flex; justify-content: space-between; gap: var(--space-sm);">
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-mbti-prev" onclick="prevMbtiQuestion()">이전 문항</button>
+            <span class="subtitle" style="font-size: 0.8125rem;" id="mbti-hint-text">직관적으로 가장 가까운 보기를 눌러주세요</span>
+          </div>
+        </div>
+
+        <div class="card" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 class="section-title" style="font-size: var(--subhead-size);">멍BTI 성격 리포트</h3>
+            <span class="badge badge-ochre">재미용 성격 분석</span>
+          </div>
+          <div id="mbti-result-container"></div>
+        </div>
+      </div>
+
+      <!-- Panel B: Mix-Breed DNA Guesser -->
+      <div id="lab-panel-dna" class="split-grid-balanced is-hidden">
+        <div class="card is-interactive" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+            <span class="badge badge-ochre">※ 재미로 보는 시뮬레이션 (의학·유전학적 진단 아님)</span>
+            <button type="button" class="btn btn-sm btn-primary" onclick="runDnaScanSimulation()">
+              <i data-lucide="scan-face" class="btn-icon" aria-hidden="true"></i>
+              외형 스캔 시뮬레이션
+            </button>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="dna-ear">귀 모양 특징</label>
+              <select class="field-select" id="dna-ear" onchange="calculateDnaBlend()">
+                <option value="pointy">쫑긋 선 세모귀</option>
+                <option value="floppy">반접힌 포근한 귀</option>
+                <option value="droopy">축 처진 큰 귀</option>
+                <option value="radar">레이더처럼 큰 왕귀</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="dna-body">체형 &amp; 다리 비율</label>
+              <select class="field-select" id="dna-body" onchange="calculateDnaBlend()">
+                <option value="balanced">균형 잡힌 중·소형 체격</option>
+                <option value="long">허리 길고 짧은 숏다리</option>
+                <option value="fluffy">동글동글 솜사탕 체형</option>
+                <option value="athletic">늘씬한 단거리 스프린터</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="dna-coat">털 질감 &amp; 무늬</label>
+              <select class="field-select" id="dna-coat" onchange="calculateDnaBlend()">
+                <option value="double">풍성한 이중모 (황구/백구)</option>
+                <option value="curly">보송보송 곱슬거리는 털</option>
+                <option value="eyebrow">눈썹 점이 있는 네눈박이</option>
+                <option value="sleek">매끈하고 윤기 나는 단모</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="dna-talent">타고난 핵심 특기</label>
+              <select class="field-select" id="dna-talent" onchange="calculateDnaBlend()">
+                <option value="guard">현관문 1등 마중 &amp; 충성심</option>
+                <option value="fetch">공 물어오기 무한 반복</option>
+                <option value="blanket">이불 속 굴 파기 장인</option>
+                <option value="food">간식 봉지 소리 1km 감지</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-ochre" onclick="saveDnaToProfile()">
+            <i data-lucide="dna" class="btn-icon" aria-hidden="true"></i>
+            이 유전자 배합 프로필에 저장하기
+          </button>
+        </div>
+
+        <div class="card" style="display: grid; gap: var(--space-md);">
+          <div class="dna-scanner-stage" id="dna-scanner-stage">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <h3 class="section-title" style="font-size: var(--subhead-size);" id="dna-headline">추정 믹스견 유전자 배합</h3>
+              <span class="badge badge-leaf" id="dna-status-pill">실시간 분석</span>
+            </div>
+            <div class="dna-stacked-bar" id="dna-stacked-bar"></div>
+            <div class="dna-legend" id="dna-legend"></div>
+            <p id="dna-witty-summary" style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Puppy Growth Timeline -->
+    <section id="timeline-section" class="section-block" aria-labelledby="timeline-heading">
+      <div class="section-head">
+        <div>
+          <p class="kicker">GROWTH MILESTONE TIMELINE</p>
+          <h2 class="section-title" id="timeline-heading">귀여운 댕댕이 성장 타임라인</h2>
+          <p class="section-desc">작은 발바닥에서 어엿한 산책 메이트가 되기까지, 개월 수별 몸무게 변화와 소중한 첫 순간들을 기록하세요.</p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <!-- Left: Weight Curve + Add Milestone Form -->
+        <div class="card is-interactive" style="display: grid; gap: var(--space-md);">
+          <div class="chart-box">
+            <div class="chart-header">
+              <span>성장 몸무게 추이 (kg)</span>
+              <span class="badge badge-ochre" id="growth-latest-weight">기록 대기</span>
+            </div>
+            <div id="growth-weight-chart" style="min-height: 160px;"></div>
+          </div>
+
+          <h3 class="section-title" style="font-size: var(--subhead-size);">새 성장 마일스톤 추가</h3>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="input-ms-months">개월 수</label>
+              <input class="field-input" id="input-ms-months" type="number" min="1" max="240" value="3">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-ms-weight">당시 몸무게 (kg)</label>
+              <input class="field-input" id="input-ms-weight" type="number" min="0.2" max="80" step="0.1" value="2.8">
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="input-ms-title">성장 이벤트 제목</label>
+              <input class="field-input" id="input-ms-title" type="text" maxlength="32" placeholder="예: 우리 집에 처음 온 날">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="select-ms-icon">기념 아이콘</label>
+              <select class="field-select" id="select-ms-icon">
+                <option value="🏡 첫 만남">🏡 첫 만남</option>
+                <option value="💉 예방접종">💉 예방접종</option>
+                <option value="🐾 첫 산책">🐾 첫 산책</option>
+                <option value="🦷 이갈이 완료">🦷 이갈이 완료</option>
+                <option value="🎂 생일 파티">🎂 생일 파티</option>
+                <option value="🎓 개인기 성공">🎓 개인기 성공</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="input-ms-note">성장 메모</label>
+            <input class="field-input" id="input-ms-note" type="text" maxlength="80" placeholder="예: 처음엔 현관문 뒤에서 빼꼼 쳐다보다가 간식 먹고 바로 쿨쿨 잤어요.">
+          </div>
+          <button type="button" class="btn btn-primary" onclick="addMilestone()">타임라인에 순간 추가</button>
+        </div>
+
+        <!-- Right: Growth Timeline Feed -->
+        <div class="card" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 class="section-title" style="font-size: var(--subhead-size);">우리 댕댕이 성장 발자국</h3>
+            <span class="badge badge-leaf" id="milestone-count-badge">0개 순간</span>
+          </div>
+          <div id="growth-timeline-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span>멍뭉다이어리 🐶 · 따뜻한 반려견 라이프 트래커 (모든 기록은 작업 공간에 자동 저장됩니다)</span>
+      <span>멍BTI 및 믹스견 유전자 추측 기능은 재미를 위한 시뮬레이션이며 수의학적 진단이 아닙니다.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ==============================
+    // Data Dictionaries (Backticks for safety)
+    // ==============================
+    const DAY_LABELS = [`월`, `화`, `수`, `목`, `금`, `토`, `일`];
+
+    const MBTI_QUESTIONS = [
+      {
+        axis: `EI`,
+        title: `초인종이 "딩동!" 하고 울렸을 때 우리 댕댕이는?`,
+        a: { val: `E`, label: `A. 문 앞으로 달려가 꼬리 프로펠러를 돌리며 누군지 반긴다`, sub: `방문자 = 나랑 놀아줄 새로운 친구!` },
+        b: { val: `I`, label: `B. 집사 다리 뒤나 소파 구석에서 상황 파악부터 한다`, sub: `낯선 기척엔 신중한 관찰이 필수` }
+      },
+      {
+        axis: `EI`,
+        title: `산책 중 멀리서 다른 강아지가 걸어온다면?`,
+        a: { val: `E`, label: `A. 반가워서 낑낑거리며 먼저 다가가 인사를 시도한다`, sub: `동네 강아지들은 모두 내 친구` },
+        b: { val: `I`, label: `B. 슬쩍 냄새만 맡고 바로 내 갈 길(풀냄새)을 간다`, sub: `인사는 짧게, 킁킁이가 더 중요해` }
+      },
+      {
+        axis: `SN`,
+        title: `집사가 간식을 손에 쥐고 안 줄 때 반응은?`,
+        a: { val: `S`, label: `A. 아는 개인기(앉아·손·엎드려)를 빛의 속도로 총동원한다`, sub: `확실한 보상엔 검증된 스킬이 최고` },
+        b: { val: `N`, label: `B. 고개를 갸우뚱하며 집사 표정과 숨긴 다른 손을 스캔한다`, sub: `이건 분명 더 큰 트릭이 숨어 있어…` }
+      },
+      {
+        axis: `SN`,
+        title: `새로운 노즈워크 장난감을 선물 받았을 때!`,
+        a: { val: `S`, label: `A. 코로 하나하나 정석대로 킁킁거리며 꼼꼼히 찾아낸다`, sub: `정직한 노동 끝에 얻는 간식의 맛` },
+        b: { val: `N`, label: `B. 통째로 들어 올려 흔들거나 뒤집어서 한 번에 털어낸다`, sub: `고정관념을 깨는 천재적 우회 공략` }
+      },
+      {
+        axis: `FT`,
+        title: `집사가 속상해서 훌쩍거리고 있을 때 우리 댕댕이는?`,
+        a: { val: `F`, label: `A. 조용히 다가와 턱을 괴고 눈을 맞추며 얼굴을 핥아준다`, sub: `집사 슬퍼하지 마, 내가 옆에 있잖아` },
+        b: { val: `T`, label: `B. 일단 장난감을 물고 와서 "이거 던지면 기분 풀릴 걸?" 한다`, sub: `해결책은 오직 신나는 공놀이뿐` }
+      },
+      {
+        axis: `FT`,
+        title: `사고 치고 혼날 것 같은 분위기가 감지되면?`,
+        a: { val: `F`, label: `A. 귀를 뒤로 젖히고 세상 불쌍한 눈빛으로 미안함을 어필한다`, sub: `이미 마음 약해진 집사 마음 공략` },
+        b: { val: `T`, label: `B. 모른 척 딴청 피우며 슬금슬금 방으로 퇴장한다`, sub: `현장에 없었던 일로 자연스럽게 무마` }
+      },
+      {
+        axis: `JP`,
+        title: `매일 가던 산책 시간이 10분 늦어졌을 때!`,
+        a: { val: `J`, label: `A. 현관문 앞에서 정확히 시계처럼 집사를 쳐다보며 재촉한다`, sub: `7시 산책 약속은 칼같이 지켜야죠` },
+        b: { val: `P`, label: `B. 그냥 이불 위에서 좀 더 뒹굴다가 줄 챙기면 바로 일어난다`, sub: `오늘 산책은 오늘의 기분에 따라~` }
+      },
+      {
+        axis: `JP`,
+        title: `산책길 갈림길 앞에 섰을 때 우리 댕댕이의 선택은?`,
+        a: { val: `J`, label: `A. 늘 가던 최애 코스로 망설임 없이 앞장서서 걸어간다`, sub: `익숙한 전봇대 루트가 가장 편안해` },
+        b: { val: `P`, label: `B. 그날 바람 따라 냄새 따라 새로운 골목길로 돌진한다`, sub: `모험 없인 진정한 산책이라 할 수 없지!` }
+      }
+    ];
+
+    const MBTI_PROFILES = {
+      ENFP: { title: `산책길 핵인싸 에너자이저`, jab: `"집사야, 오늘 나랑 3시간만 더 걸으면 안 돼? 발바닥 아직 멀쩡한데!"`, play: `새로운 공원 탐험 & 친구들과 터그 놀이` },
+      ENFJ: { title: `모두의 기분을 살피는 다정 반장`, jab: `"집사 오늘 표정이 어두운데? 내가 뽀뽀 10번 해줄게!"`, play: `집사와 눈 맞추며 숨바꼭질하기` },
+      ENTP: { title: `규칙을 연구하는 장꾸 천재`, jab: `"울타리 잠금장치? 어제 대충 어떻게 여는지 감 잡았어."`, play: `고난도 퍼즐 노즈워크 & 새 개인기` },
+      ENTJ: { title: `우리 집 실질적 서열 1위`, jab: `"간식 배급 시간이 2분 지났습니다. 빠른 조치 부탁해요."`, play: `원반 던지기 & 목표 지점 빠르게 가져오기` },
+      ESFP: { title: `웃음 바이러스 댄싱 머신`, jab: `"카메라 켰어? 나 지금 제일 귀여운 각도 잡았어!"`, play: `간식 보상 개인기 쇼 & 물장구` },
+      ESFJ: { title: `집사 껌딱지 살림 보좌관`, jab: `"집사 화장실 갈 때도 내가 지켜줄게! 문 열려 있어도 안심해."`, play: `온 가족 모여 앉아 빗질 & 마사지` },
+      ESTP: { title: `바람을 가르는 야생 스릴러`, jab: `"저 비둘기 지금 잡으러 가도 되지? 아, 줄 때문에 아쉽네!"`, play: `오프리쉬 운동장 전력 질주` },
+      ESTJ: { title: `칼같은 루틴의 산책 보안관`, jab: `"매일 같은 시간, 같은 나무에 도장 찍어야 하루가 완성돼."`, play: `정해진 코스로 파워 워킹` },
+      INFP: { title: `창밖을 바라보는 감성 시인`, jab: `"오늘 노을 색깔이 꼭 내가 좋아하는 고구마 말랭이 같네…"`, play: `조용한 숲길 느긋한 냄새 산책` },
+      INFJ: { title: `눈빛으로 대화하는 영혼의 단짝`, jab: `"말 안 해도 다 알아. 나도 집사 마음속 1순위 맞지?"`, play: `나란히 누워 잔잔한 교감 타임` },
+      INTP: { title: `이불 속 고독한 철학자`, jab: `"간식이란 무엇인가… 왜 봉지 안에는 항상 절반만 들어 있을까?"`, play: `혼자 곰곰이 푸는 간식볼 굴리기` },
+      INTJ: { title: `효율 최우선 전략가 댕댕이`, jab: `"개인기 3개 연속보다 제일 쉬운 '손' 한 번에 간식 받는 게 이득이지."`, play: `클리커 트레이닝 & 정확한 방향 지시` },
+      ISFP: { title: `이불 밖은 위험해 예술가`, jab: `"산책 좋긴 한데… 이 따뜻한 전기장판이 나를 놓아주지 않아."`, play: `햇살 드는 창가에서 포근한 낮잠` },
+      ISFJ: { title: `조용히 집을 지키는 수호 천사`, jab: `"집사 발 시려울까 봐 내가 양말 한 짝 물어왔어."`, play: `부드러운 인형 안고 휴식하기` },
+      ISTP: { title: `쿨내 진동 시크한 고양이과 강아지`, jab: `"부르면 한 번쯤 쳐다봐 줄게. 근데 꼭 가야 하는 건 아니지?"`, play: `스스로 사냥하듯 터그 장난감 흔들기` },
+      ISTJ: { title: `모범생 기질의 바른생활 댕댕이`, jab: `"배변 패드 정중앙 명중! 오늘도 완벽한 하루였어."`, play: `규칙적인 하루 2회 산책 & 장난감 정리` }
+    };
+
+    const SCENE_MAP = {
+      park: { label: `햇살 가득 잔디 공원`, bg: `var(--scene-park-sky)`, ground: `var(--scene-park-hill)` },
+      sunset: { label: `노을 진 강변 산책길`, bg: `var(--scene-sunset-sky)`, ground: `var(--scene-sunset-river)` },
+      room: { label: `포근한 거실 이불 위`, bg: `var(--scene-room-wall)`, ground: `var(--scene-room-rug)` },
+      rain: { label: `비 온 뒤 상쾌한 풀밭`, bg: `var(--scene-rain-sky)`, ground: `var(--scene-rain-grass)` },
+      kitchen: { label: `간식 기다리는 주방 앞`, bg: `var(--scene-kitchen-wall)`, ground: `var(--scene-kitchen-tile)` }
+    };
+
+    // ==============================
+    // Default Empty State Factory
+    // ==============================
+    function createEmptyState() {
+      return {
+        profile: {
+          name: `우리 댕댕이`,
+          months: 0,
+          weight: 0,
+          goalMinutes: 60,
+          coat: `cream`,
+          ears: `floppy`,
+          nickname: `사랑둥이 막내`
+        },
+        weeklyWalks: [0, 0, 0, 0, 0, 0, 0],
+        todayLogs: [],
+        diaryEntries: [],
+        mbtiAnswers: {},
+        mbtiResult: null,
+        dnaSelection: {
+          ear: `pointy`,
+          body: `balanced`,
+          coat: `double`,
+          talent: `guard`
+        },
+        dnaResult: null,
+        milestones: []
+      };
+    }
+
+    let appState = createEmptyState();
+    let activePhotoMode = `studio`;
+    let sessionUploadedPhotoUrl = null;
+    let walkTimerInterval = null;
+    let walkTimerSeconds = 0;
+    let walkTimerRunning = false;
+    let currentMbtiIdx = 0;
+
+    // ==============================
+    // Safe Storage Bridge (notebookAppApi)
+    // ==============================
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = mergeWithDefaults(saved);
+          }
+        }
+      } catch (err) {
+        console.warn(`Failed to load saved state:`, err);
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.warn(`Failed to persist state:`, err);
+      }
+    }
+
+    function mergeWithDefaults(saved) {
+      const base = createEmptyState();
+      return {
+        profile: Object.assign({}, base.profile, saved.profile || {}),
+        weeklyWalks: Array.isArray(saved.weeklyWalks) && saved.weeklyWalks.length === 7 ? saved.weeklyWalks : base.weeklyWalks,
+        todayLogs: Array.isArray(saved.todayLogs) ? saved.todayLogs : [],
+        diaryEntries: Array.isArray(saved.diaryEntries) ? saved.diaryEntries : [],
+        mbtiAnswers: saved.mbtiAnswers && typeof saved.mbtiAnswers === `object` ? saved.mbtiAnswers : {},
+        mbtiResult: saved.mbtiResult || null,
+        dnaSelection: Object.assign({}, base.dnaSelection, saved.dnaSelection || {}),
+        dnaResult: saved.dnaResult || null,
+        milestones: Array.isArray(saved.milestones) ? saved.milestones : []
+      };
+    }
+
+    // ==============================
+    // Status Banner & Navigation
+    // ==============================
+    function showStatusBanner(message, tone) {
+      const banner = document.getElementById(`global-status-banner`);
+      const text = document.getElementById(`global-status-text`);
+      if (!banner || !text) return;
+      banner.className = `status-banner is-visible is-${tone || 'success'}`;
+      text.textContent = message;
+    }
+
+    function hideStatusBanner() {
+      const banner = document.getElementById(`global-status-banner`);
+      if (banner) banner.className = `status-banner`;
+    }
+
+    function scrollToSection(id, btn) {
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      document.querySelectorAll(`.nav-pill`).forEach((pill) => pill.classList.remove(`is-active`));
+      if (btn) btn.classList.add(`is-active`);
+    }
+
+    // ==============================
+    // Cute Vector Puppy SVG Generator
+    // ==============================
+    function getCoatPalette(coatKey) {
+      if (coatKey === `cheese`) return { main: `var(--coat-cheese)`, shade: `var(--coat-cheese-shade)`, spot: false };
+      if (coatKey === `choco`) return { main: `var(--coat-choco)`, shade: `var(--coat-choco-shade)`, spot: false };
+      if (coatKey === `white`) return { main: `var(--coat-white)`, shade: `var(--coat-white-shade)`, spot: false };
+      if (coatKey === `spot`) return { main: `var(--coat-white)`, shade: `var(--coat-white-shade)`, spot: true };
+      return { main: `var(--coat-cream)`, shade: `var(--coat-cream-shade)`, spot: false };
+    }
+
+    function buildPuppySvg(options) {
+      const coat = getCoatPalette(options.coat || `cream`);
+      const ears = options.ears || `floppy`;
+      const pose = options.pose || `happy`;
+
+      let earSvg = ``;
+      if (ears === `pointy`) {
+        earSvg = `
+          <polygon points="30,36 44,12 52,36" fill="${coat.shade}" />
+          <polygon points="90,36 76,12 68,36" fill="${coat.shade}" />
+        `;
+      } else if (ears === `big`) {
+        earSvg = `
+          <ellipse cx="32" cy="24" rx="11" ry="18" transform="rotate(-18 32 24)" fill="${coat.shade}" />
+          <ellipse cx="88" cy="24" rx="11" ry="18" transform="rotate(18 88 24)" fill="${coat.shade}" />
+        `;
+      } else {
+        earSvg = `
+          <ellipse cx="28" cy="48" rx="10" ry="18" transform="rotate(14 28 48)" fill="${coat.shade}" />
+          <ellipse cx="92" cy="48" rx="10" ry="18" transform="rotate(-14 92 48)" fill="${coat.shade}" />
+        `;
+      }
+
+      const spotSvg = coat.spot
+        ? `<circle cx="44" cy="48" r="10" fill="var(--coat-spot)" opacity="0.85" />`
+        : ``;
+
+      let eyesSvg = `
+        <circle cx="46" cy="50" r="4" fill="var(--puppy-nose)" />
+        <circle cx="74" cy="50" r="4" fill="var(--puppy-nose)" />
+        <circle cx="47.5" cy="48.5" r="1.3" fill="var(--polaroid-frame)" />
+        <circle cx="75.5" cy="48.5" r="1.3" fill="var(--polaroid-frame)" />
+      `;
+      if (pose === `sleepy`) {
+        eyesSvg = `
+          <path d="M40 50 Q46 55 52 50" stroke="var(--puppy-nose)" stroke-width="2.8" fill="none" stroke-linecap="round" />
+          <path d="M68 50 Q74 55 80 50" stroke="var(--puppy-nose)" stroke-width="2.8" fill="none" stroke-linecap="round" />
+        `;
+      }
+
+      const mouthSvg = pose === `happy` || pose === `zoom`
+        ? `
+          <path d="M53 63 Q60 69 67 63" stroke="var(--puppy-nose)" stroke-width="2.4" fill="none" stroke-linecap="round" />
+          <path d="M56 66 Q60 76 64 66 Z" fill="var(--puppy-tongue)" />
+        `
+        : `<path d="M54 64 Q60 68 66 64" stroke="var(--puppy-nose)" stroke-width="2.4" fill="none" stroke-linecap="round" />`;
+
+      const headTransform = pose === `curious` ? `transform="rotate(-8 60 56)"` : pose === `zoom` ? `transform="translate(0 -4)"` : ``;
+
+      return `
+        <svg viewBox="0 0 120 110" width="100%" height="100%" aria-hidden="true">
+          <g ${headTransform}>
+            <rect x="40" y="72" width="40" height="28" rx="14" fill="${coat.main}" />
+            <rect x="43" y="74" width="34" height="7" rx="3.5" fill="var(--primary)" />
+            <circle cx="60" cy="83" r="4" fill="var(--puppy-tag)" />
+            ${earSvg}
+            <ellipse cx="60" cy="52" rx="30" ry="26" fill="${coat.main}" />
+            ${spotSvg}
+            <ellipse cx="60" cy="60" rx="14" ry="10" fill="var(--polaroid-frame)" opacity="0.65" />
+            ${eyesSvg}
+            <ellipse cx="60" cy="57" rx="5.5" ry="4" fill="var(--puppy-nose)" />
+            ${mouthSvg}
+          </g>
+        </svg>
+      `;
+    }
+
+    function buildPolaroidSceneSvg(sceneKey, poseKey, coatKey, earsKey) {
+      const scene = SCENE_MAP[sceneKey] || SCENE_MAP.park;
+      const puppyInner = buildPuppySvg({ coat: coatKey, ears: earsKey, pose: poseKey });
+
+      let decorSvg = ``;
+      if (sceneKey === `park`) {
+        decorSvg = `
+          <circle cx="44" cy="36" r="14" fill="var(--puppy-tag)" opacity="0.85" />
+          <ellipse cx="70" cy="180" rx="120" ry="44" fill="${scene.ground}" />
+          <ellipse cx="215" cy="184" rx="110" ry="48" fill="var(--primary)" opacity="0.45" />
+        `;
+      } else if (sceneKey === `sunset`) {
+        decorSvg = `
+          <circle cx="205" cy="68" r="24" fill="var(--scene-sunset-sun)" opacity="0.9" />
+          <rect x="0" y="138" width="260" height="60" fill="${scene.ground}" />
+        `;
+      } else if (sceneKey === `room`) {
+        decorSvg = `
+          <rect x="16" y="24" width="60" height="44" rx="6" fill="var(--polaroid-frame)" opacity="0.7" />
+          <ellipse cx="130" cy="175" rx="115" ry="38" fill="${scene.ground}" />
+        `;
+      } else if (sceneKey === `rain`) {
+        decorSvg = `
+          <line x1="40" y1="20" x2="34" y2="38" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" opacity="0.5" />
+          <line x1="210" y1="28" x2="204" y2="46" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" opacity="0.5" />
+          <rect x="0" y="138" width="260" height="60" fill="${scene.ground}" />
+        `;
+      } else {
+        decorSvg = `
+          <rect x="0" y="140" width="260" height="58" fill="${scene.ground}" />
+          <ellipse cx="195" cy="158" rx="22" ry="8" fill="var(--tertiary)" />
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 260 195" width="100%" height="100%" aria-hidden="true">
+          <rect x="0" y="0" width="260" height="195" fill="${scene.bg}" />
+          ${decorSvg}
+          <g transform="translate(65, 48) scale(1.12)">
+            ${puppyInner}
+          </g>
+        </svg>
+      `;
+    }
+
+    // ==============================
+    // Profile Management
+    // ==============================
+    function toggleProfileEditor() {
+      const editor = document.getElementById(`profile-editor`);
+      if (!editor) return;
+      editor.classList.toggle(`is-hidden`);
+      if (!editor.classList.contains(`is-hidden`)) {
+        syncProfileInputs();
+      }
+    }
+
+    function syncProfileInputs() {
+      const p = appState.profile;
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+      setVal(`input-dog-name`, p.name);
+      setVal(`input-dog-months`, p.months || 6);
+      setVal(`input-dog-weight`, p.weight || 4.5);
+      setVal(`input-dog-goal`, p.goalMinutes || 60);
+      setVal(`input-dog-coat`, p.coat || `cream`);
+      setVal(`input-dog-ears`, p.ears || `floppy`);
+      setVal(`input-dog-nickname`, p.nickname || `사랑둥이 막내`);
+    }
+
+    async function saveProfile() {
+      const nameEl = document.getElementById(`input-dog-name`);
+      const monthsEl = document.getElementById(`input-dog-months`);
+      const weightEl = document.getElementById(`input-dog-weight`);
+      const goalEl = document.getElementById(`input-dog-goal`);
+      const coatEl = document.getElementById(`input-dog-coat`);
+      const earsEl = document.getElementById(`input-dog-ears`);
+      const nickEl = document.getElementById(`input-dog-nickname`);
+
+      const name = (nameEl ? nameEl.value.trim() : ``) || `우리 댕댕이`;
+      const months = Math.max(1, Math.min(240, Number(monthsEl ? monthsEl.value : 6) || 6));
+      const weight = Math.max(0.5, Math.min(80, Number(weightEl ? weightEl.value : 4.5) || 4.5));
+      const goalMinutes = Math.max(10, Math.min(240, Number(goalEl ? goalEl.value : 60) || 60));
+
+      appState.profile = {
+        name,
+        months,
+        weight,
+        goalMinutes,
+        coat: coatEl ? coatEl.value : `cream`,
+        ears: earsEl ? earsEl.value : `floppy`,
+        nickname: (nickEl ? nickEl.value.trim() : ``) || `사랑둥이 막내`
+      };
+
+      const editor = document.getElementById(`profile-editor`);
+      if (editor) editor.classList.add(`is-hidden`);
+
+      await persistState();
+      renderAll();
+      showStatusBanner(`${name}의 프로필이 저장되었어요!`, `success`);
+    }
+
+    function renderProfileHeader() {
+      const p = appState.profile;
+      const avatarSlot = document.getElementById(`profile-avatar-slot`);
+      if (avatarSlot) {
+        avatarSlot.innerHTML = buildPuppySvg({ coat: p.coat, ears: p.ears, pose: `happy` });
+      }
+      const nameEl = document.getElementById(`display-dog-name`);
+      if (nameEl) nameEl.textContent = p.name;
+
+      const ageBadge = document.getElementById(`display-dog-age-badge`);
+      if (ageBadge) {
+        if (!p.months) {
+          ageBadge.textContent = `프로필 설정 전`;
+        } else if (p.months >= 12) {
+          const yrs = Math.floor(p.months / 12);
+          const rem = p.months % 12;
+          ageBadge.textContent = rem > 0 ? `${yrs}살 ${rem}개월` : `${yrs}살`;
+        } else {
+          ageBadge.textContent = `${p.months}개월 아기`;
+        }
+      }
+
+      const mbtiBadge = document.getElementById(`display-mbti-badge`);
+      if (mbtiBadge) {
+        mbtiBadge.textContent = appState.mbtiResult
+          ? `멍BTI: ${appState.mbtiResult.code}`
+          : `멍BTI 미검사`;
+      }
+
+      const dnaBadge = document.getElementById(`display-dna-badge`);
+      if (dnaBadge) {
+        dnaBadge.textContent = appState.dnaResult && appState.dnaResult.topBreed
+          ? `${appState.dnaResult.topBreed} ${appState.dnaResult.topPct}%`
+          : `유전자 추측 전`;
+      }
+
+      const weightEl = document.getElementById(`display-dog-weight`);
+      if (weightEl) weightEl.textContent = p.weight ? `현재 몸무게: ${p.weight} kg` : `현재 몸무게: — kg`;
+
+      const goalEl = document.getElementById(`display-dog-goal`);
+      if (goalEl) goalEl.textContent = `오늘 산책 목표: ${p.goalMinutes || 60}분`;
+
+      const nickEl = document.getElementById(`display-dog-nickname`);
+      if (nickEl) nickEl.textContent = `별명: ${p.nickname || '사랑둥이 막내'}`;
+    }
+
+    // ==============================
+    // Weekly Strip & Walk Chart
+    // ==============================
+    function getTodayDayIndex() {
+      const day = new Date().getDay();
+      return day === 0 ? 6 : day - 1;
+    }
+
+    function syncTodayWalkTotalToWeek() {
+      const todayMin = appState.todayLogs
+        .filter((item) => item.category === `walk`)
+        .reduce((acc, item) => acc + (Number(item.value) || 0), 0);
+      const idx = getTodayDayIndex();
+      appState.weeklyWalks[idx] = todayMin;
+    }
+
+    function renderWeeklyStrip() {
+      syncTodayWalkTotalToWeek();
+      const wrap = document.getElementById(`weekly-strip-cells`);
+      const summaryEl = document.getElementById(`weekly-streak-summary`);
+      if (!wrap) return;
+
+      const goal = appState.profile.goalMinutes || 60;
+      const todayIdx = getTodayDayIndex();
+      let goalMetCount = 0;
+
+      wrap.innerHTML = DAY_LABELS.map((label, idx) => {
+        const mins = appState.weeklyWalks[idx] || 0;
+        let cls = `season-cell`;
+        if (mins >= goal) {
+          cls += ` is-peak`;
+          goalMetCount++;
+        } else if (mins > 0) {
+          cls += ` is-prep`;
+        }
+        if (idx === todayIdx) cls += ` is-today`;
+        return `<button type="button" class="${cls}" title="${label}요일 산책 ${mins}분" onclick="inspectDayWalk(${idx})">${label}</button>`;
+      }).join(``);
+
+      if (summaryEl) {
+        summaryEl.textContent = `이번 주 산책 목표 달성 ${goalMetCount} / 7일 · 요일을 눌러 확인`;
+      }
+    }
+
+    function inspectDayWalk(idx) {
+      const mins = appState.weeklyWalks[idx] || 0;
+      const goal = appState.profile.goalMinutes || 60;
+      const statusText = mins >= goal ? `목표 달성 완료!` : mins > 0 ? `목표까지 ${goal - mins}분 남았어요` : `아직 산책 기록이 없어요`;
+      showStatusBanner(`${DAY_LABELS[idx]}요일 산책 시간: ${mins}분 (${statusText})`, mins >= goal ? `success` : `warning`);
+    }
+
+    function renderWeeklyWalkChart() {
+      const container = document.getElementById(`weekly-walk-chart`);
+      const goalBadge = document.getElementById(`chart-goal-badge`);
+      if (!container) return;
+
+      const goal = appState.profile.goalMinutes || 60;
+      if (goalBadge) goalBadge.textContent = `목표 ${goal}분`;
+
+      const maxVal = Math.max(goal, ...appState.weeklyWalks, 60);
+      const width = 460;
+      const height = 148;
+      const padL = 16;
+      const padR = 16;
+      const padT = 22;
+      const padB = 26;
+      const plotW = width - padL - padR;
+      const plotH = height - padT - padB;
+      const colW = plotW / 7;
+      const barW = 28;
+      const goalY = padT + plotH - (goal / maxVal) * plotH;
+      const todayIdx = getTodayDayIndex();
+
+      const barsSvg = appState.weeklyWalks.map((val, idx) => {
+        const barH = Math.max(4, (val / maxVal) * plotH);
+        const x = padL + idx * colW + (colW - barW) / 2;
+        const y = padT + plotH - barH;
+        const fillColor = val >= goal ? `var(--data-1)` : val > 0 ? `var(--data-2)` : `var(--surface-container-high)`;
+        const labelText = val > 0 ? `${val}분` : `0`;
+        const dayColor = idx === todayIdx ? `var(--primary)` : `var(--on-surface-variant)`;
+        return `
+          <g>
+            <rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="6" fill="${fillColor}" />
+            <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">${labelText}</text>
+            <text x="${x + barW / 2}" y="${height - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="${dayColor}">${DAY_LABELS[idx]}</text>
+          </g>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" width="100%" height="150" aria-label="주간 산책 시간 차트">
+          <line x1="${padL}" y1="${goalY}" x2="${width - padR}" y2="${goalY}" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="4 4" />
+          <text x="${width - padR}" y="${goalY - 4}" text-anchor="end" font-size="10" fill="var(--tertiary)" font-weight="700">목표 ${goal}분</text>
+          ${barsSvg}
+        </svg>
+      `;
+    }
+
+    // ==============================
+    // Section 1: Walk Timer & Care Loggers
+    // ==============================
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleWalkTimer() {
+      const btn = document.getElementById(`btn-timer-toggle`);
+      const saveBtn = document.getElementById(`btn-timer-save`);
+      const clockEl = document.getElementById(`walk-timer-clock`);
+
+      if (!walkTimerRunning) {
+        walkTimerRunning = true;
+        if (btn) btn.textContent = `일시정지`;
+        if (saveBtn) saveBtn.disabled = false;
+        walkTimerInterval = setInterval(() => {
+          walkTimerSeconds += 1;
+          if (clockEl) clockEl.textContent = formatClock(walkTimerSeconds);
+        }, 1000);
+      } else {
+        walkTimerRunning = false;
+        clearInterval(walkTimerInterval);
+        if (btn) btn.textContent = `이어서 산책`;
+      }
+    }
+
+    async function saveWalkFromTimer() {
+      clearInterval(walkTimerInterval);
+      walkTimerRunning = false;
+      const mins = Math.max(1, Math.round(walkTimerSeconds / 60));
+      const secCopy = walkTimerSeconds;
+      walkTimerSeconds = 0;
+
+      const clockEl = document.getElementById(`walk-timer-clock`);
+      const btn = document.getElementById(`btn-timer-toggle`);
+      const saveBtn = document.getElementById(`btn-timer-save`);
+      if (clockEl) clockEl.textContent = `00:00`;
+      if (btn) btn.textContent = `산책 시작`;
+      if (saveBtn) saveBtn.disabled = true;
+
+      await addQuickWalk(mins, `실시간 타이머 기록 (${formatClock(secCopy)})`);
+    }
+
+    function getCurrentTimeLabel() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    async function addQuickWalk(minutes, detail) {
+      const entry = {
+        id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        category: `walk`,
+        title: `산책 ${minutes}분`,
+        detail: detail || `신나는 킁킁이 산책`,
+        value: Number(minutes),
+        time: getCurrentTimeLabel()
+      };
+      appState.todayLogs.unshift(entry);
+      await persistState();
+      renderTrackerSection();
+      renderWeeklyStrip();
+      showStatusBanner(`산책 ${minutes}분이 기록되었어요! 🐾`, `success`);
+    }
+
+    async function addCustomWalk() {
+      const input = document.getElementById(`input-custom-walk`);
+      const mins = Number(input ? input.value : 0);
+      if (!mins || mins < 1 || mins > 300) {
+        showStatusBanner(`1분에서 300분 사이의 산책 시간을 입력해 주세요.`, `error`);
+        return;
+      }
+      await addQuickWalk(mins, `직접 입력한 산책 기록`);
+    }
+
+    async function addMealOrWater() {
+      const typeEl = document.getElementById(`input-meal-type`);
+      const amountEl = document.getElementById(`input-meal-amount`);
+      const noteEl = document.getElementById(`input-meal-note`);
+
+      const type = typeEl ? typeEl.value : `meal`;
+      const amount = Number(amountEl ? amountEl.value : 0);
+      const note = noteEl ? noteEl.value.trim() : ``;
+
+      if (!amount || amount < 1) {
+        showStatusBanner(`올바른 양(1 이상)을 입력해 주세요.`, `error`);
+        return;
+      }
+      await quickMeal(type, amount, note);
+      if (noteEl) noteEl.value = ``;
+    }
+
+    async function quickMeal(type, amount, note) {
+      let title = ``;
+      if (type === `meal`) title = `사료 ${amount}g 급여`;
+      else if (type === `water`) title = `물 ${amount}ml 마시기`;
+      else title = `간식 ${amount}개 급여`;
+
+      const entry = {
+        id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        category: type,
+        title,
+        detail: note || `맛있게 냠냠`,
+        value: Number(amount),
+        time: getCurrentTimeLabel()
+      };
+      appState.todayLogs.unshift(entry);
+      await persistState();
+      renderTrackerSection();
+      showStatusBanner(`${title} 기록 완료!`, `success`);
+    }
+
+    async function addPottyLog(kind) {
+      const condEl = document.getElementById(`select-potty-condition`);
+      const condition = condEl ? condEl.value : `황금변 (매우 건강)`;
+      const isPee = kind === `pee`;
+      const entry = {
+        id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        category: isPee ? `pee` : `poop`,
+        title: isPee ? `시원하게 쉬야 완료` : `응가 기록`,
+        detail: isPee ? `깨끗하고 시원한 배뇨` : `상태: ${condition}`,
+        value: 1,
+        condition: isPee ? `양호` : condition,
+        time: getCurrentTimeLabel()
+      };
+      appState.todayLogs.unshift(entry);
+      await persistState();
+      renderTrackerSection();
+      showStatusBanner(`${entry.title}가 기록되었어요!`, `success`);
+    }
+
+    async function deleteCareLog(id) {
+      appState.todayLogs = appState.todayLogs.filter((item) => item.id !== id);
+      await persistState();
+      renderTrackerSection();
+      renderWeeklyStrip();
+    }
+
+    function renderTrackerSection() {
+      const logs = appState.todayLogs;
+      const goal = appState.profile.goalMinutes || 60;
+
+      const walkMin = logs.filter((l) => l.category === `walk`).reduce((s, l) => s + (Number(l.value) || 0), 0);
+      const mealCount = logs.filter((l) => l.category === `meal`).length;
+      const mealGrams = logs.filter((l) => l.category === `meal`).reduce((s, l) => s + (Number(l.value) || 0), 0);
+      const snackCount = logs.filter((l) => l.category === `snack`).reduce((s, l) => s + (Number(l.value) || 0), 0);
+      const waterMl = logs.filter((l) => l.category === `water`).reduce((s, l) => s + (Number(l.value) || 0), 0);
+      const peeCount = logs.filter((l) => l.category === `pee`).length;
+      const poopLogs = logs.filter((l) => l.category === `poop`);
+      const poopCount = poopLogs.length;
+
+      const pct = Math.min(100, Math.round((walkMin / goal) * 100));
+      const estKm = (walkMin * 0.065).toFixed(1);
+
+      const walkEl = document.getElementById(`kpi-walk-minutes`);
+      const walkCapEl = document.getElementById(`kpi-walk-caption`);
+      const walkBar = document.getElementById(`walk-progress-fill`);
+      const walkWrap = document.getElementById(`walk-progress-bar-wrap`);
+      if (walkEl) walkEl.textContent = `${walkMin}분`;
+      if (walkCapEl) walkCapEl.textContent = `목표 ${goal}분 중 ${pct}% · 예상 ${estKm} km`;
+      if (walkBar) walkBar.style.width = `${pct}%`;
+      if (walkWrap) walkWrap.setAttribute(`aria-valuenow`, String(pct));
+
+      const mealEl = document.getElementById(`kpi-meal-summary`);
+      const mealCap = document.getElementById(`kpi-meal-caption`);
+      if (mealEl) mealEl.textContent = `${mealCount}끼 · ${waterMl}ml`;
+      if (mealCap) mealCap.textContent = `간식 ${snackCount}회 · 사료 ${mealGrams}g 급여`;
+
+      const pottyEl = document.getElementById(`kpi-potty-summary`);
+      const pottyCap = document.getElementById(`kpi-potty-caption`);
+      if (pottyEl) pottyEl.textContent = `쉬야 ${peeCount} · 응가 ${poopCount}`;
+      if (pottyCap) {
+        pottyCap.textContent = poopLogs.length > 0
+          ? `최근 응가: ${poopLogs[0].condition || '건강함'}`
+          : peeCount > 0 ? `시원하게 쉬야 완료!` : `오늘 첫 배변 기록을 기다려요`;
+      }
+
+      // Care score out of 100
+      const walkScore = Math.min(40, Math.round((walkMin / goal) * 40));
+      const mealScore = Math.min(25, mealCount * 12.5);
+      const waterScore = Math.min(15, Math.round((waterMl / 200) * 15));
+      const pottyScore = Math.min(20, (peeCount + poopCount) * 7);
+      const totalScore = Math.min(100, Math.round(walkScore + mealScore + waterScore + pottyScore));
+
+      const scoreEl = document.getElementById(`kpi-care-score`);
+      const scoreCap = document.getElementById(`kpi-care-caption`);
+      if (scoreEl) scoreEl.textContent = `${totalScore}점`;
+      if (scoreCap) {
+        if (totalScore >= 85) scoreCap.textContent = `최고의 집사! 댕댕이가 꼬리 치며 만족해요`;
+        else if (totalScore >= 45) scoreCap.textContent = `순조로운 하루! 조금만 더 채워볼까요?`;
+        else if (totalScore > 0) scoreCap.textContent = `좋은 시작이에요! 산책과 물도 챙겨주세요`;
+        else scoreCap.textContent = `첫 산책·식사로 점수를 올려요`;
+      }
+
+      const countBadge = document.getElementById(`today-log-count`);
+      if (countBadge) countBadge.textContent = `${logs.length}건`;
+
+      const listEl = document.getElementById(`today-log-list`);
+      if (listEl) {
+        if (logs.length === 0) {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <p class="empty-state-title">아직 오늘 기록된 발자국이 없어요 🐾</p>
+              <p class="empty-state-desc">왼쪽 산책 타이머를 켜거나 사료·물·배변 빠른 버튼을 눌러 오늘의 첫 기록을 남겨보세요.</p>
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = logs.map((item) => {
+            let iconEmoji = `🐾`;
+            let iconCls = `log-badge-icon is-walk`;
+            if (item.category === `meal`) { iconEmoji = `🍚`; iconCls = `log-badge-icon is-meal`; }
+            else if (item.category === `snack`) { iconEmoji = `🦴`; iconCls = `log-badge-icon is-meal`; }
+            else if (item.category === `water`) { iconEmoji = `💧`; iconCls = `log-badge-icon is-walk`; }
+            else if (item.category === `pee`) { iconEmoji = `💦`; iconCls = `log-badge-icon is-potty`; }
+            else if (item.category === `poop`) { iconEmoji = `💩`; iconCls = `log-badge-icon is-potty`; }
+
+            return `
+              <div class="log-item">
+                <div class="${iconCls}" aria-hidden="true">${iconEmoji}</div>
+                <div class="log-main">
+                  <span class="log-title">${escapeHtml(item.title)}</span>
+                  <span class="log-sub">${escapeHtml(item.detail)}</span>
+                </div>
+                <div class="log-meta">
+                  <span class="log-time">${escapeHtml(item.time)}</span>
+                  <button type="button" class="btn btn-sm btn-secondary" aria-label="기록 삭제" onclick="deleteCareLog('${item.id}')">삭제</button>
+                </div>
+              </div>
+            `;
+          }).join(``);
+        }
+      }
+
+      renderWeeklyWalkChart();
+    }
+
+    // ==============================
+    // Section 2: Polaroid Diary & Photo Simulation
+    // ==============================
+    function setPhotoMode(mode) {
+      activePhotoMode = mode;
+      const studioBtn = document.getElementById(`btn-photo-mode-studio`);
+      const uploadBtn = document.getElementById(`btn-photo-mode-upload`);
+      const studioCtrl = document.getElementById(`photo-studio-controls`);
+      const uploadCtrl = document.getElementById(`photo-upload-controls`);
+
+      if (studioBtn) studioBtn.classList.toggle(`is-active`, mode === `studio`);
+      if (uploadBtn) uploadBtn.classList.toggle(`is-active`, mode === `upload`);
+      if (studioCtrl) studioCtrl.classList.toggle(`is-hidden`, mode !== `studio`);
+      if (uploadCtrl) uploadCtrl.classList.toggle(`is-hidden`, mode !== `upload`);
+
+      updateDiaryPreview();
+    }
+
+    function handlePhotoFileSelect(input) {
+      if (!input || !input.files || !input.files[0]) return;
+      if (sessionUploadedPhotoUrl) {
+        URL.revokeObjectURL(sessionUploadedPhotoUrl);
+      }
+      sessionUploadedPhotoUrl = URL.createObjectURL(input.files[0]);
+      updateDiaryPreview();
+      showStatusBanner(`사진 미리보기가 폴라로이드 프레임에 적용되었어요!`, `success`);
+    }
+
+    function updateDiaryPreview() {
+      const sceneEl = document.getElementById(`select-scene`);
+      const poseEl = document.getElementById(`select-pose`);
+      const stickerEl = document.getElementById(`select-sticker`);
+      const titleEl = document.getElementById(`input-diary-title`);
+      const moodEl = document.getElementById(`select-diary-mood`);
+      const contentEl = document.getElementById(`input-diary-content`);
+
+      const scene = sceneEl ? sceneEl.value : `park`;
+      const pose = poseEl ? poseEl.value : `happy`;
+      const sticker = stickerEl ? stickerEl.value : `🐾 산책왕`;
+      const title = (titleEl ? titleEl.value.trim() : ``) || `오늘의 작은 발자국`;
+      const mood = moodEl ? moodEl.value : `신남 최고조`;
+      const text = (contentEl ? contentEl.value.trim() : ``) || `여기에 오늘 댕댕이와 나눈 특별한 이야기가 적혀요.`;
+
+      const slot = document.getElementById(`polaroid-preview-slot`);
+      if (slot) {
+        if (activePhotoMode === `upload` && sessionUploadedPhotoUrl) {
+          slot.innerHTML = `<img src="${sessionUploadedPhotoUrl}" alt="업로드한 댕댕이 사진 미리보기"><span class="polaroid-sticker">${escapeHtml(sticker)}</span>`;
+        } else {
+          const svg = buildPolaroidSceneSvg(scene, pose, appState.profile.coat, appState.profile.ears);
+          slot.innerHTML = `${svg}<span class="polaroid-sticker">${escapeHtml(sticker)}</span>`;
+        }
+      }
+
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt(`preview-diary-date`, getTodayDateStr());
+      setTxt(`preview-diary-mood`, mood);
+      setTxt(`preview-diary-title`, title);
+      setTxt(`preview-diary-text`, text);
+    }
+
+    async function saveDiaryEntry() {
+      const sceneEl = document.getElementById(`select-scene`);
+      const poseEl = document.getElementById(`select-pose`);
+      const stickerEl = document.getElementById(`select-sticker`);
+      const titleEl = document.getElementById(`input-diary-title`);
+      const moodEl = document.getElementById(`select-diary-mood`);
+      const contentEl = document.getElementById(`input-diary-content`);
+
+      const title = titleEl ? titleEl.value.trim() : ``;
+      const content = contentEl ? contentEl.value.trim() : ``;
+
+      if (!title && !content) {
+        showStatusBanner(`일기 제목이나 내용 중 하나는 꼭 적어주세요!`, `warning`);
+        return;
+      }
+
+      const entry = {
+        id: `diary_${Date.now()}`,
+        date: getTodayDateStr(),
+        title: title || `오늘의 멍뭉 스냅`,
+        mood: moodEl ? moodEl.value : `신남 최고조`,
+        content: content || `오늘도 사랑스러운 하루를 보냈어요.`,
+        scene: sceneEl ? sceneEl.value : `park`,
+        pose: poseEl ? poseEl.value : `happy`,
+        sticker: stickerEl ? stickerEl.value : `🐾 산책왕`,
+        coat: appState.profile.coat,
+        ears: appState.profile.ears
+      };
+
+      appState.diaryEntries.unshift(entry);
+      if (titleEl) titleEl.value = ``;
+      if (contentEl) contentEl.value = ``;
+
+      await persistState();
+      updateDiaryPreview();
+      renderDiaryAlbum();
+      showStatusBanner(`폴라로이드 일기가 앨범에 차곡차곡 붙었어요! 📸`, `success`);
+    }
+
+    async function deleteDiaryEntry(id) {
+      appState.diaryEntries = appState.diaryEntries.filter((e) => e.id !== id);
+      await persistState();
+      renderDiaryAlbum();
+    }
+
+    function renderDiaryAlbum() {
+      const grid = document.getElementById(`diary-album-grid`);
+      const badge = document.getElementById(`diary-count-badge`);
+      if (badge) badge.textContent = `${appState.diaryEntries.length}장`;
+      if (!grid) return;
+
+      if (appState.diaryEntries.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <p class="empty-state-title">폴라로이드 앨범이 비어 있어요 📸</p>
+            <p class="empty-state-desc">왼쪽 스튜디오에서 오늘 산책 배경과 댕댕이 표정을 고르고 첫 일기 카드를 붙여보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = appState.diaryEntries.map((item) => {
+        const svg = buildPolaroidSceneSvg(item.scene, item.pose, item.coat || appState.profile.coat, item.ears || appState.profile.ears);
+        return `
+          <article class="polaroid-card" style="max-width: 100%;">
+            <div class="polaroid-photo-slot">
+              ${svg}
+              <span class="polaroid-sticker">${escapeHtml(item.sticker)}</span>
+            </div>
+            <div class="polaroid-caption-area">
+              <div class="polaroid-date">
+                <span>${escapeHtml(item.date)}</span>
+                <span>${escapeHtml(item.mood)}</span>
+              </div>
+              <p class="polaroid-title">${escapeHtml(item.title)}</p>
+              <p class="polaroid-body">${escapeHtml(item.content)}</p>
+            </div>
+            <div style="display: flex; justify-content: flex-end;">
+              <button type="button" class="btn btn-sm btn-secondary" onclick="deleteDiaryEntry('${item.id}')">떼어내기</button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    // ==============================
+    // Section 3: Fun Lab (MBTI + Mix-Breed DNA)
+    // ==============================
+    function switchFunLab(tab) {
+      const mbtiBtn = document.getElementById(`btn-lab-mbti`);
+      const dnaBtn = document.getElementById(`btn-lab-dna`);
+      const mbtiPanel = document.getElementById(`lab-panel-mbti`);
+      const dnaPanel = document.getElementById(`lab-panel-dna`);
+
+      if (mbtiBtn) mbtiBtn.classList.toggle(`is-active`, tab === `mbti`);
+      if (dnaBtn) dnaBtn.classList.toggle(`is-active`, tab === `dna`);
+      if (mbtiPanel) mbtiPanel.classList.toggle(`is-hidden`, tab !== `mbti`);
+      if (dnaPanel) dnaPanel.classList.toggle(`is-hidden`, tab !== `dna`);
+    }
+
+    function renderMbtiQuiz() {
+      const q = MBTI_QUESTIONS[currentMbtiIdx];
+      const badge = document.getElementById(`mbti-progress-badge`);
+      const fill = document.getElementById(`mbti-progress-fill`);
+      const title = document.getElementById(`mbti-question-title`);
+      const opts = document.getElementById(`mbti-options-wrap`);
+      const prevBtn = document.getElementById(`btn-mbti-prev`);
+
+      if (badge) badge.textContent = `${currentMbtiIdx + 1} / ${MBTI_QUESTIONS.length} 문항`;
+      if (fill) fill.style.width = `${((currentMbtiIdx + 1) / MBTI_QUESTIONS.length) * 100}%`;
+      if (title && q) title.textContent = q.title;
+      if (prevBtn) prevBtn.disabled = currentMbtiIdx === 0;
+
+      if (opts && q) {
+        const chosen = appState.mbtiAnswers[currentMbtiIdx];
+        opts.innerHTML = [q.a, q.b].map((opt) => `
+          <button type="button" class="quiz-option-btn ${chosen === opt.val ? 'is-chosen' : ''}" onclick="answerMbtiQuestion('${opt.val}')">
+            <span style="font-weight: 700;">${escapeHtml(opt.label)}</span>
+            <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">${escapeHtml(opt.sub)}</span>
+          </button>
+        `).join(``);
+      }
+
+      renderMbtiResult();
+    }
+
+    async function answerMbtiQuestion(val) {
+      appState.mbtiAnswers[currentMbtiIdx] = val;
+      if (currentMbtiIdx < MBTI_QUESTIONS.length - 1) {
+        currentMbtiIdx += 1;
+      } else {
+        computeMbtiResult();
+        showStatusBanner(`멍BTI 분석이 완료되었어요! (${appState.mbtiResult.code})`, `success`);
+      }
+      await persistState();
+      renderMbtiQuiz();
+      renderProfileHeader();
+    }
+
+    function prevMbtiQuestion() {
+      if (currentMbtiIdx > 0) {
+        currentMbtiIdx -= 1;
+        renderMbtiQuiz();
+      }
+    }
+
+    async function restartMbtiQuiz() {
+      currentMbtiIdx = 0;
+      appState.mbtiAnswers = {};
+      appState.mbtiResult = null;
+      await persistState();
+      renderMbtiQuiz();
+      renderProfileHeader();
+    }
+
+    function computeMbtiResult() {
+      const counts = { E: 0, I: 0, S: 0, N: 0, F: 0, T: 0, J: 0, P: 0 };
+      MBTI_QUESTIONS.forEach((q, idx) => {
+        const ans = appState.mbtiAnswers[idx] || q.a.val;
+        if (counts[ans] !== undefined) counts[ans] += 1;
+      });
+      const code =
+        (counts.E >= counts.I ? `E` : `I`) +
+        (counts.S >= counts.N ? `S` : `N`) +
+        (counts.F >= counts.T ? `F` : `T`) +
+        (counts.J >= counts.P ? `J` : `P`);
+      const info = MBTI_PROFILES[code] || MBTI_PROFILES.ENFP;
+      appState.mbtiResult = {
+        code,
+        title: info.title,
+        jab: info.jab,
+        play: info.play,
+        counts
+      };
+    }
+
+    function renderMbtiResult() {
+      const container = document.getElementById(`mbti-result-container`);
+      if (!container) return;
+
+      if (!appState.mbtiResult) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p class="empty-state-title">아직 8문항을 완료하지 않았어요 🧠</p>
+            <p class="empty-state-desc">왼쪽 퀴즈에서 우리 댕댕이의 평소 행동 8가지를 고르면 성향 리포트와 집사 팩폭 한마디가 공개돼요!</p>
+          </div>
+        `;
+        return;
+      }
+
+      const r = appState.mbtiResult;
+      const c = r.counts || { E: 1, I: 1, S: 1, N: 1, F: 1, T: 1, J: 1, P: 1 };
+      const axes = [
+        { left: `외향 E`, right: `내향 I`, lVal: c.E, rVal: c.I },
+        { left: `현실 S`, right: `상상 N`, lVal: c.S, rVal: c.N },
+        { left: `공감 F`, right: `마이웨이 T`, lVal: c.F, rVal: c.T },
+        { left: `루틴 J`, right: `즉흥 P`, lVal: c.J, rVal: c.P }
+      ];
+
+      const barsHtml = axes.map((a) => {
+        const total = Math.max(1, a.lVal + a.rVal);
+        const lPct = Math.round((a.lVal / total) * 100);
+        const rPct = 100 - lPct;
+        return `
+          <div class="axis-row">
+            <span style="font-weight: 700; color: var(--primary);">${a.left} ${lPct}%</span>
+            <div class="axis-bar">
+              <div class="axis-fill-left" style="width: ${lPct}%;"></div>
+              <div class="axis-fill-right" style="width: ${rPct}%;"></div>
+            </div>
+            <span style="font-weight: 700; color: var(--tertiary); text-align: right;">${rPct}% ${a.right}</span>
+          </div>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="mbti-result-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+            <span class="mbti-code">${escapeHtml(r.code)}</span>
+            <span class="badge badge-leaf">${escapeHtml(r.title)}</span>
+          </div>
+          <p style="margin: 0; font-weight: 700; color: var(--tertiary);">${escapeHtml(r.jab)}</p>
+          <div style="display: grid; gap: var(--space-xs);">${barsHtml}</div>
+          <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+            <strong>추천 놀이:</strong> ${escapeHtml(r.play)}
+          </p>
+        </div>
+      `;
+    }
+
+    // Mix-Breed DNA Analyzer
+    function calculateDnaBlend(saveToState) {
+      const earEl = document.getElementById(`dna-ear`);
+      const bodyEl = document.getElementById(`dna-body`);
+      const coatEl = document.getElementById(`dna-coat`);
+      const talentEl = document.getElementById(`dna-talent`);
+
+      const ear = earEl ? earEl.value : `pointy`;
+      const body = bodyEl ? bodyEl.value : `balanced`;
+      const coat = coatEl ? coatEl.value : `double`;
+      const talent = talentEl ? talentEl.value : `guard`;
+
+      appState.dnaSelection = { ear, body, coat, talent };
+
+      const scores = {
+        "시고르자브르종": 26,
+        "진돗개(황구·백구)": 12,
+        "식빵 웰시코기": 8,
+        "솜사탕 푸들·비숑": 8,
+        "인절미 리트리버": 8,
+        "날다람쥐 포메": 8,
+        "간식 요정 혈통": 12
+      };
+
+      if (ear === `pointy`) { scores["진돗개(황구·백구)"] += 20; scores["시고르자브르종"] += 8; }
+      if (ear === `floppy`) { scores["인절미 리트리버"] += 18; scores["시고르자브르종"] += 10; }
+      if (ear === `droopy`) { scores["인절미 리트리버"] += 22; }
+      if (ear === `radar`) { scores["식빵 웰시코기"] += 22; }
+
+      if (body === `long`) { scores["식빵 웰시코기"] += 24; }
+      if (body === `fluffy`) { scores["솜사탕 푸들·비숑"] += 20; scores["날다람쥐 포메"] += 14; }
+      if (body === `athletic`) { scores["진돗개(황구·백구)"] += 16; }
+      if (body === `balanced`) { scores["시고르자브르종"] += 16; }
+
+      if (coat === `double`) { scores["진돗개(황구·백구)"] += 14; scores["날다람쥐 포메"] += 10; }
+      if (coat === `curly`) { scores["솜사탕 푸들·비숑"] += 24; }
+      if (coat === `eyebrow`) { scores["시고르자브르종"] += 22; }
+      if (coat === `sleek`) { scores["간식 요정 혈통"] += 12; }
+
+      if (talent === `guard`) { scores["진돗개(황구·백구)"] += 12; }
+      if (talent === `fetch`) { scores["인절미 리트리버"] += 18; }
+      if (talent === `blanket`) { scores["식빵 웰시코기"] += 12; scores["솜사탕 푸들·비숑"] += 10; }
+      if (talent === `food`) { scores["간식 요정 혈통"] += 20; }
+
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]).slice(0, 4);
+      const sum = sorted.reduce((acc, row) => acc + row[1], 0);
+      const normalized = sorted.map(([name, val], idx) => ({
+        name,
+        pct: Math.round((val / sum) * 100),
+        color: [`var(--data-1)`, `var(--data-2)`, `var(--data-3)`, `var(--data-4)`][idx]
+      }));
+      // Adjust rounding to 100%
+      const diff = 100 - normalized.reduce((acc, item) => acc + item.pct, 0);
+      if (normalized.length > 0) normalized[0].pct += diff;
+
+      const summary = `${appState.profile.name}에게는 <strong>${normalized[0].name} (${normalized[0].pct}%)</strong>의 기질이 가장 진하게 흐르고, 여기에 <strong>${normalized[1].name} (${normalized[1].pct}%)</strong>의 매력이 절묘하게 섞여 있네요!`;
+
+      renderDnaView(normalized, summary);
+      if (saveToState) {
+        appState.dnaResult = {
+          topBreed: normalized[0].name,
+          topPct: normalized[0].pct,
+          breakdown: normalized,
+          summary
+        };
+      }
+    }
+
+    function renderDnaView(items, summaryHtml) {
+      const bar = document.getElementById(`dna-stacked-bar`);
+      const legend = document.getElementById(`dna-legend`);
+      const summary = document.getElementById(`dna-witty-summary`);
+      if (bar) {
+        bar.innerHTML = items.map((it) => `<div class="dna-segment" style="width: ${it.pct}%; background-color: ${it.color};" title="${it.name} ${it.pct}%"></div>`).join(``);
+      }
+      if (legend) {
+        legend.innerHTML = items.map((it) => `
+          <div class="dna-legend-item">
+            <span><span class="dna-dot" style="background-color: ${it.color};"></span>${escapeHtml(it.name)}</span>
+            <span style="font-family: var(--font-mono);">${it.pct}%</span>
+          </div>
+        `).join(``);
+      }
+      if (summary) summary.innerHTML = summaryHtml;
+    }
+
+    function runDnaScanSimulation() {
+      const stage = document.getElementById(`dna-scanner-stage`);
+      const pill = document.getElementById(`dna-status-pill`);
+      if (stage) stage.classList.add(`is-scanning`);
+      if (pill) pill.textContent = `외형 유전자 스캔 중…`;
+
+      setTimeout(() => {
+        if (stage) stage.classList.remove(`is-scanning`);
+        if (pill) pill.textContent = `스캔 완료 ✨`;
+        calculateDnaBlend(false);
+        showStatusBanner(`댕댕이 외형 특징 스캔이 완료되었어요! (재미용 분석)`, `success`);
+      }, 900);
+    }
+
+    async function saveDnaToProfile() {
+      calculateDnaBlend(true);
+      await persistState();
+      renderProfileHeader();
+      showStatusBanner(`유전자 배합 리포트가 프로필에 저장되었어요! 🧬`, `success`);
+    }
+
+    // ==============================
+    // Section 4: Growth Timeline & Weight Curve
+    // ==============================
+    async function addMilestone() {
+      const monthsEl = document.getElementById(`input-ms-months`);
+      const weightEl = document.getElementById(`input-ms-weight`);
+      const titleEl = document.getElementById(`input-ms-title`);
+      const iconEl = document.getElementById(`select-ms-icon`);
+      const noteEl = document.getElementById(`input-ms-note`);
+
+      const months = Math.max(1, Math.min(240, Number(monthsEl ? monthsEl.value : 1) || 1));
+      const weight = Math.max(0.2, Math.min(80, Number(weightEl ? weightEl.value : 1) || 1));
+      const title = (titleEl ? titleEl.value.trim() : ``) || `소중한 성장 순간`;
+      const icon = iconEl ? iconEl.value : `🐾 첫 산책`;
+      const note = (noteEl ? noteEl.value.trim() : ``) || `건강하고 씩씩하게 무럭무럭 자랐어요.`;
+
+      appState.milestones.push({
+        id: `ms_${Date.now()}`,
+        months,
+        weight,
+        title,
+        icon,
+        note
+      });
+      appState.milestones.sort((a, b) => a.months - b.months);
+
+      if (titleEl) titleEl.value = ``;
+      if (noteEl) noteEl.value = ``;
+
+      await persistState();
+      renderTimelineSection();
+      showStatusBanner(`${months}개월 성장 마일스톤이 타임라인에 추가되었어요! 🌱`, `success`);
+    }
+
+    async function deleteMilestone(id) {
+      appState.milestones = appState.milestones.filter((m) => m.id !== id);
+      await persistState();
+      renderTimelineSection();
+    }
+
+    function renderTimelineSection() {
+      const list = appState.milestones.slice().sort((a, b) => a.months - b.months);
+      const countBadge = document.getElementById(`milestone-count-badge`);
+      const latestWeightBadge = document.getElementById(`growth-latest-weight`);
+      const listEl = document.getElementById(`growth-timeline-list`);
+      const chartEl = document.getElementById(`growth-weight-chart`);
+
+      if (countBadge) countBadge.textContent = `${list.length}개 순간`;
+      if (latestWeightBadge) {
+        latestWeightBadge.textContent = list.length > 0
+          ? `최근 ${list[list.length - 1].weight} kg`
+          : `기록 대기`;
+      }
+
+      if (chartEl) {
+        if (list.length === 0) {
+          chartEl.innerHTML = `<div style="height: 150px; display: grid; place-items: center; color: var(--on-surface-variant); font-size: 0.875rem;">성장 마일스톤을 추가하면 몸무게 곡선이 그려집니다.</div>`;
+        } else {
+          const w = 420;
+          const h = 156;
+          const pL = 28;
+          const pR = 24;
+          const pT = 24;
+          const pB = 26;
+          const plotW = w - pL - pR;
+          const plotH = h - pT - pB;
+          const maxW = Math.max(...list.map((m) => m.weight), 5);
+          const pts = list.map((m, i) => {
+            const x = list.length === 1 ? pL + plotW / 2 : pL + (i / (list.length - 1)) * plotW;
+            const y = pT + plotH - (m.weight / maxW) * plotH;
+            return { x, y, m };
+          });
+          const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(` `);
+          const dotsSvg = pts.map((p) => `
+            <g>
+              <circle cx="${p.x}" cy="${p.y}" r="5" fill="var(--data-1)" stroke="var(--background)" stroke-width="2" />
+              <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">${p.m.weight}kg</text>
+              <text x="${p.x}" y="${h - 6}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">${p.m.months}개월</text>
+            </g>
+          `).join(``);
+
+          chartEl.innerHTML = `
+            <svg viewBox="0 0 ${w} ${h}" width="100%" height="156" aria-label="댕댕이 성장 몸무게 추이 차트">
+              <line x1="${pL}" y1="${pT + plotH}" x2="${w - pR}" y2="${pT + plotH}" stroke="var(--outline-variant)" stroke-width="1" />
+              ${pts.length > 1 ? `<path d="${pathD}" fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ``}
+              ${dotsSvg}
+            </svg>
+          `;
+        }
+      }
+
+      if (listEl) {
+        if (list.length === 0) {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <p class="empty-state-title">아직 성장 타임라인이 비어 있어요 🌱</p>
+              <p class="empty-state-desc">첫 만남, 예방접종 완료, 첫 산책 등 우리 댕댕이의 성장 마일스톤을 추가해 보세요.</p>
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = `
+            <div class="timeline-list">
+              ${list.map((m) => `
+                <article class="timeline-item">
+                  <span class="timeline-node" aria-hidden="true"></span>
+                  <div class="timeline-top">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs);">
+                      <span class="badge badge-leaf">${m.months}개월</span>
+                      <span class="badge badge-ochre">${m.weight} kg</span>
+                      <span style="font-size: 0.8125rem; color: var(--on-surface-variant); font-weight: 700;">${escapeHtml(m.icon)}</span>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-secondary" onclick="deleteMilestone('${m.id}')">삭제</button>
+                  </div>
+                  <h4 style="margin: 2px 0 0; font-size: 1rem;">${escapeHtml(m.title)}</h4>
+                  <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">${escapeHtml(m.note)}</p>
+                </article>
+              `).join(``)}
+            </div>
+          `;
+        }
+      }
+    }
+
+    // ==============================
+    // Sample Data & Export / Reset
+    // ==============================
+    async function loadSamplePuppy() {
+      const todayIdx = getTodayDayIndex();
+      const sampleWeek = [45, 65, 50, 75, 60, 80, 40];
+      sampleWeek[todayIdx] = 55;
+
+      appState = {
+        profile: {
+          name: `두부`,
+          months: 11,
+          weight: 5.4,
+          goalMinutes: 60,
+          coat: `cream`,
+          ears: `floppy`,
+          nickname: `동네 인절미 요정`
+        },
+        weeklyWalks: sampleWeek,
+        todayLogs: [
+          { id: `s1`, category: `walk`, title: `산책 35분`, detail: `공원 잔디밭 냄새 맡기 대작전`, value: 35, time: `08:20` },
+          { id: `s2`, category: `poop`, title: `응가 기록`, detail: `상태: 황금변 (매우 건강)`, value: 1, condition: `황금변 (매우 건강)`, time: `08:35` },
+          { id: `s3`, category: `meal`, title: `사료 85g 급여`, detail: `아침 사료 완그릇 싹싹 비움`, value: 85, time: `09:00` },
+          { id: `s4`, category: `water`, title: `물 140ml 마시기`, detail: `산책 후 시원하게 벌컥벌컥`, value: 140, time: `09:10` },
+          { id: `s5`, category: `walk`, title: `산책 20분`, detail: `오후 햇살 맞으며 동네 한 바퀴`, value: 20, time: `16:15` },
+          { id: `s6`, category: `snack`, title: `간식 1개 급여`, detail: `동결건조 북어 트릿`, value: 1, time: `16:40` }
+        ],
+        diaryEntries: [
+          {
+            id: `d_sample_1`,
+            date: getTodayDateStr(),
+            title: `낙엽 위에서 멈춘 킁킁 레이더`,
+            mood: `신남 최고조`,
+            content: `바람에 굴러가는 은행잎 하나에도 신기해하며 발로 톡톡 건드려 봤어요. 오늘 산책 점수 100점!`,
+            scene: `park`,
+            pose: `happy`,
+            sticker: `🐾 산책왕`,
+            coat: `cream`,
+            ears: `floppy`
+          },
+          {
+            id: `d_sample_2`,
+            date: `2026-11-24`,
+            title: `고구마 굽는 냄새 대기 중`,
+            mood: `간식 째려봄`,
+            content: `부엌 앞 매트 위에서 미동도 없이 에어프라이어를 지키는 귀여운 뒷모습 포착.`,
+            scene: `kitchen`,
+            pose: `curious`,
+            sticker: `🦴 간식요정`,
+            coat: `cream`,
+            ears: `floppy`
+          }
+        ],
+        mbtiAnswers: { 0: `E`, 1: `E`, 2: `N`, 3: `N`, 4: `F`, 5: `F`, 6: `P`, 7: `P` },
+        mbtiResult: {
+          code: `ENFP`,
+          title: MBTI_PROFILES.ENFP.title,
+          jab: MBTI_PROFILES.ENFP.jab,
+          play: MBTI_PROFILES.ENFP.play,
+          counts: { E: 2, I: 0, S: 0, N: 2, F: 2, T: 0, J: 0, P: 2 }
+        },
+        dnaSelection: { ear: `floppy`, body: `balanced`, coat: `double`, talent: `food` },
+        dnaResult: null,
+        milestones: [
+          { id: `ms1`, months: 2, weight: 1.6, title: `두부와 처음 만난 날`, icon: `🏡 첫 만남`, note: `손바닥만 한 솜뭉치가 집사 품에서 1분 만에 잠들었어요.` },
+          { id: `ms2`, months: 4, weight: 3.1, title: `예방접종 완료 & 첫 잔디 산책`, icon: `🐾 첫 산책`, note: `세상 모든 풀잎 냄새를 맡느라 5미터 가는 데 10분 걸렸어요.` },
+          { id: `ms3`, months: 6, weight: 4.3, title: `유치 빠지고 이갈이 졸업!`, icon: `🦷 이갈이 완료`, note: `우유 냄새 나던 아기 이빨이 튼튼한 영구치로 바뀌었어요.` },
+          { id: `ms4`, months: 11, weight: 5.4, title: `배변패드 100% & '빵!' 개인기 마스터`, icon: `🎓 개인기 성공`, note: `간식만 있으면 배를 까뒤집고 2초 만에 연기력을 뽐내요.` }
+        ]
+      };
+
+      syncDnaSelects();
+      calculateDnaBlend(true);
+      await persistState();
+      renderAll();
+      showStatusBanner(`샘플 댕댕이 '두부'의 하루와 성장 기록을 불러왔어요! 자유롭게 수정하고 테스트해 보세요.`, `success`);
+    }
+
+    function exportDiaryCsv() {
+      const lines = [`구분,날짜/시간,제목,세부내용,수치`];
+      appState.todayLogs.forEach((l) => {
+        lines.push(`오늘케어,${l.time},"${l.title}","${l.detail}",${l.value}`);
+      });
+      appState.diaryEntries.forEach((d) => {
+        lines.push(`멍뭉일기,${d.date},"${d.title}","${d.content}",${d.mood}`);
+      });
+      appState.milestones.forEach((m) => {
+        lines.push(`성장타임라인,${m.months}개월,"${m.title}","${m.note}",${m.weight}kg`);
+      });
+
+      const csv = `\uFEFF` + lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `mungmung-diary-${getTodayDateStr()}.csv`
+        });
+        showStatusBanner(`멍뭉다이어리 CSV 파일이 다운로드되었어요!`, `success`);
+      } else {
+        showStatusBanner(`내보내기 미리보기 준비 완료 (${lines.length - 1}건)`, `success`);
+      }
+    }
+
+    async function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `한 번 더 누르면 초기화`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `초기화`;
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `초기화`;
+      clearInterval(walkTimerInterval);
+      walkTimerRunning = false;
+      walkTimerSeconds = 0;
+      currentMbtiIdx = 0;
+      appState = createEmptyState();
+      syncDnaSelects();
+      await persistState();
+      renderAll();
+      showStatusBanner(`모든 기록이 깔끔하게 초기화되었어요.`, `warning`);
+    }
+
+    function syncDnaSelects() {
+      const d = appState.dnaSelection || {};
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && val) el.value = val;
+      };
+      setVal(`dna-ear`, d.ear);
+      setVal(`dna-body`, d.body);
+      setVal(`dna-coat`, d.coat);
+      setVal(`dna-talent`, d.talent);
+    }
+
+    // ==============================
+    // Helpers & Render All
+    // ==============================
+    function getTodayDateStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, `0`);
+      const day = String(d.getDate()).padStart(2, `0`);
+      return `${y}-${m}-${day}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? `` : str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function renderAll() {
+      renderProfileHeader();
+      renderWeeklyStrip();
+      renderTrackerSection();
+      updateDiaryPreview();
+      renderDiaryAlbum();
+      renderMbtiQuiz();
+      calculateDnaBlend(false);
+      renderTimelineSection();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // ==============================
+    // Boot Sequence
+    // ==============================
+    (async function initApp() {
+      await loadPersistedState();
+      syncDnaSelects();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    })();
+  </script>
+</body>
+</html>
