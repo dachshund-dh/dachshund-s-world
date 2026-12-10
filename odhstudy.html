@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-font="myeongjo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>노답 (No-Dap) · 120분 몰입 & 퀴즈 뱅크</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Nanum+Gothic:wght@400;700;800&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root[data-theme="light"] {
+      --bg-page: #F2F2F7;
+      --bg-glass: rgba(255, 255, 255, 0.78);
+      --bg-card: #FFFFFF;
+      --bg-sub: rgba(118, 118, 128, 0.12);
+      --bg-hover: rgba(118, 118, 128, 0.18);
+      --text-primary: #1C1C1E;
+      --text-secondary: #636366;
+      --text-tertiary: #8E8E93;
+      --border-glass: rgba(255, 255, 255, 0.65);
+      --border-hairline: rgba(60, 60, 67, 0.12);
+      --accent: #007AFF;
+      --accent-soft: rgba(0, 122, 255, 0.12);
+      --danger: #FF3B30;
+      --danger-soft: rgba(255, 59, 48, 0.12);
+      --success: #34C759;
+      --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.05);
+    }
+
+    :root[data-theme="dark"] {
+      --bg-page: #0B0E11;
+      --bg-glass: rgba(28, 32, 38, 0.78);
+      --bg-card: #161A20;
+      --bg-sub: rgba(255, 255, 255, 0.08);
+      --bg-hover: rgba(255, 255, 255, 0.14);
+      --text-primary: #F2F2F7;
+      --text-secondary: #AEAEB2;
+      --text-tertiary: #636366;
+      --border-glass: rgba(255, 255, 255, 0.12);
+      --border-hairline: rgba(255, 255, 255, 0.09);
+      --accent: #0A84FF;
+      --accent-soft: rgba(10, 132, 255, 0.18);
+      --danger: #FF453A;
+      --danger-soft: rgba(255, 69, 58, 0.18);
+      --success: #30D158;
+      --shadow-glass: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    :root[data-font="myeongjo"] body { font-family: 'Nanum Myeongjo', serif; }
+    :root[data-font="gothic"] body { font-family: 'Nanum Gothic', -apple-system, BlinkMacSystemFont, sans-serif; }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.3s cubic-bezier(0.25, 1, 0.5, 1), color 0.3s ease;
+      letter-spacing: -0.02em;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    .liquid-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-glass);
+      border-radius: 24px;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+    }
+
+    .spring-tap:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .apple-input {
+      background-color: var(--bg-sub);
+      color: var(--text-primary);
+      border: 1px solid transparent;
+      border-radius: 16px;
+      transition: all 0.2s ease;
+    }
+    .apple-input:focus {
+      outline: none;
+      background-color: var(--bg-card);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .apple-input::placeholder { color: var(--text-tertiary); }
+
+    .btn-primary {
+      background-color: var(--text-primary);
+      color: var(--bg-card);
+      border-radius: 16px;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.88; }
+    .btn-primary:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .btn-pill {
+      background-color: var(--bg-sub);
+      color: var(--text-primary);
+      border-radius: 9999px;
+      transition: background-color 0.2s ease;
+    }
+    .btn-pill:hover { background-color: var(--bg-hover); }
+
+    #sheet-backdrop {
+      transition: opacity 0.28s ease;
+    }
+    #bottom-sheet {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-hairline);
+      border-radius: 28px 28px 0 0;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.15);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    input[type="range"] {
+      accent-color: var(--text-primary);
+      height: 4px;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center px-4 pt-6 pb-20">
+
+  <!-- 상단 앱 헤더 -->
+  <header class="w-full max-w-md flex items-center justify-between mb-5 px-1">
+    <div>
+      <div class="flex items-center gap-2">
+        <h1 class="text-xl font-extrabold tracking-tight">노답</h1>
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background: var(--bg-sub); color: var(--text-secondary);">120m 락인</span>
+      </div>
+      <p class="text-[11px] mt-0.5" style="color: var(--text-tertiary);">기피 과목 우선 격파 · 망각곡선 퀴즈</p>
+    </div>
+
+    <div class="flex items-center gap-1.5">
+      <button onclick="toggleFont()" id="font-btn" class="btn-pill spring-tap text-xs font-bold px-3 py-2">명조</button>
+      <button onclick="toggleTheme()" id="theme-btn" class="btn-pill spring-tap text-xs font-bold px-3 py-2">다크</button>
+      <button onclick="openSheet()" class="btn-pill spring-tap text-xs font-bold px-3 py-2">설정</button>
+    </div>
+  </header>
+
+  <!-- 클래식 펠트 피아노 미니 바 -->
+  <section class="w-full max-w-md liquid-card px-4 py-3 mb-5 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <button onclick="toggleBgm()" id="bgm-play-btn" class="w-9 h-9 rounded-full shrink-0 flex items-center justify-center text-xs font-bold btn-primary spring-tap">
+        ▶
+      </button>
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-extrabold truncate">클래식 펠트 피아노</span>
+          <span id="bgm-status" class="text-[10px] px-1.5 py-0.5 rounded-md shrink-0" style="background: var(--bg-sub); color: var(--text-secondary);">대기</span>
+        </div>
+        <select id="bgm-track" onchange="changeBgmTrack()" class="text-[11px] bg-transparent font-bold mt-0.5 focus:outline-none cursor-pointer w-full truncate" style="color: var(--text-secondary);">
+          <option value="debussy">드뷔시 · 달빛 (Clair de Lune)</option>
+          <option value="beethoven">베토벤 · 월광 소나타 1악장</option>
+        </select>
+      </div>
+    </div>
+    <input type="range" id="bgm-volume" min="0" max="1" step="0.05" value="0.35" oninput="updateBgmVolume(this.value)" class="w-16 shrink-0 cursor-pointer" aria-label="음량" />
+  </section>
+
+  <!-- 세그먼트 컨트롤 -->
+  <nav id="main-nav" class="w-full max-w-md grid grid-cols-2 p-1 rounded-2xl mb-5" style="background-color: var(--bg-sub);">
+    <button id="tab-study" onclick="switchTab('study')" class="py-2.5 rounded-xl text-xs font-extrabold transition shadow-sm" style="background-color: var(--bg-card); color: var(--text-primary);">
+      120분 몰입 & 복습
+    </button>
+    <button id="tab-quiz" onclick="switchTab('quiz')" class="py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5" style="color: var(--text-secondary);">
+      <span>오답 퀴즈 뱅크</span>
+      <span id="weak-badge" class="hidden text-[10px] px-1.5 py-0.5 rounded-full text-white font-mono-num" style="background-color: var(--danger);">0</span>
+    </button>
+  </nav>
+
+  <!-- [탭 1] 120분 몰입 & 복습 스케줄러 -->
+  <main id="dashboard-view" class="w-full max-w-md space-y-4">
+    
+    <!-- 오늘 망각 방지 복습 알림 카드 -->
+    <section id="review-due-section" class="hidden liquid-card p-5" style="border-color: var(--accent);">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-extrabold" style="color: var(--accent);">오늘 복습 주기가 돌아온 챕터</span>
+        <span class="text-[10px] font-mono-num" style="color: var(--text-tertiary);">2·3·7일 주기</span>
+      </div>
+      <div id="review-due-list" class="space-y-2"></div>
+    </section>
+
+    <!-- 슬롯 등록 카드 -->
+    <section class="liquid-card p-5 space-y-3.5">
+      <div class="flex justify-between items-center">
+        <span class="text-sm font-extrabold">오늘의 학습 슬롯</span>
+        <span id="slot-counter" class="text-xs font-mono-num font-bold" style="color: var(--text-secondary);">0 / 3</span>
+      </div>
+      
+      <div class="space-y-2.5">
+        <input id="input-subject" type="text" placeholder="과목명 (예: 생리학)" class="w-full apple-input px-4 py-3 text-sm" />
+        <input id="input-chapter" type="text" placeholder="구체적 렉처/챕터명 (예: 3주차 심장순환)" class="w-full apple-input px-4 py-3 text-sm" />
+      </div>
+
+      <div class="flex items-center justify-between pt-1">
+        <label class="flex items-center gap-2 cursor-pointer text-xs font-bold select-none" style="color: var(--text-secondary);">
+          <input id="input-avoided" type="checkbox" class="w-4 h-4 rounded accent-current" />
+          <span>기피 과목 (완료 전 타 과목 잠금)</span>
+        </label>
+        <button id="add-btn" onclick="addTask()" class="btn-primary spring-tap text-xs font-extrabold px-5 py-2.5">
+          추가
+        </button>
+      </div>
+    </section>
+
+    <!-- 편식 방지 잠금 배너 -->
+    <div id="lock-banner" class="hidden rounded-2xl px-4 py-3 text-xs font-bold flex items-center justify-between" style="background-color: var(--danger-soft); color: var(--danger);">
+      <span>기피 과목을 먼저 끝내야 다른 과목이 열립니다.</span>
+      <span>잠금됨</span>
+    </div>
+
+    <!-- 슬롯 목록 -->
+    <section id="task-list" class="space-y-3"></section>
+  </main>
+
+  <!-- [탭 2] 오답 퀴즈 뱅크 -->
+  <section id="quiz-view" class="hidden w-full max-w-md space-y-4">
+    
+    <!-- JSON 업로드 카드 -->
+    <div class="liquid-card p-5 space-y-3">
+      <div class="flex justify-between items-center gap-2">
+        <div>
+          <h2 class="text-sm font-extrabold">퀴즈 문제 불러오기</h2>
+          <p class="text-[11px] mt-0.5" style="color: var(--text-secondary);">AI가 추출한 JSON 파일 또는 코드를 등록합니다.</p>
+        </div>
+        <label class="btn-primary spring-tap text-xs font-bold px-4 py-2.5 cursor-pointer shrink-0">
+          파일 열기
+          <input type="file" id="quiz-file-input" accept=".json" onchange="handleQuizFileUpload(event)" class="hidden" />
+        </label>
+      </div>
+      
+      <details class="text-xs pt-2 border-t" style="border-color: var(--border-hairline); color: var(--text-secondary);">
+        <summary class="font-bold cursor-pointer select-none py-1">JSON 코드 직접 붙여넣기</summary>
+        <textarea id="quiz-json-paste" rows="3" placeholder='[{"subject":"생리학","chapter":"심장","q_type":"mcq","question":"...","options":["A","B"],"answer":"A","explanation":"..."}]' class="w-full mt-2 apple-input p-3 font-mono-num text-[11px]"></textarea>
+        <div class="flex justify-end mt-2">
+          <button onclick="handleQuizJsonPaste()" class="btn-primary spring-tap text-xs font-bold px-4 py-2">등록</button>
+        </div>
+      </details>
+    </div>
+
+    <!-- 문제 풀이 시작 바 -->
+    <div class="liquid-card p-5 flex items-center justify-between gap-3">
+      <div>
+        <div class="text-[11px] font-bold" style="color: var(--text-tertiary);">문제 은행</div>
+        <div class="text-sm font-extrabold mt-0.5">
+          전체 <span id="total-quiz-count" class="font-mono-num">0</span> · 
+          오답 <span id="weak-quiz-count" class="font-mono-num" style="color: var(--danger);">0</span>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="startQuizSession('weak')" class="spring-tap text-xs font-extrabold px-3.5 py-2.5 rounded-2xl" style="background-color: var(--danger-soft); color: var(--danger);">
+          오답 집중
+        </button>
+        <button onclick="startQuizSession('all')" class="btn-primary spring-tap text-xs font-extrabold px-4 py-2.5">
+          전체 풀기
+        </button>
+      </div>
+    </div>
+
+    <!-- 퀴즈 플레이어 -->
+    <div id="quiz-player" class="hidden liquid-card p-6 space-y-5" style="border-color: var(--accent);">
+      <div class="flex justify-between items-center pb-3 border-b" style="border-color: var(--border-hairline);">
+        <div class="flex items-center gap-2">
+          <span id="qp-type-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background-color: var(--bg-sub);">객관식</span>
+          <span id="qp-meta" class="text-xs font-bold" style="color: var(--text-secondary);">과목 · 챕터</span>
+        </div>
+        <span id="qp-progress" class="text-xs font-mono-num font-bold">1 / 5</span>
+      </div>
+
+      <h3 id="qp-question" class="text-base font-extrabold leading-relaxed">질문</h3>
+
+      <div id="qp-mcq-options" class="hidden space-y-2"></div>
+
+      <div id="qp-text-area" class="hidden space-y-3">
+        <textarea id="qp-user-answer" rows="3" placeholder="답안을 입력하세요" class="w-full apple-input p-3.5 text-sm"></textarea>
+        <button onclick="checkTextAnswer()" class="btn-primary spring-tap text-xs font-extrabold px-5 py-2.5">정답 확인</button>
+      </div>
+
+      <div id="qp-feedback" class="hidden rounded-2xl p-4 space-y-3" style="background-color: var(--bg-sub);">
+        <div id="qp-result-title" class="text-xs font-extrabold"></div>
+        <div class="text-xs p-3.5 rounded-xl" style="background-color: var(--bg-card);">
+          <span class="font-bold" style="color: var(--text-secondary);">정답: </span>
+          <span id="qp-correct-answer" class="font-extrabold"></span>
+        </div>
+        <p id="qp-explanation" class="text-xs leading-relaxed" style="color: var(--text-secondary);"></p>
+        
+        <div id="qp-self-grade" class="hidden flex items-center gap-2 pt-2 border-t" style="border-color: var(--border-hairline);">
+          <span class="text-xs font-bold" style="color: var(--text-secondary);">이해도 체크:</span>
+          <button onclick="recordQuizResult(true)" class="btn-pill spring-tap text-xs font-bold px-3.5 py-1.5">완벽함</button>
+          <button onclick="recordQuizResult(false)" class="spring-tap text-xs font-bold px-3.5 py-1.5 rounded-full" style="background-color: var(--danger-soft); color: var(--danger);">다시 볼 것</button>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <button onclick="nextQuizQuestion()" class="btn-primary spring-tap text-xs font-extrabold px-4 py-2">다음 문제</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 저장된 문제 리스트 -->
+    <div class="space-y-2.5 pt-1">
+      <div class="text-xs font-bold px-1" style="color: var(--text-tertiary);">저장된 문제 (틀린 횟수순)</div>
+      <div id="quiz-bank-list" class="space-y-2.5"></div>
+    </div>
+  </section>
+
+  <!-- 120분 단일 집중 타이머 뷰 -->
+  <section id="focus-view" class="hidden w-full max-w-md liquid-card p-7 text-center space-y-7">
+    <div class="space-y-1.5">
+      <span id="focus-badge" class="inline-block text-[11px] font-bold px-3 py-1 rounded-full" style="background-color: var(--bg-sub); color: var(--text-secondary);">120분 몰입</span>
+      <h2 id="focus-subject" class="text-sm font-bold pt-2" style="color: var(--text-secondary);">과목명</h2>
+      <p id="focus-chapter" class="text-xl font-extrabold">챕터명</p>
+    </div>
+
+    <div class="space-y-2">
+      <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--bg-sub);">
+        <div id="minimal-progress-bar" class="h-full transition-all duration-500 rounded-full" style="width: 0%; background-color: var(--text-primary);"></div>
+      </div>
+      <div class="flex justify-between text-[11px] font-mono-num" style="color: var(--text-tertiary);">
+        <span>0m</span>
+        <span id="phase-indicator" class="font-bold" style="color: var(--text-primary);">1세션 · 50분 집중</span>
+        <span>120m</span>
+      </div>
+    </div>
+
+    <div id="timer-display" class="font-mono-num text-6xl font-normal tracking-tight py-2">
+      120:00
+    </div>
+
+    <div class="flex justify-center gap-2.5">
+      <button id="timer-toggle-btn" onclick="toggleTimer()" class="btn-primary spring-tap text-sm font-extrabold px-9 py-3.5 rounded-full">
+        시작
+      </button>
+      <button onclick="fastForwardTest()" class="btn-pill spring-tap text-xs font-bold px-4 py-3.5">
+        -10분
+      </button>
+    </div>
+
+    <div class="text-left pt-5 border-t" style="border-color: var(--border-hairline);">
+      <label class="text-[11px] font-bold block mb-2" style="color: var(--text-tertiary);">잡념 배출 메모 (떠오르는 생각은 적고 흘려보내세요)</label>
+      <textarea id="distraction-note" rows="2" placeholder="메모 입력..." class="w-full apple-input p-3 text-xs"></textarea>
+    </div>
+
+    <div class="flex justify-between items-center pt-1">
+      <button onclick="exitFocusMode()" class="text-xs font-bold" style="color: var(--text-secondary);">
+        목록으로
+      </button>
+      <button onclick="completeCurrentTask()" class="spring-tap text-xs font-extrabold px-5 py-3 rounded-full text-white" style="background-color: var(--accent);">
+        학습 완료 및 복습 예약
+      </button>
+    </div>
+  </section>
+
+  <!-- iOS 스타일 바텀 시트 (DB 설정 & 브라우저 알림) -->
+  <div id="sheet-backdrop" onclick="closeSheet()" class="hidden fixed inset-0 bg-black/40 z-40 opacity-0"></div>
+  <div id="bottom-sheet" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-50 p-6 pb-9 transform translate-y-full space-y-5">
+    <div class="w-10 h-1 rounded-full mx-auto mb-2" style="background-color: var(--border-hairline);"></div>
+    
+    <div class="flex justify-between items-center">
+      <h2 class="text-base font-extrabold">클라우드 동기화 및 알림</h2>
+      <button onclick="closeSheet()" class="btn-pill text-xs font-bold px-3 py-1.5">완료</button>
+    </div>
+
+    <!-- 복습 알림 권한 카드 -->
+    <div class="p-4 rounded-2xl flex items-center justify-between" style="background-color: var(--bg-sub);">
+      <div>
+        <div class="text-xs font-extrabold">망각곡선 복습 푸시 알림</div>
+        <div class="text-[11px] mt-0.5" style="color: var(--text-secondary);">2일 · 3일 · 7일 주기로 복습 시점을 알립니다.</div>
+      </div>
+      <button onclick="requestNotifPermission()" id="notif-btn" class="btn-primary spring-tap text-xs font-bold px-3.5 py-2">
+        알림 켜기
+      </button>
+    </div>
+
+    <!-- Supabase 연동 입력 -->
+    <div class="space-y-2.5">
+      <label class="text-xs font-extrabold block">Supabase 실시간 동기화</label>
+      <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);">
+        Project URL과 Publishable key를 입력하면 맥북과 아이패드에서 모든 학습 기록과 오답 노트가 즉시 연동됩니다.
+      </p>
+      <input id="sb-url" type="text" placeholder="Project URL (https://xxxx.supabase.co)" class="w-full apple-input px-4 py-3 text-xs font-mono-num" />
+      <input id="sb-key" type="password" placeholder="Publishable key (sb_publishable_...)" class="w-full apple-input px-4 py-3 text-xs font-mono-num" />
+      <button onclick="saveSupabaseConfig()" class="w-full btn-primary spring-tap text-xs font-extrabold py-3.5 mt-1">
+        연동 정보 저장 및 불러오기
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let tasks = [];
+    let quizzes = [];
+    let supabaseClient = null;
+    let activeTaskId = null;
+    const TOTAL_SECONDS = 120 * 60;
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let isRunning = false;
+
+    let sessionQuizzes = [];
+    let currentQuizIdx = 0;
+
+    window.onload = async () => {
+      const savedTheme = localStorage.getItem('ui_theme') || 'light';
+      const savedFont = localStorage.getItem('ui_font') || 'myeongjo';
+      applyTheme(savedTheme);
+      applyFont(savedFont);
+
+      const savedUrl = localStorage.getItem('sb_url') || '';
+      const savedKey = localStorage.getItem('sb_key') || '';
+      document.getElementById('sb-url').value = savedUrl;
+      document.getElementById('sb-key').value = savedKey;
+
+      if (savedUrl && savedKey) {
+        supabaseClient = window.supabase.createClient(savedUrl, savedKey);
+      }
+      updateNotifButtonState();
+      await loadAllData();
+      checkAndTriggerDueNotifications();
+    };
+
+    function openSheet() {
+      const backdrop = document.getElementById('sheet-backdrop');
+      const sheet = document.getElementById('bottom-sheet');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        sheet.classList.remove('translate-y-full');
+      });
+    }
+
+    function closeSheet() {
+      const backdrop = document.getElementById('sheet-backdrop');
+      const sheet = document.getElementById('bottom-sheet');
+      backdrop.classList.add('opacity-0');
+      sheet.classList.add('translate-y-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      localStorage.setItem('ui_theme', next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('theme-btn').textContent = theme === 'light' ? '다크' : '라이트';
+    }
+
+    function toggleFont() {
+      const current = document.documentElement.getAttribute('data-font');
+      const next = current === 'myeongjo' ? 'gothic' : 'myeongjo';
+      applyFont(next);
+      localStorage.setItem('ui_font', next);
+    }
+
+    function applyFont(font) {
+      document.documentElement.setAttribute('data-font', font);
+      document.getElementById('font-btn').textContent = font === 'myeongjo' ? '명조' : '고딕';
+    }
+
+    let audioCtx = null;
+    let bgmPlaying = false;
+    let bgmTimer = null;
+    let bgmStep = 0;
+    let bgmGainMaster = null;
+
+    const NOTES = {
+      B2: 123.47,
+      C3: 130.81, Db3: 138.59, D3: 146.83, Eb3: 155.56, E3: 164.81, F3: 174.61, Gb3: 185.00, G3: 196.00, Ab3: 207.65, A3: 220.00, Bb3: 233.08, B3: 246.94,
+      C4: 261.63, Db4: 277.18, D4: 293.66, Eb4: 311.13, E4: 329.63, F4: 349.23, Gb4: 369.99, G4: 392.00, Ab4: 415.30, A4: 440.00, Bb4: 466.16, B4: 493.88,
+      C5: 523.25, Db5: 554.37, Eb5: 622.25
+    };
+
+    const TRACKS = {
+      debussy: {
+        tempoMs: 700,
+        seq: [
+          ['F3', 'Ab4'], ['C4', 'F4'], ['Ab4', 'C5'], ['F4'], ['Db4', 'F4'], ['Ab4'],
+          ['Eb3', 'G4'], ['Bb3', 'Eb4'], ['G4', 'Bb4'], ['Eb4'], ['C4', 'Eb4'], ['G4'],
+          ['Db3', 'F4'], ['Ab3', 'Db4'], ['F4', 'Ab4'], ['Db4'], ['Bb3', 'Db4'], ['F4'],
+          ['C3', 'Eb4'], ['G3', 'C4'], ['Eb4', 'G4'], ['C4'], ['Ab3', 'C4'], ['Eb4']
+        ]
+      },
+      beethoven: {
+        tempoMs: 780,
+        seq: [
+          ['C3', 'G3'], ['C4'], ['Eb4'], ['G3'], ['C4'], ['Eb4'],
+          ['G3'], ['C4'], ['Eb4'], ['G3'], ['C4'], ['Eb4'],
+          ['B2', 'G3'], ['D4'], ['F4'], ['G3'], ['D4'], ['F4'],
+          ['C3', 'G3'], ['C4'], ['Eb4'], ['Ab3'], ['C4'], ['Eb4']
+        ]
+      }
+    };
+
+    function playFeltNote(freq) {
+      if (!audioCtx || !bgmPlaying) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const subOsc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const noteGain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      subOsc.type = 'triangle';
+      subOsc.frequency.setValueAtTime(freq, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(480, now);
+
+      noteGain.gain.setValueAtTime(0.0001, now);
+      noteGain.gain.linearRampToValueAtTime(0.13, now + 0.16);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.9);
+
+      osc.connect(filter);
+      subOsc.connect(filter);
+      filter.connect(noteGain);
+      noteGain.connect(bgmGainMaster);
+
+      osc.start(now);
+      subOsc.start(now);
+      osc.stop(now + 3.0);
+      subOsc.stop(now + 3.0);
+    }
+
+    function toggleBgm() {
+      bgmPlaying ? stopBgm() : startBgm();
+    }
+
+    function startBgm() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        bgmGainMaster = audioCtx.createGain();
+        const vol = parseFloat(document.getElementById('bgm-volume').value);
+        bgmGainMaster.gain.setValueAtTime(vol, audioCtx.currentTime);
+        bgmGainMaster.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      bgmPlaying = true;
+      document.getElementById('bgm-play-btn').textContent = '❚❚';
+      document.getElementById('bgm-status').textContent = '재생 중';
+      scheduleNextBgmStep();
+    }
+
+    function stopBgm() {
+      bgmPlaying = false;
+      clearTimeout(bgmTimer);
+      document.getElementById('bgm-play-btn').textContent = '▶';
+      document.getElementById('bgm-status').textContent = '일시정지';
+    }
+
+    function changeBgmTrack() {
+      bgmStep = 0;
+      if (bgmPlaying) {
+        clearTimeout(bgmTimer);
+        scheduleNextBgmStep();
+      }
+    }
+
+    function updateBgmVolume(val) {
+      if (bgmGainMaster && audioCtx) {
+        bgmGainMaster.gain.setTargetAtTime(parseFloat(val), audioCtx.currentTime, 0.05);
+      }
+    }
+
+    function scheduleNextBgmStep() {
+      if (!bgmPlaying) return;
+      const trackKey = document.getElementById('bgm-track').value;
+      const track = TRACKS[trackKey];
+      const chord = track.seq[bgmStep % track.seq.length];
+      chord.forEach(noteName => playFeltNote(NOTES[noteName] || 196.00));
+      bgmStep++;
+      bgmTimer = setTimeout(scheduleNextBgmStep, track.tempoMs);
+    }
+
+    function switchTab(tab) {
+      const isStudy = tab === 'study';
+      document.getElementById('dashboard-view').classList.toggle('hidden', !isStudy);
+      document.getElementById('quiz-view').classList.toggle('hidden', isStudy);
+
+      const tabStudy = document.getElementById('tab-study');
+      const tabQuiz = document.getElementById('tab-quiz');
+
+      if (isStudy) {
+        tabStudy.style.backgroundColor = 'var(--bg-card)';
+        tabStudy.style.color = 'var(--text-primary)';
+        tabStudy.classList.add('shadow-sm');
+        tabQuiz.style.backgroundColor = 'transparent';
+        tabQuiz.style.color = 'var(--text-secondary)';
+        tabQuiz.classList.remove('shadow-sm');
+      } else {
+        tabQuiz.style.backgroundColor = 'var(--bg-card)';
+        tabQuiz.style.color = 'var(--text-primary)';
+        tabQuiz.classList.add('shadow-sm');
+        tabStudy.style.backgroundColor = 'transparent';
+        tabStudy.style.color = 'var(--text-secondary)';
+        tabStudy.classList.remove('shadow-sm');
+      }
+    }
+
+    async function saveSupabaseConfig() {
+      const url = document.getElementById('sb-url').value.trim();
+      const key = document.getElementById('sb-key').value.trim();
+      localStorage.setItem('sb_url', url);
+      localStorage.setItem('sb_key', key);
+
+      if (url && key) {
+        supabaseClient = window.supabase.createClient(url, key);
+        alert('클라우드 동기화가 완료되었습니다.');
+        await loadAllData();
+      } else {
+        supabaseClient = null;
+        alert('로컬 저장소 모드로 전환되었습니다.');
+      }
+      closeSheet();
+    }
+
+    async function loadAllData() {
+      if (supabaseClient) {
+        const [taskRes, quizRes] = await Promise.all([
+          supabaseClient.from('study_tasks').select('*').order('created_at', { ascending: true }),
+          supabaseClient.from('study_quizzes').select('*').order('wrong_count', { ascending: false })
+        ]);
+        if (!taskRes.error && taskRes.data) {
+          tasks = taskRes.data;
+          localStorage.setItem('vet_tasks', JSON.stringify(tasks));
+        }
+        if (!quizRes.error && quizRes.data) {
+          quizzes = quizRes.data;
+          localStorage.setItem('vet_quizzes', JSON.stringify(quizzes));
+        }
+      } else {
+        tasks = JSON.parse(localStorage.getItem('vet_tasks') || '[]');
+        quizzes = JSON.parse(localStorage.getItem('vet_quizzes') || '[]');
+      }
+      renderTasks();
+      renderQuizBank();
+    }
+
+    function updateNotifButtonState() {
+      const btn = document.getElementById('notif-btn');
+      if (!('Notification' in window)) { btn.style.display = 'none'; return; }
+      if (Notification.permission === 'granted') btn.textContent = '알림 켜짐';
+    }
+
+    async function requestNotifPermission() {
+      if (!('Notification' in window)) return alert('이 브라우저는 알림을 지원하지 않습니다.');
+      const perm = await Notification.requestPermission();
+      updateNotifButtonState();
+      if (perm === 'granted') {
+        new Notification('노답 · 집중 학습실', { body: '망각곡선 복습 알림이 활성화되었습니다.' });
+      }
+    }
+
+    function checkAndTriggerDueNotifications() {
+      const now = Date.now();
+      const dueTasks = tasks.filter(t => t.next_review_at && new Date(t.next_review_at).getTime() <= now);
+      if (dueTasks.length > 0 && 'Notification' in window && Notification.permission === 'granted') {
+        const names = dueTasks.map(t => `${t.subject}(${t.chapter})`).join(', ');
+        new Notification('오늘 복습할 챕터가 있습니다', { body: names });
+      }
+    }
+
+    async function addTask() {
+      if (tasks.length >= 3) return alert('슬롯은 최대 3개까지 등록할 수 있습니다.');
+      const subject = document.getElementById('input-subject').value.trim();
+      const chapter = document.getElementById('input-chapter').value.trim();
+      const isAvoided = document.getElementById('input-avoided').checked;
+
+      if (!subject || !chapter) return alert('과목명과 챕터명을 입력하세요.');
+
+      const newTask = {
+        id: crypto.randomUUID(),
+        subject,
+        chapter,
+        is_avoided: isAvoided,
+        review_count: 0,
+        next_review_at: null,
+        created_at: new Date().toISOString()
+      };
+
+      if (supabaseClient) {
+        await supabaseClient.from('study_tasks').insert([newTask]);
+      }
+      tasks.push(newTask);
+      localStorage.setItem('vet_tasks', JSON.stringify(tasks));
+
+      document.getElementById('input-subject').value = '';
+      document.getElementById('input-chapter').value = '';
+      document.getElementById('input-avoided').checked = false;
+      renderTasks();
+    }
+
+    async function deleteTask(id, event) {
+      event.stopPropagation();
+      if (!confirm('이 슬롯을 삭제할까요?')) return;
+      if (supabaseClient) {
+        await supabaseClient.from('study_tasks').delete().eq('id', id);
+      }
+      tasks = tasks.filter(t => t.id !== id);
+      localStorage.setItem('vet_tasks', JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    function formatReviewBadge(nextReviewAt) {
+      if (!nextReviewAt) return '';
+      const diffMs = new Date(nextReviewAt).getTime() - Date.now();
+      const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+      if (diffDays <= 0) {
+        return `<span class="text-[11px] px-2 py-0.5 rounded-full font-bold" style="background-color: var(--accent-soft); color: var(--accent);">오늘 복습</span>`;
+      }
+      return `<span class="text-[11px] px-2 py-0.5 rounded-full font-mono-num" style="background-color: var(--bg-sub); color: var(--text-secondary);">${diffDays}일 뒤 복습</span>`;
+    }
+
+    function renderTasks() {
+      const listEl = document.getElementById('task-list');
+      const counterEl = document.getElementById('slot-counter');
+      const addBtn = document.getElementById('add-btn');
+      const lockBanner = document.getElementById('lock-banner');
+      const dueSection = document.getElementById('review-due-section');
+      const dueList = document.getElementById('review-due-list');
+
+      counterEl.textContent = `${tasks.length} / 3`;
+      addBtn.disabled = tasks.length >= 3;
+
+      const now = Date.now();
+      const dueTasks = tasks.filter(t => t.next_review_at && new Date(t.next_review_at).getTime() <= now);
+      dueSection.classList.toggle('hidden', dueTasks.length === 0);
+      dueList.innerHTML = dueTasks.map(t => `
+        <div onclick="startFocusMode('${t.id}')" class="flex justify-between items-center px-4 py-3 rounded-2xl cursor-pointer spring-tap" style="background-color: var(--bg-sub);">
+          <span class="text-xs font-extrabold">${t.subject} · ${t.chapter} <span class="font-normal" style="color: var(--text-secondary);">(${t.review_count}회독)</span></span>
+          <span class="text-xs font-extrabold" style="color: var(--accent);">복습 시작 →</span>
+        </div>
+      `).join('');
+
+      const hasAvoidedTask = tasks.some(t => t.is_avoided);
+      lockBanner.classList.toggle('hidden', !hasAvoidedTask);
+
+      const sorted = [...tasks].sort((a, b) => (b.is_avoided ? 1 : 0) - (a.is_avoided ? 1 : 0));
+
+      if (sorted.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-12 px-4 rounded-3xl border border-dashed text-xs" style="border-color: var(--border-hairline); color: var(--text-tertiary);">
+            등록된 학습 슬롯이 없습니다. 오늘 몰입할 챕터를 추가해 주세요.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = sorted.map(task => {
+        const isLocked = hasAvoidedTask && !task.is_avoided;
+        return `
+          <div onclick="${isLocked ? '' : `startFocusMode('${task.id}')`}"
+               class="liquid-card p-5 flex justify-between items-center ${isLocked ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer spring-tap'}">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${isLocked ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background-color: var(--bg-sub); color: var(--text-secondary);">잠김</span>` : ''}
+                ${task.is_avoided ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background-color: var(--danger-soft); color: var(--danger);">기피 과목</span>` : ''}
+                <span class="text-[11px] font-mono-num px-2.5 py-0.5 rounded-full" style="background-color: var(--bg-sub); color: var(--text-secondary);">${task.review_count}회독</span>
+                ${formatReviewBadge(task.next_review_at)}
+              </div>
+              <h3 class="text-base font-extrabold">
+                ${task.subject} <span class="font-normal text-sm" style="color: var(--text-secondary);">· ${task.chapter}</span>
+              </h3>
+            </div>
+            <button onclick="deleteTask('${task.id}', event)" class="text-xs px-2.5 py-1.5 rounded-xl hover:opacity-70" style="color: var(--text-tertiary);">삭제</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startFocusMode(id) {
+      const task = tasks.find(t => t.id === id);
+      if (!task) return;
+
+      activeTaskId = id;
+      remainingSeconds = TOTAL_SECONDS;
+      isRunning = false;
+      clearInterval(timerInterval);
+
+      document.getElementById('focus-subject').textContent = task.subject;
+      document.getElementById('focus-chapter').textContent = task.chapter;
+      document.getElementById('focus-badge').textContent = task.is_avoided ? '기피 과목 우선 몰입' : '120분 단일 몰입';
+      document.getElementById('timer-toggle-btn').textContent = '시작';
+      updateTimerDisplay();
+
+      document.getElementById('main-nav').classList.add('hidden');
+      document.getElementById('dashboard-view').classList.add('hidden');
+      document.getElementById('focus-view').classList.remove('hidden');
+    }
+
+    function exitFocusMode() {
+      clearInterval(timerInterval);
+      isRunning = false;
+      document.getElementById('focus-view').classList.add('hidden');
+      document.getElementById('main-nav').classList.remove('hidden');
+      document.getElementById('dashboard-view').classList.remove('hidden');
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (isRunning) {
+        clearInterval(timerInterval);
+        isRunning = false;
+        btn.textContent = '계속';
+      } else {
+        isRunning = true;
+        btn.textContent = '일시정지';
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            alert('120분 학습 블록을 완료했습니다.');
+          }
+        }, 1000);
+      }
+    }
+
+    function fastForwardTest() {
+      remainingSeconds = Math.max(0, remainingSeconds - 600);
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      document.getElementById('timer-display').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      const progress = Math.min(100, Math.max(0, ((TOTAL_SECONDS - remainingSeconds) / TOTAL_SECONDS) * 100));
+      document.getElementById('minimal-progress-bar').style.width = `${progress}%`;
+
+      const phaseEl = document.getElementById('phase-indicator');
+      const elapsed = 120 - mins;
+      if (elapsed < 50) phaseEl.textContent = '1세션 · 50분 집중';
+      else if (elapsed < 60) phaseEl.textContent = '1차 휴식 · 10분';
+      else if (elapsed < 110) phaseEl.textContent = '2세션 · 50분 집중';
+      else phaseEl.textContent = '마무리 정리 · 10분';
+    }
+
+    async function completeCurrentTask() {
+      const idx = tasks.findIndex(t => t.id === activeTaskId);
+      if (idx === -1) return;
+
+      tasks[idx].review_count += 1;
+      tasks[idx].is_avoided = false;
+
+      const rc = tasks[idx].review_count;
+      const daysToAdd = rc === 1 ? 2 : (rc === 2 ? 3 : 7);
+      const nextDate = new Date(Date.now() + daysToAdd * 24 * 60 * 60 * 1000).toISOString();
+      tasks[idx].next_review_at = nextDate;
+
+      if (supabaseClient) {
+        await supabaseClient.from('study_tasks').update({
+          review_count: tasks[idx].review_count,
+          is_avoided: false,
+          next_review_at: nextDate
+        }).eq('id', activeTaskId);
+      }
+
+      localStorage.setItem('vet_tasks', JSON.stringify(tasks));
+      alert(`${rc}회독 완료. ${daysToAdd}일 뒤 복습 일정이 예약되었습니다.`);
+      exitFocusMode();
+      renderTasks();
+    }
+
+    function handleQuizFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        await importQuizJsonString(e.target.result);
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    async function handleQuizJsonPaste() {
+      const raw = document.getElementById('quiz-json-paste').value.trim();
+      if (!raw) return alert('JSON 코드를 입력하세요.');
+      await importQuizJsonString(raw);
+      document.getElementById('quiz-json-paste').value = '';
+    }
+
+    async function importQuizJsonString(jsonStr) {
+      try {
+        const parsed = JSON.parse(jsonStr);
+        if (!Array.isArray(parsed)) throw new Error('Invalid format');
+
+        const formatted = parsed.map(item => ({
+          id: crypto.randomUUID(),
+          subject: item.subject || '전공',
+          chapter: item.chapter || '일반',
+          q_type: item.q_type || 'short',
+          question: item.question,
+          options: item.options || null,
+          answer: String(item.answer),
+          explanation: item.explanation || '',
+          wrong_count: 0,
+          is_mastered: false,
+          created_at: new Date().toISOString()
+        }));
+
+        if (supabaseClient) {
+          await supabaseClient.from('study_quizzes').insert(formatted);
+        }
+
+        quizzes = [...formatted, ...quizzes];
+        localStorage.setItem('vet_quizzes', JSON.stringify(quizzes));
+        renderQuizBank();
+        alert(`${formatted.length}개의 문제가 등록되었습니다.`);
+      } catch (err) {
+        alert('올바른 JSON 배열 형식이 아닙니다.');
+      }
+    }
+
+    function renderQuizBank() {
+      const totalEl = document.getElementById('total-quiz-count');
+      const weakEl = document.getElementById('weak-quiz-count');
+      const weakBadge = document.getElementById('weak-badge');
+      const listEl = document.getElementById('quiz-bank-list');
+
+      const weakQuizzes = quizzes.filter(q => q.wrong_count > 0 && !q.is_mastered);
+      totalEl.textContent = quizzes.length;
+      weakEl.textContent = weakQuizzes.length;
+
+      if (weakQuizzes.length > 0) {
+        weakBadge.textContent = weakQuizzes.length;
+        weakBadge.classList.remove('hidden');
+      } else {
+        weakBadge.classList.add('hidden');
+      }
+
+      if (quizzes.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-10 rounded-3xl border border-dashed text-xs" style="border-color: var(--border-hairline); color: var(--text-tertiary);">등록된 퀴즈가 없습니다.</div>`;
+        return;
+      }
+
+      const sorted = [...quizzes].sort((a, b) => b.wrong_count - a.wrong_count);
+      const typeMap = { mcq: '객관식', short: '단답형', essay: '주관식' };
+
+      listEl.innerHTML = sorted.map(q => `
+        <div class="liquid-card p-4 flex justify-between items-start gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background-color: var(--bg-sub); color: var(--text-secondary);">${typeMap[q.q_type] || '단답형'}</span>
+              <span class="text-xs font-bold" style="color: var(--text-secondary);">${q.subject} · ${q.chapter}</span>
+              ${q.wrong_count > 0 && !q.is_mastered ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background-color: var(--danger-soft); color: var(--danger);">오답 ${q.wrong_count}회</span>` : ''}
+            </div>
+            <p class="text-sm font-extrabold pt-0.5">${q.question}</p>
+          </div>
+          <button onclick="deleteQuiz('${q.id}')" class="text-xs px-2 py-1" style="color: var(--text-tertiary);">삭제</button>
+        </div>
+      `).join('');
+    }
+
+    async function deleteQuiz(id) {
+      if (!confirm('문제를 삭제할까요?')) return;
+      if (supabaseClient) {
+        await supabaseClient.from('study_quizzes').delete().eq('id', id);
+      }
+      quizzes = quizzes.filter(q => q.id !== id);
+      localStorage.setItem('vet_quizzes', JSON.stringify(quizzes));
+      renderQuizBank();
+    }
+
+    function startQuizSession(mode) {
+      if (mode === 'weak') {
+        sessionQuizzes = quizzes.filter(q => q.wrong_count > 0 && !q.is_mastered);
+        if (sessionQuizzes.length === 0) return alert('복습할 오답 문제가 없습니다.');
+      } else {
+        sessionQuizzes = [...quizzes];
+        if (sessionQuizzes.length === 0) return alert('먼저 퀴즈를 등록해 주세요.');
+      }
+      currentQuizIdx = 0;
+      document.getElementById('quiz-player').classList.remove('hidden');
+      renderCurrentQuiz();
+    }
+
+    function renderCurrentQuiz() {
+      const q = sessionQuizzes[currentQuizIdx];
+      const typeMap = { mcq: '객관식', short: '단답형', essay: '주관식' };
+
+      document.getElementById('qp-type-badge').textContent = typeMap[q.q_type] || '단답형';
+      document.getElementById('qp-meta').textContent = `${q.subject} · ${q.chapter}`;
+      document.getElementById('qp-progress').textContent = `${currentQuizIdx + 1} / ${sessionQuizzes.length}`;
+      document.getElementById('qp-question').textContent = q.question;
+
+      document.getElementById('qp-feedback').classList.add('hidden');
+      document.getElementById('qp-self-grade').classList.add('hidden');
+      document.getElementById('qp-user-answer').value = '';
+
+      const mcqBox = document.getElementById('qp-mcq-options');
+      const textBox = document.getElementById('qp-text-area');
+
+      if (q.q_type === 'mcq' && Array.isArray(q.options)) {
+        mcqBox.classList.remove('hidden');
+        textBox.classList.add('hidden');
+        mcqBox.innerHTML = q.options.map((opt, idx) => `
+          <button onclick="checkMcqAnswer('${opt.replace(/'/g, "\'")}')" class="w-full text-left p-3.5 rounded-2xl text-sm font-bold transition spring-tap" style="background-color: var(--bg-sub);">
+            ${idx + 1}. ${opt}
+          </button>
+        `).join('');
+      } else {
+        mcqBox.classList.add('hidden');
+        textBox.classList.remove('hidden');
+      }
+    }
+
+    async function checkMcqAnswer(selected) {
+      const q = sessionQuizzes[currentQuizIdx];
+      const isCorrect = selected.trim() === q.answer.trim();
+      showFeedback(isCorrect, q);
+      await recordQuizResult(isCorrect, false);
+    }
+
+    async function checkTextAnswer() {
+      const q = sessionQuizzes[currentQuizIdx];
+      const userAns = document.getElementById('qp-user-answer').value.trim();
+      if (!userAns) return alert('답안을 입력하세요.');
+
+      if (q.q_type === 'short') {
+        const isCorrect = userAns.toLowerCase().replace(/\s+/g, '') === q.answer.toLowerCase().replace(/\s+/g, '');
+        showFeedback(isCorrect, q);
+        await recordQuizResult(isCorrect, false);
+      } else {
+        showFeedback(null, q);
+        document.getElementById('qp-self-grade').classList.remove('hidden');
+      }
+    }
+
+    function showFeedback(isCorrect, q) {
+      const fb = document.getElementById('qp-feedback');
+      const title = document.getElementById('qp-result-title');
+      fb.classList.remove('hidden');
+
+      if (isCorrect === true) {
+        title.textContent = '정답입니다';
+        title.style.color = 'var(--accent)';
+      } else if (isCorrect === false) {
+        title.textContent = '오답입니다 · 약점 노트에 기록됨';
+        title.style.color = 'var(--danger)';
+      } else {
+        title.textContent = '모범 답안과 비교 후 아래에서 체크하세요';
+        title.style.color = 'var(--text-primary)';
+      }
+
+      document.getElementById('qp-correct-answer').textContent = q.answer;
+      document.getElementById('qp-explanation').textContent = q.explanation || '등록된 해설이 없습니다.';
+    }
+
+    async function recordQuizResult(isCorrect, advance = true) {
+      const q = sessionQuizzes[currentQuizIdx];
+      const target = quizzes.find(item => item.id === q.id);
+      if (!target) return;
+
+      if (isCorrect) {
+        if (target.wrong_count > 0) target.is_mastered = true;
+      } else {
+        target.wrong_count += 1;
+        target.is_mastered = false;
+      }
+
+      if (supabaseClient) {
+        await supabaseClient.from('study_quizzes').update({
+          wrong_count: target.wrong_count,
+          is_mastered: target.is_mastered
+        }).eq('id', target.id);
+      }
+      localStorage.setItem('vet_quizzes', JSON.stringify(quizzes));
+      renderQuizBank();
+
+      if (advance) nextQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuizIdx + 1 < sessionQuizzes.length) {
+        currentQuizIdx++;
+        renderCurrentQuiz();
+      } else {
+        alert('모든 문제를 풀었습니다.');
+        document.getElementById('quiz-player').classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
